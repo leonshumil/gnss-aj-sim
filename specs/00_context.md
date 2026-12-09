@@ -50,6 +50,17 @@ u(t - tau_m) * exp(-j 2 pi fc tau_m). Apply BOTH the envelope delay and the carr
 from `np.random.SeedSequence(cfg.seed)`: `ss.spawn(3)` -> noise / jam / gps; then `jam_ss.spawn(len(jammers))`,
 `gps_ss.spawn(len(gps))`. Effect: adding a jammer changes neither the noise nor the GPS nor earlier jammers.
 
+## Physical basis of the noise and power model (for README and report)
+- Noise = receiver thermal noise: circular complex Gaussian CN(0, 1), white, independent per antenna
+  (each antenna has its own LNA). Density kT = -174 dBm/Hz at 290 K; over ~2 MHz ~ -111 dBm (+2-3 dB NF).
+- GPS L1 C/A received power: guaranteed minimum -128.5 dBm (IS-GPS-200), typically 1-5 dB higher.
+  -> SNR ~ -20 dB worst case, ~ -15 dB typical. Default -20 dB = worst case.
+- Wideband jammer = band-limited Gaussian noise (barrage / partial-band noise jamming), the standard model.
+  Subspace projection does not rely on the jammer being Gaussian.
+- Not modeled (state as limitations): noise figure (pure rescale), ADC quantization/clipping, front-end
+  filter (noise not white at band edges, GPS chips not band-limited), I/Q imbalance (non-circular noise),
+  mutual coupling between antennas (correlated noise).
+
 ## Default scenario (`default_config()`)
 | Param | Value |
 |---|---|

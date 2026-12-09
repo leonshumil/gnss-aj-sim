@@ -67,6 +67,19 @@ Noise power per sample is 1; JNR and SNR are in dB relative to it.
 | GPS | PRN 1, 10 deg, SNR -20 dB, Doppler 1 kHz |
 | seed | 0 |
 
+## Physical basis
+
+- **Noise** is receiver thermal noise: circular complex Gaussian CN(0, 1), white, independent per antenna
+  (one LNA each). kT = -174 dBm/Hz at 290 K, so about -111 dBm over ~2 MHz (plus a 2-3 dB noise figure).
+  All powers are in dB relative to this noise.
+- **GPS** L1 C/A has a guaranteed minimum received power of -128.5 dBm (IS-GPS-200), typically 1-5 dB higher:
+  SNR about -20 dB worst case and -15 dB typical. The default (-20 dB) is the worst case.
+- **Wideband jammer** is band-limited Gaussian noise (barrage / partial-band noise jamming), the standard
+  model. Subspace projection does not rely on the jammer being Gaussian.
+- **Not modeled** (limitations): noise figure (a pure rescale), ADC quantization and clipping, front-end
+  filtering (noise not white at the band edges, GPS chips not band-limited), I/Q imbalance (non-circular
+  noise), and mutual coupling between antennas (correlated noise).
+
 ## Not here
 
 Estimating the jammer subspace U from X (SVD, rSVD, Lanczos, ACA) is the analysis stage.

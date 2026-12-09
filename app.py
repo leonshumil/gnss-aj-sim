@@ -84,6 +84,8 @@ def sidebar() -> tuple[tuple, str]:
         gps_df = pd.DataFrame([[g.prn, g.angle_deg, g.snr_db, g.doppler_hz] for g in d.gps], columns=GPS_COLS)
         gps_df = table(gps_df, {
             "prn": st.column_config.NumberColumn("prn", min_value=1, max_value=10, step=1),
+            "snr_db": st.column_config.NumberColumn(
+                "snr_db", help="dB re noise per sample: -20 dB = worst case (min -128.5 dBm), -15 dB typical"),
             "angle_deg": st.column_config.NumberColumn("angle_deg", min_value=-90, max_value=90),
         }, "gps")
         st.header("Removal")
