@@ -63,4 +63,4 @@ def test_print_gps_rank():
     cfg = Config(gps=[Gps(1, 10.0, doppler_hz=1e3)])
     _, S_G, _, _ = streams(cfg)
     s = np.linalg.svd(build_X(S_G, cfg.L), compute_uv=False)
-    print(f"\none satellite, noise-free: count sigma_i/sigma_1 > 1e-3 = {int((s / s[0] > 1e-3).sum())}")
+    print(f"\none satellite, noise-free: count sigma_i/sigma_1 > 1e-3 = {int((s / s[0] > 1e-3).sum())} (expect ~L = {cfg.L})")

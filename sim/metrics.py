@@ -1,5 +1,6 @@
-"""Grading tools: GPS acquisition-style detection on a cleaned row of X."""
+"""Grading tools: subspace projection, residual jammer, GPS loss, and GPS detection."""
 import numpy as np
+from scipy.linalg import subspace_angles
 
 from .signals import ca_replica
 
@@ -24,3 +25,23 @@ def detect(y: np.ndarray, prn: int, fs: float, doppler_hz: float,
 
     detected = peak_ratio > thr and (code_delay is None or circ_dist(peak_idx, code_delay) <= 2)
     return {"peak_ratio": peak_ratio, "peak_idx": peak_idx, "detected": bool(detected), "corr": corr}
+
+
+def project(X: np.ndarray, U: np.ndarray) -> np.ndarray:
+    """Remove span(U) from the columns of X: X - U (U^H X), without forming N x N."""
+    return X - U @ (U.conj().T @ X)
+
+
+def max_angle(U: np.ndarray, V: np.ndarray) -> float:
+    """Largest principal angle between span(U) and span(V), radians."""
+    return float(np.max(subspace_angles(U, V)))
+
+
+def residual_jnr_db(XJ: np.ndarray, U: np.ndarray) -> float:
+    """Jammer power left after projection, per entry, in dB relative to unit noise."""
+    return float(10 * np.log10(np.linalg.norm(project(XJ, U)) ** 2 / XJ.size))
+
+
+def gps_loss_db(XG: np.ndarray, U: np.ndarray) -> float:
+    """Fraction of GPS energy kept after projection, in dB (<= 0)."""
+    return float(10 * np.log10(np.linalg.norm(project(XG, U)) ** 2 / np.linalg.norm(XG) ** 2))

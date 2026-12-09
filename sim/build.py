@@ -5,6 +5,7 @@ from numpy.lib.stride_tricks import sliding_window_view
 from .config import Config
 from .rng import make_rngs
 from .signals import gps_streams, jammer_streams, noise
+from .truth import true_subspace
 
 
 def build_X(S: np.ndarray, L: int) -> np.ndarray:
@@ -20,3 +21,16 @@ def streams(cfg: Config) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict[int, 
     S_G, code_delay = gps_streams(cfg, rngs)
     S_W = noise(cfg.M, cfg.K + cfg.L - 1, rngs["noise"])
     return jammer_streams(cfg, rngs), S_G, S_W, code_delay
+
+
+def simulate(cfg: Config, return_parts: bool = True) -> dict:
+    """Simulate X = XJ + XG + XW with ground truth (frozen interface, see specs/00_context.md)."""
+    S_J, S_G, S_W, code_delay = streams(cfg)
+    S = S_J + S_G + S_W
+    XJ = XG = XW = U_true = None
+    if return_parts:
+        XJ, XG, XW = (build_X(P, cfg.L) for P in (S_J, S_G, S_W))
+        U_true = true_subspace(XJ, cfg.K)
+    meta = {"U_true": U_true, "r_true": None if U_true is None else U_true.shape[1],
+            "code_delay": code_delay, "cfg": cfg}
+    return {"X": build_X(S, cfg.L), "XJ": XJ, "XG": XG, "XW": XW, "S": S, "meta": meta}
