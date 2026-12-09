@@ -38,6 +38,12 @@ def max_angle(U: np.ndarray, V: np.ndarray) -> float:
     return float(np.max(subspace_angles(U, V)))
 
 
+def jammer_capture(XJ: np.ndarray, U: np.ndarray) -> float:
+    """Fraction of jammer energy inside span(U): ||U^H XJ||_F^2 / ||XJ||_F^2 in [0, 1], any number of columns."""
+    total = np.linalg.norm(XJ) ** 2
+    return float(np.linalg.norm(U.conj().T @ XJ) ** 2 / total) if total > 0 else float("nan")
+
+
 def residual_jnr_db(XJ: np.ndarray, U: np.ndarray) -> float:
     """Jammer power left after projection, per entry, in dB relative to unit noise."""
     return float(10 * np.log10(np.linalg.norm(project(XJ, U)) ** 2 / XJ.size))

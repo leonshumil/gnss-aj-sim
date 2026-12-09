@@ -10,11 +10,19 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 from sim import default_config, metrics, simulate  # noqa: E402
+from sim.provenance import footer, png_metadata, stamp  # noqa: E402
 
 FIGS = Path(__file__).parent / "figs"
 
 
-def plot_spectrum(out: dict, path: Path) -> None:
+def save(fig: plt.Figure, path: Path, prov: dict) -> None:
+    """Save with the provenance stamp as a footer line and as PNG metadata."""
+    fig.text(0.995, 0.005, footer(prov), fontsize=6, color="gray", ha="right", va="bottom")
+    fig.savefig(path, dpi=120, metadata=png_metadata(prov))
+    plt.close(fig)
+
+
+def plot_spectrum(out: dict, path: Path, prov: dict) -> None:
     """Singular values of X, XJ and XW on a log axis, with r_true marked."""
     r = out["meta"]["r_true"]
     fig, ax = plt.subplots(figsize=(7, 4))
@@ -27,11 +35,10 @@ def plot_spectrum(out: dict, path: Path) -> None:
     ax.set(xlabel="index i", ylabel="sigma_i", title="Singular values (gray: sqrt(K), one noise direction)")
     ax.legend()
     fig.tight_layout()
-    fig.savefig(path, dpi=120)
-    plt.close(fig)
+    save(fig, path, prov)
 
 
-def plot_correlation(panels: list[tuple[str, dict]], code_delay: float, path: Path) -> None:
+def plot_correlation(panels: list[tuple[str, dict]], code_delay: float, path: Path, prov: dict) -> None:
     """GPS code-phase correlation, one panel per (title, detect result)."""
     fig, axes = plt.subplots(len(panels), 1, figsize=(7, 7), sharex=True)
     for ax, (title, d) in zip(axes, panels):
@@ -41,8 +48,7 @@ def plot_correlation(panels: list[tuple[str, dict]], code_delay: float, path: Pa
         ax.set_ylabel("corr / median")
     axes[-1].set_xlabel("code phase (samples); red: true code delay")
     fig.tight_layout()
-    fig.savefig(path, dpi=120)
-    plt.close(fig)
+    save(fig, path, prov)
 
 
 def main() -> None:
@@ -71,9 +77,11 @@ def main() -> None:
               f" {d['peak_ratio']:>7.1f} {d['detected']!s:>9}")
 
     FIGS.mkdir(exist_ok=True)
-    plot_spectrum(out, FIGS / "spectrum.png")
+    prov = stamp()
+    plot_spectrum(out, FIGS / "spectrum.png", prov)
     plot_correlation([("no jammer", ref), ("jammer on", jammed), ("jammer on + project(X, U_true)", cleaned)],
-                     cd, FIGS / "correlation.png")
+                     cd, FIGS / "correlation.png", prov)
+    print(footer(prov))
     print(f"saved {FIGS / 'spectrum.png'} and {FIGS / 'correlation.png'} in {time.perf_counter() - t:.1f} s")
 
 

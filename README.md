@@ -24,6 +24,7 @@ U = out["meta"]["U_true"]                        # or your own estimate, (N, r) 
 g = cfg.gps[0]
 print(metrics.residual_jnr_db(out["XJ"], U))     # jammer left after projection, dB re noise
 print(metrics.gps_loss_db(out["XG"], U))         # GPS energy lost, dB
+print(metrics.jammer_capture(out["XJ"], U))      # share of jammer energy inside span(U), 0..1 (any r)
 d = metrics.detect(metrics.project(out["X"], U)[0], g.prn, cfg.fs, g.doppler_hz,
                    out["meta"]["code_delay"][g.prn])
 print(d["peak_ratio"], d["detected"])
@@ -34,6 +35,9 @@ Every field of `Config`, `Jammer` and `Gps` can be changed the same way (see `si
 `group` share one waveform (coherent multipath).
 `Jammer(..., rate_deg_s=100)` sweeps a jammer's angle linearly over the record (stress test); with
 the default `rate_deg_s=0` the simulation is unchanged.
+`cfg.frontend_bw_hz = 2.046e6` low-passes the GPS signal like a real receiver front end (default `None`:
+unfiltered chips). `simulate(cfg, floor_db=-10)` moves the cutoff that defines `r_true` (jammer directions with
+energy above 10**(floor_db/10) times one noise direction; default 0 dB).
 
 ## Import / export
 
@@ -49,6 +53,8 @@ the config as JSON (`cfg_json`) and the indexing rule; missing parts load as Non
 `load('scenario.mat')` gives complex double arrays with the same names (indices are 1-based there).
 In the UI, the sidebar's "Import / export" box downloads the current scenario and shows an uploaded file
 (it needs a full export: X, the parts, U_true and the config).
+Every saved file and every figure (`run_demo.py`, the UI) carries a provenance stamp: git commit, whether the
+working tree had uncommitted changes, UTC time and simulator version (`meta["provenance"]` after `load_sim`).
 
 ## Interface (frozen)
 

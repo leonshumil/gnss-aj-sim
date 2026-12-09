@@ -124,8 +124,18 @@ def ca_replica(prn: int, fs: float, n: int) -> np.ndarray:
     return ca_code(prn)[np.floor(np.arange(n) * CHIP_RATE / fs).astype(int) % 1023]
 
 
+def lowpass(S: np.ndarray, fs: float, bw_hz: float) -> np.ndarray:
+    """Ideal low-pass along time: zero FFT bins with |f| > bw/2 (circular over the buffer, like wideband)."""
+    f = np.fft.fftfreq(S.shape[-1], 1 / fs)
+    return np.fft.ifft(np.fft.fft(S, axis=-1) * (np.abs(f) <= bw_hz / 2), axis=-1)
+
+
 def gps_streams(cfg: Config, rngs: dict) -> tuple[np.ndarray, dict[int, float]]:
-    """Sum of GPS satellite streams (M, K+L-1) and each PRN's code delay in row 0 of X (samples)."""
+    """Sum of GPS satellite streams (M, K+L-1) and each PRN's code delay in row 0 of X (samples).
+
+    With cfg.frontend_bw_hz set, each satellite's unit-power stream is low-passed like a real receiver front end
+    (about +-1 MHz) and rescaled to unit power before the snr_db gain; None keeps the unfiltered chips.
+    """
     n = cfg.K + cfg.L - 1
     n1 = cfg.fs * 1e-3
     S = np.zeros((cfg.M, n), dtype=np.complex128)
@@ -136,7 +146,11 @@ def gps_streams(cfg: Config, rngs: dict) -> tuple[np.ndarray, dict[int, float]]:
         tau = delays(cfg.M, cfg.fc, g.angle_deg)[:, None]
         t = np.arange(n) / cfg.fs - tau
         chip = np.floor((t + t0) * CHIP_RATE).astype(int) % 1023
-        S += (db2amp(g.snr_db) * ca_code(g.prn)[chip]
-              * np.exp(1j * (2 * np.pi * g.doppler_hz * t + phase0)) * np.exp(-2j * np.pi * cfg.fc * tau))
+        u = ca_code(g.prn)[chip] * np.exp(1j * (2 * np.pi * g.doppler_hz * t + phase0)) * np.exp(
+            -2j * np.pi * cfg.fc * tau)
+        if cfg.frontend_bw_hz is not None:
+            u = lowpass(u, cfg.fs, cfg.frontend_bw_hz)
+            u /= np.sqrt(np.mean(np.abs(u) ** 2))
+        S += db2amp(g.snr_db) * u
         code_delay[g.prn] = float((-(t0 * cfg.fs + cfg.L - 1)) % n1)
     return S, code_delay

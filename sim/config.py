@@ -35,6 +35,7 @@ class Config:
     jammers: list[Jammer] = field(default_factory=list)
     gps: list[Gps] = field(default_factory=list)
     seed: int = 0
+    frontend_bw_hz: float | None = None  # receiver low-pass on GPS (~2 MHz in real front ends); None = raw chips
 
 
 def default_config() -> Config:

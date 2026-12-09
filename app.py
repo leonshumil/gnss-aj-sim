@@ -20,6 +20,7 @@ from matplotlib.figure import Figure  # noqa: E402
 from sim import Config, Gps, Jammer, default_config, load_sim, metrics, save_sim, simulate  # noqa: E402
 from sim.fileio import config_to_json  # noqa: E402
 from sim.metrics import DETECT_THR  # noqa: E402
+from sim.provenance import footer, png_metadata, stamp  # noqa: E402
 from sim.sketch import COLORS, draw_scenario, sweep_end  # noqa: E402
 from sim.truth import gram_svd  # noqa: E402
 
@@ -113,16 +114,17 @@ def evaluate(res: dict, method: str, r: int) -> dict:
     row0 = X[0] - U[0] @ (U.conj().T @ X)  # row 0 of project(X, U), without forming the whole matrix
     dets = {g.prn: [metrics.detect(y, g.prn, cfg.fs, g.doppler_hz, meta["code_delay"][g.prn])
                     for y in (res["clean_row0"], X[0], row0)] for g in cfg.gps}
-    have_jam = meta["r_true"] > 0
+    jam = bool(cfg.jammers) and np.any(res["XJ"])
     return {"method": method, "r": r, "U": U, "dets": dets,
-            "jam_left": metrics.residual_jnr_db(res["XJ"], U) if have_jam else None,
+            "jam_left": metrics.residual_jnr_db(res["XJ"], U) if jam else None,
+            "captured": 100 * metrics.jammer_capture(res["XJ"], U) if jam else None,
             "gps_lost": -metrics.gps_loss_db(res["XG"], U) if cfg.gps else None,
-            "angle": np.degrees(metrics.max_angle(U, meta["U_true"])) if have_jam and r > 0 else None}
+            "angle": np.degrees(metrics.max_angle(U, meta["U_true"])) if meta["r_true"] > 0 and r > 0 else None}
 
 
 def show_result(res: dict, method: str, r: int, source: str, reused: bool, seconds: float) -> None:
     """Store a finished run: results, evaluation, sketch; clears the 'inputs changed' note."""
-    ss.res, ss.view = res, evaluate(res, method, r)
+    ss.res, ss.view, ss.stamp = res, evaluate(res, method, r), stamp()
     ss.sketch_png = render(lambda: draw_scenario(res["cfg"]))
     ss.run_id = ss.get("run_id", 0) + 1
     ss.details = {}
@@ -130,15 +132,15 @@ def show_result(res: dict, method: str, r: int, source: str, reused: bool, secon
     ss.form_dirty = False
 
 
-def run_form(cfg: Config, method: str, r: int) -> None:
+def run_form(cfg: Config, method: str, r: int, floor_db: float) -> None:
     """Run button: simulate cfg (reused if unchanged); r resets to r_true when the scenario changed."""
-    key = config_to_json(cfg)
+    key = f"{config_to_json(cfg)}|{floor_db}"
     t = time.perf_counter()
     reused = ss.get("sim_key") == key and "res" in ss
     if reused:
         res = ss.res
     else:
-        res = analyze(cfg, simulate(cfg))
+        res = analyze(cfg, simulate(cfg, floor_db=floor_db))
         ss.sim_key = key
         r = min(res["meta"]["r_true"], R_MAX)
         ss.pending_r = r  # the slider shows r_true after the rerun
@@ -157,8 +159,10 @@ def run_upload(name: str, data: bytes) -> None:
         raise ValueError(f"X has shape {out['X'].shape}, but its config says {(cfg.M * cfg.L, cfg.K)}.")
     t = time.perf_counter()
     res = analyze(cfg, out)
-    ss.sim_key = config_to_json(cfg)
+    floor_db = out["meta"]["floor_db"] or 0.0
+    ss.sim_key = f"{config_to_json(cfg)}|{floor_db}"
     load_into_form(cfg)
+    ss.floor_db = floor_db
     r = min(res["meta"]["r_true"], R_MAX)
     ss.r, ss.method = r, METHODS[0]
     show_result(res, METHODS[0], r, f"file {name}", False, time.perf_counter() - t)
@@ -189,7 +193,7 @@ def render(draw: Callable[[], Figure]) -> bytes:
     with plt.rc_context(plot_rc()):
         fig = draw()
         buf = io.BytesIO()
-        fig.savefig(buf, format="png", dpi=110)
+        fig.savefig(buf, format="png", dpi=110, metadata=png_metadata(ss.get("stamp") or stamp()))
         plt.close(fig)
     return buf.getvalue()
 
@@ -314,12 +318,15 @@ def scenario_form() -> tuple[bool, tuple]:
                     help="dB re noise per sample: -20 dB = worst case (min -128.5 dBm), -15 dB typical"),
                 "doppler_hz": st.column_config.NumberColumn("Doppler (Hz)"),
             })
-        c_m, c_r, c_run = st.columns([1.3, 3, 1.2], gap="medium", vertical_alignment="bottom")
+        c_m, c_f, c_r, c_run = st.columns([1.3, 1.2, 2.4, 1.1], gap="medium", vertical_alignment="bottom")
         method = c_m.radio("Directions", METHODS, key="method", horizontal=True,
                            help="U_true: the true jammer directions. Estimated: top-r singular vectors of X.")
+        floor_db = c_f.number_input("Rank cutoff (dB over one noise direction)", step=1.0, key="floor_db",
+                                    help="A jammer direction counts toward r_true if its energy exceeds one noise "
+                                         "direction by this much. 0 dB = the default.")
         r = c_r.slider("Removed directions r", 0, R_MAX, key="r", help="Set to r_true after each new scenario")
         run = c_run.form_submit_button("Run simulation", type="primary", width="stretch")
-    return run, (M, L, K, seed, jam, gps, method, r)
+    return run, (M, L, K, seed, jam, gps, method, r, floor_db)
 
 
 def banner(res: dict, view: dict) -> None:
@@ -337,19 +344,21 @@ def banner(res: dict, view: dict) -> None:
 
 
 def metric_row(res: dict, view: dict) -> None:
-    """Five headline numbers with plain-word tooltips."""
+    """Six headline numbers with plain-word tooltips."""
     def num(x: float | None, fmt: str) -> str:
         return "n/a" if x is None else fmt.format(x)
 
-    c = st.columns(5)
+    c = st.columns(6)
     c[0].metric("Jammer directions", res["meta"]["r_true"],
                 help="How many independent directions the jammers take up above the noise (true value).")
     c[1].metric("Removed", view["r"], help="How many directions were projected out of the received data.")
     c[2].metric("Jammer left", num(view["jam_left"], "{:.1f} dB"),
                 help="Jammer power remaining after removal, relative to the noise. Below 0 dB = buried in noise.")
-    c[3].metric("GPS lost", num(view["gps_lost"], "{:.2f} dB"),
+    c[3].metric("Jammer captured (%)", num(view["captured"], "{:.2f} %"),
+                help="Share of the jammer energy that lies in the removed directions. 100 % = all of it.")
+    c[4].metric("GPS lost", num(view["gps_lost"], "{:.2f} dB"),
                 help="How much GPS energy the removal also took. 0 dB = none.")
-    c[4].metric("Subspace error", num(view["angle"], "{:.1f} deg"),
+    c[5].metric("Subspace error", num(view["angle"], "{:.1f} deg"),
                 help="Largest angle between the removed directions and the true jammer directions. 0 = exact.")
 
 
@@ -378,19 +387,19 @@ def main() -> None:
     st.set_page_config(page_title="GNSS anti-jamming simulator", layout="wide")
     if "form_cfg" not in ss:
         load_into_form(default_config())
-        ss.method, ss.r = METHODS[0], 0
+        ss.method, ss.r, ss.floor_db = METHODS[0], 0, 0.0
     if "pending_r" in ss:
         ss.r = ss.pop("pending_r")
     st.title("GNSS anti-jamming simulator")
     sidebar()
-    run, (M, L, K, seed, jam, gps, method, r) = scenario_form()
+    run, (M, L, K, seed, jam, gps, method, r, floor_db) = scenario_form()
     if ss.get("form_dirty"):
         st.caption("Inputs changed, press Run")
     if ss.get("upload_error"):
         st.error(ss.pop("upload_error"))
     if run or "res" not in ss:  # Run pressed, or first page load
         try:
-            run_form(form_to_config(M, L, K, seed, jam, gps), method, r)
+            run_form(form_to_config(M, L, K, seed, jam, gps), method, r, floor_db)
         except Exception as e:  # bad table values or an invalid scenario: keep the previous results
             st.error(f"Cannot run this scenario: {e}")
         if "pending_r" in ss:
@@ -404,6 +413,7 @@ def main() -> None:
     st.caption(f"Run {ss.run_id}: {'imported ' + info['source'][5:] if info['source'] != 'form' else how}")
     st.image(ss.sketch_png, width="stretch")
     details(res, view)
+    st.caption(footer(ss.stamp))
 
 
 main()

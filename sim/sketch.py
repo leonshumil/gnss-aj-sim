@@ -78,8 +78,8 @@ def _draw_sky(ax: plt.Axes, cfg: Config, fg: str, renderer) -> None:
     obstacles = [ax.text(*_sky(a, 1.03), f"{a:+d}", color=fg, fontsize=7, alpha=0.7, ha="center", va="bottom")
                  for a in (-90, 90)]
     ax.plot(np.linspace(-0.12, 0.12, cfg.M), np.zeros(cfg.M), "s", color=fg, ms=4)
-    obstacles.append(ax.text(0, -0.1, f"{cfg.M} antennas, λ/2 apart, L = {cfg.L} taps, K = {cfg.K} ({cfg.K / cfg.fs * 1e3:g} ms)",
-            color=fg, fontsize=8, ha="center", va="top"))
+    caption = f"{cfg.M} antennas, λ/2 apart, L = {cfg.L} taps, K = {cfg.K} ({cfg.K / cfg.fs * 1e3:g} ms)"
+    obstacles.append(ax.text(0, -0.1, caption, color=fg, fontsize=8, ha="center", va="top"))
 
     groups = sorted({j.group for j in cfg.jammers if j.group is not None})
     letters = {g: string.ascii_uppercase[k % 26] for k, g in enumerate(groups)}

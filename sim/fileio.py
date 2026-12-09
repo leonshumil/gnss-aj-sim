@@ -9,6 +9,7 @@ import numpy as np
 from scipy.io import loadmat, savemat
 
 from .config import Config, Gps, Jammer
+from .provenance import stamp
 
 FORMATS = ("npz", "mat")
 ARRAYS = ("X", "S", "XJ", "XG", "XW")
@@ -45,7 +46,7 @@ def config_from_json(text: str) -> Config:
 
 
 def save_sim(target: str | Path | BinaryIO, out: dict, fmt: str | None = None) -> None:
-    """Write a simulate() output (or any dict with at least "X") to .npz or .mat; None entries are skipped."""
+    """Write a simulate() output (or any dict with "X") to .npz or .mat with a provenance stamp; None is skipped."""
     fmt = _fmt(target, fmt)
     meta = out.get("meta") or {}
     data = {k: out[k] for k in ARRAYS if out.get(k) is not None}
@@ -58,6 +59,9 @@ def save_sim(target: str | Path | BinaryIO, out: dict, fmt: str | None = None) -
         data["code_delay_samples"] = np.array(list(meta["code_delay"].values()), dtype=float)
     if meta.get("cfg") is not None:
         data["cfg_json"] = config_to_json(meta["cfg"])
+    if meta.get("floor_db") is not None:
+        data["floor_db"] = float(meta["floor_db"])
+    data["provenance_json"] = json.dumps(stamp())
     data["indexing"] = INDEXING
     if fmt == "npz":
         np.savez(target, **{k: np.asarray(v) for k, v in data.items()})
@@ -87,8 +91,10 @@ def load_sim(source: str | Path | BinaryIO, fmt: str | None = None) -> dict:
     U = arr("U_true")
     prn = np.atleast_1d(raw.get("code_delay_prn", np.array([], dtype=int))).ravel()
     delay = np.atleast_1d(raw.get("code_delay_samples", np.array([]))).ravel()
-    cfg_json = text("cfg_json")
+    cfg_json, prov = text("cfg_json"), text("provenance_json")
     meta = {"U_true": U, "r_true": None if U is None else U.shape[1],
             "code_delay": {int(p): float(d) for p, d in zip(prn, delay)},
-            "cfg": None if cfg_json is None else config_from_json(cfg_json)}
+            "cfg": None if cfg_json is None else config_from_json(cfg_json),
+            "floor_db": float(np.ravel(raw["floor_db"])[0]) if "floor_db" in raw else None,
+            "provenance": None if prov is None else json.loads(prov)}
     return {**{k: arr(k) for k in ARRAYS}, "meta": meta}
