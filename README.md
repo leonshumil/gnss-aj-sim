@@ -73,3 +73,5 @@ Estimating the jammer subspace U from X (SVD, rSVD, Lanczos, ACA) is the analysi
 This repo only generates X with its ground truth and grades an estimate.
 
 Design notes and the reasoning behind each check are in `specs/`.
+
+`private/` is a private submodule (course material); clone without it works.
