@@ -117,7 +117,6 @@ def evaluate(res: dict, method: str, r: int) -> dict:
     jam = bool(cfg.jammers) and np.any(res["XJ"])
     return {"method": method, "r": r, "U": U, "dets": dets,
             "jam_left": metrics.residual_jnr_db(res["XJ"], U) if jam else None,
-            "captured": 100 * metrics.jammer_capture(res["XJ"], U) if jam else None,
             "gps_lost": -metrics.gps_loss_db(res["XG"], U) if cfg.gps else None,
             "angle": np.degrees(metrics.max_angle(U, meta["U_true"])) if meta["r_true"] > 0 and r > 0 else None}
 
@@ -344,21 +343,19 @@ def banner(res: dict, view: dict) -> None:
 
 
 def metric_row(res: dict, view: dict) -> None:
-    """Six headline numbers with plain-word tooltips."""
+    """Five headline numbers with plain-word tooltips."""
     def num(x: float | None, fmt: str) -> str:
         return "n/a" if x is None else fmt.format(x)
 
-    c = st.columns(6)
+    c = st.columns(5)
     c[0].metric("Jammer directions", res["meta"]["r_true"],
                 help="How many independent directions the jammers take up above the noise (true value).")
     c[1].metric("Removed", view["r"], help="How many directions were projected out of the received data.")
-    c[2].metric("Jammer left", num(view["jam_left"], "{:.1f} dB"),
+    c[2].metric("Jammer left (dB over noise)", num(view["jam_left"], "{:.1f} dB"),
                 help="Jammer power remaining after removal, relative to the noise. Below 0 dB = buried in noise.")
-    c[3].metric("Jammer captured (%)", num(view["captured"], "{:.2f} %"),
-                help="Share of the jammer energy that lies in the removed directions. 100 % = all of it.")
-    c[4].metric("GPS lost", num(view["gps_lost"], "{:.2f} dB"),
+    c[3].metric("GPS lost", num(view["gps_lost"], "{:.2f} dB"),
                 help="How much GPS energy the removal also took. 0 dB = none.")
-    c[5].metric("Subspace error", num(view["angle"], "{:.1f} deg"),
+    c[4].metric("Subspace error", num(view["angle"], "{:.1f} deg"),
                 help="Largest angle between the removed directions and the true jammer directions. 0 = exact.")
 
 

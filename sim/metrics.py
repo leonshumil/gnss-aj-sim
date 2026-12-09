@@ -39,7 +39,11 @@ def max_angle(U: np.ndarray, V: np.ndarray) -> float:
 
 
 def jammer_capture(XJ: np.ndarray, U: np.ndarray) -> float:
-    """Fraction of jammer energy inside span(U): ||U^H XJ||_F^2 / ||XJ||_F^2 in [0, 1], any number of columns."""
+    """Fraction of jammer energy inside span(U): ||U^H XJ||_F^2 / ||XJ||_F^2 in [0, 1], any number of columns.
+
+    Energy-weighted, so it saturates near 1 at high JNR: at 60 dB a capture of 0.999 still leaves 1e-3 of the
+    jammer energy, i.e. about +30 dB over noise. Grade with residual_jnr_db, which reads that leftover directly.
+    """
     total = np.linalg.norm(XJ) ** 2
     return float(np.linalg.norm(U.conj().T @ XJ) ** 2 / total) if total > 0 else float("nan")
 
