@@ -32,7 +32,9 @@ out["S"]      # (M, K+L-1) total antenna streams (for Hankel/FFT tricks later)
 out["meta"]   # {"U_true": (N, r) or None, "r_true": int or None,
               #  "code_delay": {prn: float samples}, "cfg": cfg}
 ```
-`sim.metrics`: `project, detect, residual_jnr_db, gps_loss_db, max_angle`.
+`sim.metrics`: `project, detect, residual_jnr_db, gps_loss_db, max_angle, spatial_response`.
+`sim.save_sim(path, out)` / `sim.load_sim(path) -> out`: `.npz` or `.mat` by extension, same dict layout,
+config stored as JSON, no pickle. v5 `.mat` caps a single variable at 2 GB.
 
 ## Geometry
 ULA, x_m = m * lambda/2 (antenna 0 at origin), lambda = c/fc. Angle from broadside.
