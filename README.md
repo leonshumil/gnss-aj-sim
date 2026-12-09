@@ -33,6 +33,21 @@ Every field of `Config`, `Jammer` and `Gps` can be changed the same way (see `si
 `cfg.jammers.append(Jammer(-10, 50, "narrow", offset_hz=-1.3e6))`. Jammers with the same non-None
 `group` share one waveform (coherent multipath).
 
+## Import / export
+
+```python
+from sim import load_sim, save_sim
+
+save_sim("scenario.npz", out)     # or "scenario.mat" for MATLAB/Octave; any dict with "X" works
+back = load_sim("scenario.npz")   # same layout as simulate(): back["X"], back["XJ"], back["meta"]["cfg"], ...
+```
+
+A file holds X, S, XJ, XG, XW, U_true, the GPS code delays (`code_delay_prn`, `code_delay_samples`),
+the config as JSON (`cfg_json`) and the indexing rule; missing parts load as None. In MATLAB,
+`load('scenario.mat')` gives complex double arrays with the same names (indices are 1-based there).
+In the UI, the sidebar's "Import / export" box downloads the current scenario and shows an uploaded file
+(it needs a full export: X, the parts, U_true and the config).
+
 ## Interface (frozen)
 
 ```python

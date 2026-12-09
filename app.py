@@ -1,13 +1,14 @@
 """Streamlit UI: edit a scenario, choose a removal subspace, and see its effect. Run: streamlit run app.py"""
 import io
 from dataclasses import replace
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import streamlit as st
 
-from sim import Config, Gps, Jammer, default_config, metrics, simulate
+from sim import Config, Gps, Jammer, default_config, load_sim, metrics, save_sim, simulate
 
 JAM_COLS = ["kind", "angle_deg", "jnr_db", "offset_hz", "bw_hz", "group"]
 GPS_COLS = ["prn", "angle_deg", "snr_db", "doppler_hz"]
@@ -43,11 +44,8 @@ def make_config(M: int, L: int, K: int, seed: int, jams: tuple, sats: tuple) -> 
                   gps=[Gps(p, a, snr_db=s, doppler_hz=d) for p, a, s, d in sats])
 
 
-@st.cache_data(show_spinner="Simulating...", max_entries=4)
-def run(M: int, L: int, K: int, seed: int, jams: tuple, sats: tuple) -> dict:
-    """Simulate once per scenario, with the SVDs the r slider needs."""
-    cfg = make_config(M, L, K, seed, jams, sats)
-    out = simulate(cfg)
+def analyze(cfg: Config, out: dict) -> dict:
+    """SVDs the r slider needs, plus row 0 of the same scenario without jammers."""
     U_X, s_X, _ = np.linalg.svd(out["X"], full_matrices=False)
     U_J, s_J, _ = np.linalg.svd(out["XJ"], full_matrices=False)
     clean = simulate(replace(cfg, jammers=[]), return_parts=False)["X"][0]
@@ -56,15 +54,45 @@ def run(M: int, L: int, K: int, seed: int, jams: tuple, sats: tuple) -> dict:
             "s_W": np.linalg.svd(out["XW"], compute_uv=False), "clean_row0": clean}
 
 
+@st.cache_data(show_spinner="Simulating...", max_entries=4)
+def run(M: int, L: int, K: int, seed: int, jams: tuple, sats: tuple) -> dict:
+    """Simulate and analyze once per scenario."""
+    cfg = make_config(M, L, K, seed, jams, sats)
+    return analyze(cfg, simulate(cfg))
+
+
+@st.cache_data(show_spinner="Loading file...", max_entries=2)
+def run_file(data: bytes, name: str) -> dict:
+    """Load and analyze an uploaded export; it must hold X, XJ, XG, XW, U_true and the config."""
+    out = load_sim(io.BytesIO(data), fmt=Path(name).suffix.lstrip(".").lower())
+    cfg = out["meta"]["cfg"]
+    missing = [k for k in ("XJ", "XG", "XW") if out[k] is None]
+    missing += [k for k, v in (("U_true", out["meta"]["U_true"]), ("cfg_json", cfg)) if v is None]
+    if missing:
+        raise ValueError(f"{name} lacks {', '.join(missing)}; the UI needs a full export (save_sim of simulate(cfg))")
+    if out["X"].shape != (cfg.M * cfg.L, cfg.K):
+        raise ValueError(f"X has shape {out['X'].shape}, but its config says {(cfg.M * cfg.L, cfg.K)}")
+    return analyze(cfg, out)
+
+
+def export_bytes(cfg: Config, fmt: str) -> bytes:
+    """Re-simulate cfg (deterministic, same X as shown) and serialize it for download."""
+    buf = io.BytesIO()
+    save_sim(buf, simulate(cfg), fmt=fmt)
+    return buf.getvalue()
+
+
 def table(df: pd.DataFrame, cols: dict, key: str) -> pd.DataFrame:
     """Editable table with add/remove rows."""
     return st.data_editor(df, column_config=cols, num_rows="dynamic", hide_index=True, key=key)
 
 
-def sidebar() -> tuple[tuple, str]:
-    """Draw the sidebar; return the scenario tuple and the removal method."""
+def sidebar() -> tuple[tuple, str, object, object]:
+    """Draw the sidebar; return the scenario tuple, removal method, uploaded file (or None), import/export box."""
     d = default_config()
     sb = st.sidebar
+    box = sb.expander("Import / export")
+    upload = box.file_uploader("Import .npz / .mat (from Export or sim.save_sim)", type=["npz", "mat"])
     sb.header("Array")
     M = sb.slider("M (antennas)", 2, 32, d.M)
     L = sb.slider("L (taps)", 4, 64, d.L)
@@ -95,7 +123,7 @@ def sidebar() -> tuple[tuple, str]:
     except ValueError as e:
         st.error(str(e))
         st.stop()
-    return scenario, method
+    return scenario, method, upload, box
 
 
 def plot_spectrum(res: dict, r: int) -> plt.Figure:
@@ -158,13 +186,21 @@ def main() -> None:
     """Page layout."""
     st.set_page_config(page_title="GNSS anti-jamming simulator", layout="wide")
     st.title("GNSS anti-jamming simulator")
-    scenario, method = sidebar()
+    scenario, method, upload, box = sidebar()
     try:
-        res = run(*scenario)
-    except (AssertionError, ValueError, KeyError) as e:
-        st.error(f"Invalid scenario: {e}")
+        res = run_file(upload.getvalue(), upload.name) if upload else run(*scenario)
+    except Exception as e:  # bad table values or an unreadable / incomplete file
+        st.error(f"Invalid {'file' if upload else 'scenario'}: {e}")
         st.stop()
     cfg, meta, X = res["cfg"], res["meta"], res["X"]
+    if upload:
+        st.info(f"Showing imported file {upload.name}: the sidebar scenario is ignored until you remove it.")
+    else:
+        box.caption("Export holds X, S, XJ, XG, XW, U_true, code delays, the config and the indexing rule. "
+                    "Python: sim.load_sim(path). MATLAB: load('gnss_sim.mat').")
+        for f in ("npz", "mat"):
+            box.download_button(f"Export .{f}", data=lambda f=f: export_bytes(cfg, f), file_name=f"gnss_sim.{f}",
+                                mime="application/octet-stream", on_click="ignore")
     r_true = meta["r_true"]
     N = X.shape[0]
     r_max = min(N, 60)
