@@ -1,80 +1,167 @@
-"""Streamlit UI: edit a scenario, choose a removal subspace, and see its effect. Run: streamlit run app.py"""
+"""Streamlit UI: set up a scenario, press Run, see whether removing the jammer subspace saves GPS.
+
+Run: streamlit run app.py
+"""
 import io
+import time
+from collections.abc import Callable
 from dataclasses import replace
 from pathlib import Path
 
-import matplotlib.pyplot as plt
-import numpy as np
-import pandas as pd
-import streamlit as st
+import matplotlib
 
-from sim import Config, Gps, Jammer, default_config, load_sim, metrics, save_sim, simulate
-from sim.truth import gram_svd
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+import streamlit as st  # noqa: E402
+from matplotlib.figure import Figure  # noqa: E402
 
-JAM_COLS = ["kind", "angle_deg", "jnr_db", "offset_hz", "bw_hz", "group", "rate_deg_s"]
-GPS_COLS = ["prn", "angle_deg", "snr_db", "doppler_hz"]
+from sim import Config, Gps, Jammer, default_config, load_sim, metrics, save_sim, simulate  # noqa: E402
+from sim.fileio import config_to_json  # noqa: E402
+from sim.metrics import DETECT_THR  # noqa: E402
+from sim.sketch import COLORS, draw_scenario, sweep_end  # noqa: E402
+from sim.truth import gram_svd  # noqa: E402
+
+ss = st.session_state
 ANGLES = np.linspace(-90, 90, 721)
+K_CHOICES = [4000, 8000, 20000, 100000]
+R_MAX = 60
+METHODS = ["U_true", "Estimated (SVD of X)"]
+JAM_COLS = ["kind", "angle_deg", "jnr_db", "offset_mhz", "bw_mhz", "group", "rate_deg_s"]
+GPS_COLS = ["prn", "angle_deg", "snr_db", "doppler_hz"]
+TABS = ["Jammer structure", "Directions", "GPS detection"]
 
 
-def jammer_rows(df: pd.DataFrame) -> tuple[tuple, ...]:
-    """Table rows -> hashable jammer tuples; raises ValueError naming the bad row."""
-    rows = []
-    for i, r in df.dropna(how="all").iterrows():
+# ---------- scenarios and form <-> Config ----------
+
+def presets() -> dict[str, Config]:
+    """Named starting scenarios (fresh objects every call)."""
+    narrow, wide, near, four = default_config(), default_config(), default_config(), default_config()
+    narrow.jammers = narrow.jammers[:1]
+    wide.jammers = wide.jammers[1:]
+    near.gps[0].angle_deg = -38.0  # 2 deg from the wideband jammer: removal takes the GPS with it
+    four.jammers += [Jammer(-10.0, 50.0, "narrow", offset_hz=-1.3e6),
+                     Jammer(60.0, 55.0, "wide", offset_hz=1.0e6, bw_hz=0.5e6)]
+    four.gps.append(Gps(7, -60.0, doppler_hz=-2500.0))
+    moving = replace(default_config(), K=20000)
+    moving.jammers[0].rate_deg_s = 1000.0  # 5 deg sweep over 5 ms
+    return {"Default": default_config(), "Narrowband only": narrow, "Wideband only": wide,
+            "GPS next to wideband jammer": near, "4 jammers": four, "Moving jammer": moving}
+
+
+def jam_frame(cfg: Config) -> pd.DataFrame:
+    """Jammers of cfg as an editable table (MHz)."""
+    rows = [[j.kind, j.angle_deg, j.jnr_db, j.offset_hz / 1e6, j.bw_hz / 1e6, j.group, j.rate_deg_s]
+            for j in cfg.jammers]
+    return pd.DataFrame(rows, columns=JAM_COLS).astype({"group": "float"})
+
+
+def gps_frame(cfg: Config) -> pd.DataFrame:
+    """GPS satellites of cfg as an editable table."""
+    return pd.DataFrame([[g.prn, g.angle_deg, g.snr_db, g.doppler_hz] for g in cfg.gps], columns=GPS_COLS)
+
+
+def form_to_config(M: int, L: int, K: int, seed: int, jam: pd.DataFrame, gps: pd.DataFrame) -> Config:
+    """Form values -> Config; raises ValueError naming the bad table row."""
+    jammers = []
+    for i, r in jam.dropna(how="all").reset_index(drop=True).iterrows():
         if r["kind"] not in ("narrow", "wide") or r[JAM_COLS[1:5] + ["rate_deg_s"]].isna().any():
-            raise ValueError(f"jammer row {i}: kind must be narrow/wide and angle, JNR, offset, bw, rate must be set")
-        group = None if pd.isna(r["group"]) else int(r["group"])
-        rows.append((r["kind"], float(r["angle_deg"]), float(r["jnr_db"]), float(r["offset_hz"]),
-                     float(r["bw_hz"]), group, float(r["rate_deg_s"])))
-    return tuple(rows)
-
-
-def gps_rows(df: pd.DataFrame) -> tuple[tuple, ...]:
-    """Table rows -> hashable GPS tuples; raises ValueError naming the bad row."""
-    rows = []
-    for i, r in df.dropna(how="all").iterrows():
+            raise ValueError(f"Jammer row {i + 1}: choose a type and fill angle, power, offset, bandwidth and rate.")
+        jammers.append(Jammer(float(r["angle_deg"]), float(r["jnr_db"]), r["kind"],
+                              offset_hz=float(r["offset_mhz"]) * 1e6, bw_hz=float(r["bw_mhz"]) * 1e6,
+                              group=None if pd.isna(r["group"]) else int(r["group"]),
+                              rate_deg_s=float(r["rate_deg_s"])))
+    sats = []
+    for i, r in gps.dropna(how="all").reset_index(drop=True).iterrows():
         if r[GPS_COLS].isna().any() or not 1 <= r["prn"] <= 10:
-            raise ValueError(f"GPS row {i}: all fields must be set and prn must be 1-10")
-        rows.append((int(r["prn"]), float(r["angle_deg"]), float(r["snr_db"]), float(r["doppler_hz"])))
-    return tuple(rows)
+            raise ValueError(f"GPS row {i + 1}: fill every field; PRN must be 1-10.")
+        sats.append(Gps(int(r["prn"]), float(r["angle_deg"]), snr_db=float(r["snr_db"]),
+                        doppler_hz=float(r["doppler_hz"])))
+    return Config(M=int(M), L=int(L), K=int(K), seed=int(seed), jammers=jammers, gps=sats)
 
 
-def make_config(M: int, L: int, K: int, seed: int, jams: tuple, sats: tuple) -> Config:
-    """Plain tuples -> Config."""
-    return Config(M=M, L=L, K=K, seed=seed,
-                  jammers=[Jammer(a, j, k, offset_hz=o, bw_hz=b, group=g, rate_deg_s=v)
-                           for k, a, j, o, b, g, v in jams],
-                  gps=[Gps(p, a, snr_db=s, doppler_hz=d) for p, a, s, d in sats])
+def load_into_form(cfg: Config) -> None:
+    """Fill the form widgets with cfg (call before the form is drawn, e.g. from a callback)."""
+    ss.form_cfg = cfg
+    ss.M, ss.L, ss.K, ss.seed = cfg.M, cfg.L, cfg.K, cfg.seed
+    ss.form_ver = ss.get("form_ver", 0) + 1  # new table keys -> tables restart from cfg
 
+
+def on_preset() -> None:
+    """Preset chosen: fill the form; results stay until Run."""
+    load_into_form(presets()[ss.preset])
+    ss.form_dirty = True
+
+
+# ---------- computation (only on Run or import) ----------
 
 def analyze(cfg: Config, out: dict) -> dict:
-    """SVDs the r slider needs, plus row 0 of the same scenario without jammers."""
+    """Everything later views need: X, parts' spectra, both bases, and row 0 without jammers."""
     U_X, s_X = gram_svd(out["X"])
     U_J, s_J = gram_svd(out["XJ"])
     clean = simulate(replace(cfg, jammers=[]), return_parts=False)["X"][0]
     return {"cfg": cfg, "X": out["X"], "XJ": out["XJ"], "XG": out["XG"], "meta": out["meta"],
-            "U_X": U_X, "s_X": s_X, "U_J": U_J, "s_J": s_J,
-            "s_W": gram_svd(out["XW"])[1], "clean_row0": clean}
+            "U_X": U_X, "s_X": s_X, "U_J": U_J, "s_J": s_J, "s_W": gram_svd(out["XW"])[1], "clean_row0": clean}
 
 
-@st.cache_data(show_spinner="Simulating...", max_entries=4)
-def run(M: int, L: int, K: int, seed: int, jams: tuple, sats: tuple) -> dict:
-    """Simulate and analyze once per scenario."""
-    cfg = make_config(M, L, K, seed, jams, sats)
-    return analyze(cfg, simulate(cfg))
+def evaluate(res: dict, method: str, r: int) -> dict:
+    """Project with the chosen r directions; metrics and detections for the banner and details."""
+    cfg, meta, X = res["cfg"], res["meta"], res["X"]
+    r = min(r, X.shape[0])
+    U = (res["U_J"] if method == METHODS[0] else res["U_X"])[:, :r]
+    row0 = X[0] - U[0] @ (U.conj().T @ X)  # row 0 of project(X, U), without forming the whole matrix
+    dets = {g.prn: [metrics.detect(y, g.prn, cfg.fs, g.doppler_hz, meta["code_delay"][g.prn])
+                    for y in (res["clean_row0"], X[0], row0)] for g in cfg.gps}
+    have_jam = meta["r_true"] > 0
+    return {"method": method, "r": r, "U": U, "dets": dets,
+            "jam_left": metrics.residual_jnr_db(res["XJ"], U) if have_jam else None,
+            "gps_lost": -metrics.gps_loss_db(res["XG"], U) if cfg.gps else None,
+            "angle": np.degrees(metrics.max_angle(U, meta["U_true"])) if have_jam and r > 0 else None}
 
 
-@st.cache_data(show_spinner="Loading file...", max_entries=2)
-def run_file(data: bytes, name: str) -> dict:
-    """Load and analyze an uploaded export; it must hold X, XJ, XG, XW, U_true and the config."""
+def show_result(res: dict, method: str, r: int, source: str, reused: bool, seconds: float) -> None:
+    """Store a finished run: results, evaluation, sketch; clears the 'inputs changed' note."""
+    ss.res, ss.view = res, evaluate(res, method, r)
+    ss.sketch_png = render(lambda: draw_scenario(res["cfg"]))
+    ss.run_id = ss.get("run_id", 0) + 1
+    ss.details = {}
+    ss.run_info = {"source": source, "reused": reused, "seconds": seconds}
+    ss.form_dirty = False
+
+
+def run_form(cfg: Config, method: str, r: int) -> None:
+    """Run button: simulate cfg (reused if unchanged); r resets to r_true when the scenario changed."""
+    key = config_to_json(cfg)
+    t = time.perf_counter()
+    reused = ss.get("sim_key") == key and "res" in ss
+    if reused:
+        res = ss.res
+    else:
+        res = analyze(cfg, simulate(cfg))
+        ss.sim_key = key
+        r = min(res["meta"]["r_true"], R_MAX)
+        ss.pending_r = r  # the slider shows r_true after the rerun
+    show_result(res, method, r, "form", reused, time.perf_counter() - t)
+
+
+def run_upload(name: str, data: bytes) -> None:
+    """Import: load a save_sim file, show it, and fill the form with its scenario."""
     out = load_sim(io.BytesIO(data), fmt=Path(name).suffix.lstrip(".").lower())
     cfg = out["meta"]["cfg"]
     missing = [k for k in ("XJ", "XG", "XW") if out[k] is None]
     missing += [k for k, v in (("U_true", out["meta"]["U_true"]), ("cfg_json", cfg)) if v is None]
     if missing:
-        raise ValueError(f"{name} lacks {', '.join(missing)}; the UI needs a full export (save_sim of simulate(cfg))")
+        raise ValueError(f"it lacks {', '.join(missing)}; the UI needs a full export (save_sim of simulate(cfg)).")
     if out["X"].shape != (cfg.M * cfg.L, cfg.K):
-        raise ValueError(f"X has shape {out['X'].shape}, but its config says {(cfg.M * cfg.L, cfg.K)}")
-    return analyze(cfg, out)
+        raise ValueError(f"X has shape {out['X'].shape}, but its config says {(cfg.M * cfg.L, cfg.K)}.")
+    t = time.perf_counter()
+    res = analyze(cfg, out)
+    ss.sim_key = config_to_json(cfg)
+    load_into_form(cfg)
+    r = min(res["meta"]["r_true"], R_MAX)
+    ss.r, ss.method = r, METHODS[0]
+    show_result(res, METHODS[0], r, f"file {name}", False, time.perf_counter() - t)
 
 
 def export_bytes(cfg: Config, fmt: str) -> bytes:
@@ -84,173 +171,239 @@ def export_bytes(cfg: Config, fmt: str) -> bytes:
     return buf.getvalue()
 
 
-def table(df: pd.DataFrame, cols: dict, key: str) -> pd.DataFrame:
-    """Editable table with add/remove rows."""
-    return st.data_editor(df, column_config=cols, num_rows="dynamic", hide_index=True, key=key)
+# ---------- plot style (used by every figure) ----------
+
+def plot_rc() -> dict:
+    """Matplotlib settings from the active Streamlit theme: transparent, theme text, thin grid, open frame."""
+    dark = st.get_option("theme.base") != "light"
+    text, grid = ("#FAFAFA", "#3A3F4B") if dark else ("#31333F", "#E2E4E9")
+    return {"figure.facecolor": "none", "axes.facecolor": "none", "savefig.transparent": True,
+            "text.color": text, "axes.labelcolor": text, "axes.titlecolor": text, "xtick.color": text,
+            "ytick.color": text, "legend.labelcolor": text, "axes.edgecolor": grid, "axes.spines.top": False,
+            "axes.spines.right": False, "axes.grid": True, "grid.color": grid, "grid.linewidth": 0.5,
+            "legend.frameon": False, "font.size": 9, "axes.titlesize": 9}
 
 
-def sidebar() -> tuple[tuple, str, object, object]:
-    """Draw the sidebar; return the scenario tuple, removal method, uploaded file (or None), import/export box."""
-    d = default_config()
+def render(draw: Callable[[], Figure]) -> bytes:
+    """Draw a figure in the app style and return it as PNG bytes."""
+    with plt.rc_context(plot_rc()):
+        fig = draw()
+        buf = io.BytesIO()
+        fig.savefig(buf, format="png", dpi=110)
+        plt.close(fig)
+    return buf.getvalue()
+
+
+def fig_spectrum(res: dict, r: int) -> Figure:
+    """Singular values of X, XJ, XW with the removed count r."""
+    fig, ax = plt.subplots(figsize=(10, 3.6), layout="constrained")
+    fg = plt.rcParams["text.color"]
+    for s, label, color, style in [(res["s_X"], "X (received)", fg, "-"),
+                                   (res["s_J"], "jammers only", COLORS["jammer"], "--"),
+                                   (res["s_W"], "noise only", COLORS["noise"], ":")]:
+        ax.semilogy(np.arange(1, s.size + 1), np.maximum(s, 1e-12), style, color=color, label=label, lw=1.4)
+    ax.axvline(r + 0.5, color=COLORS["after"], lw=1.2, label=f"removed: r = {r}")
+    ax.set(xlabel="direction index i", ylabel="singular value",
+           title=f"Jammer structure: r_true = {res['meta']['r_true']} directions above the noise")
+    fig.legend(loc="outside right upper")
+    return fig
+
+
+def fig_spatial(res: dict, U: np.ndarray) -> Figure:
+    """Beam power vs angle before and after removal, with jammer and GPS directions."""
+    cfg, X = res["cfg"], res["X"]
+    before = metrics.spatial_response(X, cfg.M, cfg.L, cfg.fc, ANGLES)
+    after = metrics.spatial_response(metrics.project(X, U), cfg.M, cfg.L, cfg.fc, ANGLES)
+    fig, ax = plt.subplots(figsize=(10, 3.6), layout="constrained")
+    ax.plot(ANGLES, before, color=plt.rcParams["text.color"], lw=1.2, label="received X")
+    ax.plot(ANGLES, after, color=COLORS["after"], lw=1.4, label="after removal")
+    for i, j in enumerate(cfg.jammers):
+        ax.axvline(j.angle_deg, color=COLORS["jammer"], lw=0.9, ls="--", label="jammer" if i == 0 else None)
+        if j.rate_deg_s:
+            end = sweep_end(j, cfg)
+            ax.axvspan(min(j.angle_deg, end), max(j.angle_deg, end), color=COLORS["jammer"], alpha=0.15, lw=0)
+            ax.axvline(end, color=COLORS["jammer"], lw=0.9, ls=":")
+    for i, g in enumerate(cfg.gps):
+        ax.axvline(g.angle_deg, color=COLORS["gps"], lw=0.9, ls=":", label="GPS" if i == 0 else None)
+    ax.set(xlabel="angle (deg)", ylabel="beam power (dB over noise)",
+           title="Directions: nulls appear at the jammer angles (dotted jammer line = end of a sweep)")
+    fig.legend(loc="outside right upper")
+    return fig
+
+
+def fig_correlation(res: dict, dets: dict) -> Figure:
+    """Per PRN: code correlation without jammer, jammed, and after removal."""
+    cfg = res["cfg"]
+    fig, axes = plt.subplots(len(cfg.gps), 3, figsize=(10, 2.7 * len(cfg.gps)), layout="constrained",
+                             squeeze=False)  # own y scale per panel: jammed power is ~1e6 x the others
+    fg = plt.rcParams["text.color"]
+    for row, g in zip(axes, cfg.gps):
+        for ax, name, color, d in zip(row, ["no jammer", "jammed", "after removal"],
+                                      [fg, COLORS["jammer"], COLORS["after"]], dets[g.prn]):
+            y = d["corr"]
+            f = max(1, y.size // 1000)  # max-envelope to ~1000 points: keeps the peak
+            ax.plot(np.arange(0, y.size - y.size % f, f), y[: y.size - y.size % f].reshape(-1, f).max(axis=1),
+                    color=color, lw=0.7)
+            ax.axvline(res["meta"]["code_delay"][g.prn], color=COLORS["gps"], lw=1, ls="--")
+            verdict = "detected" if d["detected"] else "lost"
+            ax.set_title(f"PRN {g.prn}, {name}\npeak {d['peak_ratio']:.1f} (threshold {DETECT_THR:g}): {verdict}")
+            ax.set_xlabel("code phase (samples)")
+        row[0].set_ylabel("correlation power")
+    return fig
+
+
+# ---------- page ----------
+
+def sidebar() -> None:
+    """Preset picker and import / export."""
     sb = st.sidebar
-    box = sb.expander("Import / export")
-    upload = box.file_uploader("Import .npz / .mat (from Export or sim.save_sim)", type=["npz", "mat"])
-    sb.header("Array")
-    M = sb.slider("M (antennas)", 2, 32, d.M)
-    L = sb.slider("L (taps)", 4, 64, d.L)
-    K = sb.selectbox("K (snapshots)", [4000, 8000, 20000, 100000])
-    seed = int(sb.number_input("seed", value=d.seed, step=1))
-    sb.caption(f"fs = {d.fs / 1e6:g} MHz, fc = {d.fc / 1e9:.5f} GHz (fixed)")
-    with sb:
-        st.header("Jammers")
-        jam_df = pd.DataFrame([[j.kind, j.angle_deg, j.jnr_db, j.offset_hz, j.bw_hz, j.group, j.rate_deg_s]
-                               for j in d.jammers],
-                              columns=JAM_COLS).astype({"group": "float"})
-        jam_df = table(jam_df, {
-            "kind": st.column_config.SelectboxColumn("kind", options=["narrow", "wide"], required=True),
-            "angle_deg": st.column_config.NumberColumn("angle_deg", min_value=-90, max_value=90),
-            "group": st.column_config.NumberColumn("group", min_value=0, step=1, help="blank = independent"),
-        }, "jammers")
-        st.header("GPS")
-        gps_df = pd.DataFrame([[g.prn, g.angle_deg, g.snr_db, g.doppler_hz] for g in d.gps], columns=GPS_COLS)
-        gps_df = table(gps_df, {
-            "prn": st.column_config.NumberColumn("prn", min_value=1, max_value=10, step=1),
-            "snr_db": st.column_config.NumberColumn(
-                "snr_db", help="dB re noise per sample: -20 dB = worst case (min -128.5 dBm), -15 dB typical"),
-            "angle_deg": st.column_config.NumberColumn("angle_deg", min_value=-90, max_value=90),
-        }, "gps")
-        st.header("Removal")
-        method = st.radio("subspace U", ["U_true", "Uhat (top-r SVD of X)"])
-    try:
-        scenario = (M, L, int(K), seed, jammer_rows(jam_df), gps_rows(gps_df))
-    except ValueError as e:
-        st.error(str(e))
-        st.stop()
-    return scenario, method, upload, box
+    sb.selectbox("Preset", list(presets()), key="preset", on_change=on_preset,
+                 help="Fills the scenario form. Press Run simulation to compute it.")
+    sb.caption("Edit the scenario in the main panel, then press **Run simulation**.")
+    with sb.expander("Import / export"):
+        upload = st.file_uploader("Import .npz / .mat (from Export or sim.save_sim)", type=["npz", "mat"])
+        if upload is not None and ss.get("upload_id") != upload.file_id:
+            ss.upload_id = upload.file_id
+            try:
+                run_upload(upload.name, upload.getvalue())
+            except Exception as e:  # unreadable or incomplete file: report, keep the current results
+                ss.upload_error = f"Could not import {upload.name}: {e}"
+        if "res" in ss:
+            st.caption("Export holds X, S, XJ, XG, XW, U_true, code delays, the config and the indexing rule. "
+                       "Python: sim.load_sim(path). MATLAB: load('gnss_sim.mat').")
+            cfg = ss.res["cfg"]
+            for f in ("npz", "mat"):
+                st.download_button(f"Export .{f}", data=lambda f=f: export_bytes(cfg, f),
+                                   file_name=f"gnss_sim.{f}", mime="application/octet-stream", on_click="ignore")
 
 
-def plot_spectrum(res: dict, r: int) -> plt.Figure:
-    """Singular values of X, XJ, XW with the chosen r marked."""
-    fig, ax = plt.subplots(figsize=(7, 3.5))
-    curves = [(res["s_X"], "X", "-"), (res["s_J"], "XJ (jammers)", "--"), (res["s_W"], "XW (noise)", ":")]
-    for s, label, style in curves:
-        ax.semilogy(np.arange(1, s.size + 1), np.maximum(s, 1e-12), style, label=label)
-    ax.axvline(r + 0.5, color="k", lw=0.8)
-    ax.set(xlabel="index i", ylabel="sigma_i", title=f"Singular values (line: r = {r})")
-    ax.legend()
-    fig.tight_layout()
-    return fig
+def scenario_form() -> tuple[bool, tuple]:
+    """The one form holding every input; returns (Run pressed, raw form values)."""
+    cfg, ver = ss.form_cfg, ss.form_ver
+    with st.expander("Scenario", expanded=True), st.form("scenario", border=False):
+        c_arr, c_jam, c_gps = st.columns([1, 3, 1.8], gap="medium")
+        with c_arr:
+            st.markdown("**Array**")
+            M = st.number_input("Antennas M", min_value=2, max_value=64, step=1, key="M")
+            L = st.number_input("Taps L", min_value=2, max_value=128, step=1, key="L")
+            K = st.selectbox("Snapshots K", sorted(set(K_CHOICES) | {ss.K}), key="K",
+                             format_func=lambda k: f"{k} ({k / cfg.fs * 1e3:g} ms)")
+            seed = st.number_input("Seed", step=1, key="seed")
+            st.caption(f"fs = {cfg.fs / 1e6:g} MHz, fc = {cfg.fc / 1e6:.2f} MHz (fixed)")
+        with c_jam:
+            st.markdown("**Jammers**")
+            jam = st.data_editor(jam_frame(cfg), key=f"jam_{ver}", num_rows="dynamic", hide_index=True, column_config={
+                "kind": st.column_config.SelectboxColumn("Type", options=["narrow", "wide"], required=True),
+                "angle_deg": st.column_config.NumberColumn("Angle (deg)", min_value=-90, max_value=90),
+                "jnr_db": st.column_config.NumberColumn("Power (dB over noise)"),
+                "offset_mhz": st.column_config.NumberColumn("Offset (MHz)", format="%.3g"),
+                "bw_mhz": st.column_config.NumberColumn("Bandwidth (MHz)", min_value=0, format="%.3g",
+                                                        help="Used by wide jammers only"),
+                "group": st.column_config.NumberColumn("Group", min_value=0, step=1,
+                                                       help="Same number = one shared waveform (multipath). "
+                                                            "Blank = independent."),
+                "rate_deg_s": st.column_config.NumberColumn("Rate (deg/s)", help="Angle sweep speed; 0 = fixed"),
+            })
+        with c_gps:
+            st.markdown("**GPS satellites**")
+            gps = st.data_editor(gps_frame(cfg), key=f"gps_{ver}", num_rows="dynamic", hide_index=True, column_config={
+                "prn": st.column_config.NumberColumn("PRN", min_value=1, max_value=10, step=1),
+                "angle_deg": st.column_config.NumberColumn("Angle (deg)", min_value=-90, max_value=90),
+                "snr_db": st.column_config.NumberColumn(
+                    "Power (dB, -20 = worst case)",
+                    help="dB re noise per sample: -20 dB = worst case (min -128.5 dBm), -15 dB typical"),
+                "doppler_hz": st.column_config.NumberColumn("Doppler (Hz)"),
+            })
+        c_m, c_r, c_run = st.columns([1.3, 3, 1.2], gap="medium", vertical_alignment="bottom")
+        method = c_m.radio("Directions", METHODS, key="method", horizontal=True,
+                           help="U_true: the true jammer directions. Estimated: top-r singular vectors of X.")
+        r = c_r.slider("Removed directions r", 0, R_MAX, key="r", help="Set to r_true after each new scenario")
+        run = c_run.form_submit_button("Run simulation", type="primary", width="stretch")
+    return run, (M, L, K, seed, jam, gps, method, r)
 
 
-def plot_correlation(prn: int, panels: list[tuple[str, dict]], code_delay: float) -> plt.Figure:
-    """GPS code-phase correlation for one PRN: no jammer / jammed / projected."""
-    fig, axes = plt.subplots(1, 3, figsize=(12, 2.8))
-    for ax, (title, d) in zip(axes, panels):
-        y = np.sqrt(d["corr"])
-        f = max(1, y.size // 1000)  # max-envelope to ~1000 points: keeps the peak, draws 4x faster
-        ax.plot(np.arange(0, y.size - y.size % f, f), y[: y.size - y.size % f].reshape(-1, f).max(axis=1), lw=0.6)
-        ax.axvline(code_delay, color="r", lw=0.8, ls="--")
-        ax.set_title(f"PRN {prn} {title}\npeak_ratio {d['peak_ratio']:.1f}, detected {d['detected']}", fontsize=9)
-        ax.set_xlabel("code phase (samples)")
-    axes[0].set_ylabel("|corr|")
-    fig.tight_layout()
-    return fig
+def banner(res: dict, view: dict) -> None:
+    """One line: is GPS detected after removal?"""
+    if not res["cfg"].gps:
+        st.info("No GPS satellites in this scenario.")
+        return
+    after = {prn: d[2] for prn, d in view["dets"].items()}
+    peaks = ", ".join(f"PRN {p} peak {d['peak_ratio']:.1f}" for p, d in after.items())
+    if all(d["detected"] for d in after.values()):
+        st.success(f"GPS detected after removal ({peaks}, threshold {DETECT_THR:g})")
+    else:
+        lost = ", ".join(f"PRN {p}" for p, d in after.items() if not d["detected"])
+        st.error(f"GPS lost after removal: {lost} ({peaks}, threshold {DETECT_THR:g})")
 
 
-def plot_spatial(before: np.ndarray, after: np.ndarray, cfg: Config) -> plt.Figure:
-    """Beam power vs angle for X and project(X, U), with source angles marked."""
-    fig, ax = plt.subplots(figsize=(7, 3.5))
-    ax.plot(ANGLES, before, label="X")
-    ax.plot(ANGLES, after, label="project(X, U)")
-    t_end = (cfg.K + cfg.L - 2) / cfg.fs
-    for j in cfg.jammers:
-        ax.axvline(j.angle_deg, color="r", lw=0.8, ls="--")
-        if j.rate_deg_s:  # moving: shade the sweep, dotted line at the end angle
-            end = j.angle_deg + j.rate_deg_s * t_end
-            ax.axvspan(min(j.angle_deg, end), max(j.angle_deg, end), color="r", alpha=0.08)
-            ax.axvline(end, color="r", lw=0.8, ls=":")
-    for g in cfg.gps:
-        ax.axvline(g.angle_deg, color="g", lw=0.8, ls=":")
-    ax.set(xlabel="angle (deg)", ylabel="dB re noise",
-           title="Spatial response, tap 0 (red: jammers, dotted = end of sweep; green: GPS)")
-    ax.legend()
-    fig.tight_layout()
-    return fig
+def metric_row(res: dict, view: dict) -> None:
+    """Five headline numbers with plain-word tooltips."""
+    def num(x: float | None, fmt: str) -> str:
+        return "n/a" if x is None else fmt.format(x)
+
+    c = st.columns(5)
+    c[0].metric("Jammer directions", res["meta"]["r_true"],
+                help="How many independent directions the jammers take up above the noise (true value).")
+    c[1].metric("Removed", view["r"], help="How many directions were projected out of the received data.")
+    c[2].metric("Jammer left", num(view["jam_left"], "{:.1f} dB"),
+                help="Jammer power remaining after removal, relative to the noise. Below 0 dB = buried in noise.")
+    c[3].metric("GPS lost", num(view["gps_lost"], "{:.2f} dB"),
+                help="How much GPS energy the removal also took. 0 dB = none.")
+    c[4].metric("Subspace error", num(view["angle"], "{:.1f} deg"),
+                help="Largest angle between the removed directions and the true jammer directions. 0 = exact.")
 
 
-def show(fig: plt.Figure) -> None:
-    """Render a figure at 110 dpi and free it (st.pyplot's fixed 200 dpi + tight crop costs ~0.3 s per rerun)."""
-    buf = io.BytesIO()
-    fig.savefig(buf, format="png", dpi=110)
-    plt.close(fig)
-    st.image(buf)
-
-
-def fmt(x: float | None, unit: str = "") -> str:
-    """Metric text, n/a when undefined."""
-    return "n/a" if x is None or not np.isfinite(x) else f"{x:.2f}{unit}"
+def details(res: dict, view: dict) -> None:
+    """Collapsed plots; each is drawn only when its tab is open, once per run."""
+    with st.expander("Details", key="details_open", on_change="rerun") as box:
+        if not box.open:
+            return
+        for name, tab in zip(TABS, st.tabs(TABS, key="details_tab", on_change="rerun")):
+            if not tab.open:
+                continue
+            with tab:
+                if name == "GPS detection" and not res["cfg"].gps:
+                    st.info("No GPS satellites in this scenario.")
+                    continue
+                if name not in ss.details:
+                    draw = {"Jammer structure": lambda: fig_spectrum(res, view["r"]),
+                            "Directions": lambda: fig_spatial(res, view["U"]),
+                            "GPS detection": lambda: fig_correlation(res, view["dets"])}[name]
+                    ss.details[name] = render(draw)
+                st.image(ss.details[name], width="stretch")
 
 
 def main() -> None:
-    """Page layout."""
+    """Page layout: sidebar, scenario form, banner, metrics, sketch, details."""
     st.set_page_config(page_title="GNSS anti-jamming simulator", layout="wide")
+    if "form_cfg" not in ss:
+        load_into_form(default_config())
+        ss.method, ss.r = METHODS[0], 0
+    if "pending_r" in ss:
+        ss.r = ss.pop("pending_r")
     st.title("GNSS anti-jamming simulator")
-    scenario, method, upload, box = sidebar()
-    try:
-        res = run_file(upload.getvalue(), upload.name) if upload else run(*scenario)
-    except Exception as e:  # bad table values or an unreadable / incomplete file
-        st.error(f"Invalid {'file' if upload else 'scenario'}: {e}")
-        st.stop()
-    cfg, meta, X = res["cfg"], res["meta"], res["X"]
-    if upload:
-        st.info(f"Showing imported file {upload.name}: the sidebar scenario is ignored until you remove it.")
-    else:
-        box.caption("Export holds X, S, XJ, XG, XW, U_true, code delays, the config and the indexing rule. "
-                    "Python: sim.load_sim(path). MATLAB: load('gnss_sim.mat').")
-        for f in ("npz", "mat"):
-            box.download_button(f"Export .{f}", data=lambda f=f: export_bytes(cfg, f), file_name=f"gnss_sim.{f}",
-                                mime="application/octet-stream", on_click="ignore")
-    r_true = meta["r_true"]
-    N = X.shape[0]
-    r_max = min(N, 60)
-    r = st.sidebar.slider("r", 0, r_max, min(r_true, r_max))
-    U = (res["U_J"] if method == "U_true" else res["U_X"])[:, :r]
-    P = metrics.project(X, U)
-
-    have_jam = r_true > 0
-    c = st.columns(5)
-    c[0].metric("r_true", r_true)
-    c[1].metric("r used", r)
-    c[2].metric("max_angle (deg)", fmt(np.degrees(metrics.max_angle(U, meta["U_true"]))
-                                       if have_jam and r > 0 else None))
-    c[3].metric("residual_jnr_db", fmt(metrics.residual_jnr_db(res["XJ"], U) if have_jam else None, " dB"))
-    c[4].metric("gps_loss_db", fmt(metrics.gps_loss_db(res["XG"], U) if cfg.gps else None, " dB"))
-    if method == "U_true":
-        st.caption("U_true here = top-r singular vectors of XJ (equals meta['U_true'] at r = r_true).")
-
-    left, right = st.columns(2)
-    with left:
-        show(plot_spectrum(res, r))
-    with right:
-        show(plot_spatial(metrics.spatial_response(X, cfg.M, cfg.L, cfg.fc, ANGLES),
-                          metrics.spatial_response(P, cfg.M, cfg.L, cfg.fc, ANGLES), cfg))
-
-    for g in cfg.gps:
-        cd = meta["code_delay"][g.prn]
-        panels = [(name, metrics.detect(y, g.prn, cfg.fs, g.doppler_hz, cd))
-                  for name, y in [("no jammer", res["clean_row0"]), ("jammed", X[0]), ("projected", P[0])]]
-        show(plot_correlation(g.prn, panels, cd))
-
-    with st.expander("What am I looking at"):
-        st.markdown(
-            "X stacks L delayed samples from each of M antennas, so jammers occupy a few strong directions "
-            "(left plot: X follows XJ down to the noise floor at about r_true). "
-            "Removing the chosen r-dimensional subspace U puts nulls at the jammer angles (right plot) "
-            "while leaving the noise floor elsewhere near 0 dB. "
-            "The GPS signal sits 20 dB below the noise, so it only shows up after correlating 1 ms with its "
-            "C/A code (bottom plots): a sharp peak at the red line means the satellite is detected. "
-            "Steer a GPS satellite onto a jammer angle, or choose r too large, and the projection removes GPS "
-            "too: gps_loss_db grows and the projected peak drops.")
+    sidebar()
+    run, (M, L, K, seed, jam, gps, method, r) = scenario_form()
+    if ss.get("form_dirty"):
+        st.caption("Inputs changed, press Run")
+    if ss.get("upload_error"):
+        st.error(ss.pop("upload_error"))
+    if run or "res" not in ss:  # Run pressed, or first page load
+        try:
+            run_form(form_to_config(M, L, K, seed, jam, gps), method, r)
+        except Exception as e:  # bad table values or an invalid scenario: keep the previous results
+            st.error(f"Cannot run this scenario: {e}")
+        if "pending_r" in ss:
+            st.rerun()
+    if "res" not in ss:
+        return
+    res, view, info = ss.res, ss.view, ss.run_info
+    banner(res, view)
+    metric_row(res, view)
+    how = "same scenario, simulation reused" if info["reused"] else f"computed in {info['seconds']:.1f} s"
+    st.caption(f"Run {ss.run_id}: {'imported ' + info['source'][5:] if info['source'] != 'form' else how}")
+    st.image(ss.sketch_png, width="stretch")
+    details(res, view)
 
 
 main()
