@@ -66,3 +66,15 @@ def test_scale():
     print(f"\nM=16 L=32 K=20000: simulate {dt:.2f} s, X {out['X'].shape}, {out['X'].nbytes / 1e6:.0f} MB")
     assert out["XJ"] is None and out["meta"]["U_true"] is None and out["meta"]["r_true"] is None
     assert dt < 5
+
+
+def test_spatial_response_nulls_jammer():
+    cfg = replace(default_config(), jammers=[Jammer(30.0, 60.0, "narrow", offset_hz=0.2e6)], gps=[])
+    out = simulate(cfg)
+    angles = np.linspace(-90, 90, 721)
+    before = metrics.spatial_response(out["X"], cfg.M, cfg.L, cfg.fc, angles)
+    after = metrics.spatial_response(metrics.project(out["X"], out["meta"]["U_true"]), cfg.M, cfg.L, cfg.fc, angles)
+    i30 = np.argmin(np.abs(angles - 30))
+    print(f"\nbeam at 30 deg: {before[i30]:.1f} dB before, {after[i30]:.1f} dB after projection")
+    assert abs(angles[np.argmax(before)] - 30) < 1
+    assert before[i30] > 55 and after[i30] < 5

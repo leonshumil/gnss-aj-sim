@@ -10,6 +10,7 @@ any jammer-removal method.
 pip install -r requirements.txt
 pytest -q              # checks 1-6
 python run_demo.py     # prints the check-6 table, writes figs/spectrum.png and figs/correlation.png
+streamlit run app.py   # interactive UI: edit jammers/GPS, pick U and r, see spectrum, nulls and detection
 ```
 
 ## New scenario

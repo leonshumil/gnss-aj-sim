@@ -2,6 +2,7 @@
 import numpy as np
 from scipy.linalg import subspace_angles
 
+from .array import C, positions
 from .signals import ca_replica
 
 DETECT_THR = 20.0  # pure noise gives peak_ratio ~ ln(4000) ~ 8.5; GPS at -20 dB gives ~ 40
@@ -45,3 +46,11 @@ def residual_jnr_db(XJ: np.ndarray, U: np.ndarray) -> float:
 def gps_loss_db(XG: np.ndarray, U: np.ndarray) -> float:
     """Fraction of GPS energy kept after projection, in dB (<= 0)."""
     return float(10 * np.log10(np.linalg.norm(project(XG, U)) ** 2 / np.linalg.norm(XG) ** 2))
+
+
+def spatial_response(X: np.ndarray, M: int, L: int, fc: float, angles_deg: np.ndarray) -> np.ndarray:
+    """Narrowband beam power of the tap-0 rows of X toward each angle, dB re unit noise per antenna."""
+    X0 = X[::L]  # rows m*L: antenna m, newest tap, (M, K)
+    R = X0 @ X0.conj().T / X0.shape[1]
+    A = np.exp(-2j * np.pi * fc * np.sin(np.deg2rad(np.asarray(angles_deg)))[:, None] * positions(M, fc) / C)
+    return 10 * np.log10(np.einsum("am,mn,an->a", A.conj(), R, A).real / M)
