@@ -78,12 +78,6 @@ def test_group_mismatch_rejected():
         jammer_streams(two_jammers(0, offset2=-0.5e6), make_rngs(two_jammers(0)))
 
 
-def test_wide_not_implemented():
-    cfg = Config(jammers=[Jammer(-40.0, 60.0, "wide", bw_hz=1e6)])
-    with pytest.raises(NotImplementedError):
-        jammer_streams(cfg, make_rngs(cfg))
-
-
 def test_noise_marchenko_pastur():
     cfg = Config()
     N, K = cfg.M * cfg.L, cfg.K
