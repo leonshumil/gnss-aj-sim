@@ -1,8 +1,14 @@
-"""Signal generators: noise and jammers as complex baseband antenna streams."""
+"""Signal generators: noise, jammers and GPS C/A as complex baseband antenna streams."""
+from functools import lru_cache
+
 import numpy as np
 
 from .array import delays
 from .config import Config, Jammer
+
+CHIP_RATE = 1.023e6
+CA_TAPS = {1: (2, 6), 2: (3, 7), 3: (4, 8), 4: (5, 9), 5: (1, 9),
+           6: (2, 10), 7: (1, 8), 8: (2, 9), 9: (3, 10), 10: (2, 3)}
 
 
 def db2amp(db: float) -> float:
@@ -82,3 +88,44 @@ def jammer_streams(cfg: Config, rngs: dict) -> np.ndarray:
             raise ValueError(f"unknown jammer kind {j.kind!r}")
         S += db2amp(j.jnr_db) * stream
     return S
+
+
+@lru_cache(maxsize=None)
+def _ca_bits(prn: int) -> tuple[int, ...]:
+    """Raw 0/1 C/A chips for one PRN from the G1/G2 shift registers."""
+    s1, s2 = CA_TAPS[prn]
+    g1, g2 = [1] * 10, [1] * 10
+    bits = []
+    for _ in range(1023):
+        bits.append(g1[9] ^ g2[s1 - 1] ^ g2[s2 - 1])
+        g1 = [g1[2] ^ g1[9]] + g1[:9]
+        g2 = [g2[1] ^ g2[2] ^ g2[5] ^ g2[7] ^ g2[8] ^ g2[9]] + g2[:9]
+    return tuple(bits)
+
+
+def ca_code(prn: int) -> np.ndarray:
+    """GPS C/A Gold code of one PRN as +1/-1, shape (1023,)."""
+    return 1.0 - 2.0 * np.array(_ca_bits(prn))
+
+
+def ca_replica(prn: int, fs: float, n: int) -> np.ndarray:
+    """C/A code sampled at fs starting at chip 0: c[k] = code[floor(k*1.023e6/fs) mod 1023], shape (n,)."""
+    return ca_code(prn)[np.floor(np.arange(n) * CHIP_RATE / fs).astype(int) % 1023]
+
+
+def gps_streams(cfg: Config, rngs: dict) -> tuple[np.ndarray, dict[int, float]]:
+    """Sum of GPS satellite streams (M, K+L-1) and each PRN's code delay in row 0 of X (samples)."""
+    n = cfg.K + cfg.L - 1
+    n1 = cfg.fs * 1e-3
+    S = np.zeros((cfg.M, n), dtype=np.complex128)
+    code_delay: dict[int, float] = {}
+    for g, rng in zip(cfg.gps, rngs["gps"]):
+        t0 = rng.uniform(0, 1e-3)
+        phase0 = rng.uniform(0, 2 * np.pi)
+        tau = delays(cfg.M, cfg.fc, g.angle_deg)[:, None]
+        t = np.arange(n) / cfg.fs - tau
+        chip = np.floor((t + t0) * CHIP_RATE).astype(int) % 1023
+        S += (db2amp(g.snr_db) * ca_code(g.prn)[chip]
+              * np.exp(1j * (2 * np.pi * g.doppler_hz * t + phase0)) * np.exp(-2j * np.pi * cfg.fc * tau))
+        code_delay[g.prn] = float((-(t0 * cfg.fs + cfg.L - 1)) % n1)
+    return S, code_delay
