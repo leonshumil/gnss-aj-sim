@@ -9,8 +9,9 @@ import pandas as pd
 import streamlit as st
 
 from sim import Config, Gps, Jammer, default_config, load_sim, metrics, save_sim, simulate
+from sim.truth import gram_svd
 
-JAM_COLS = ["kind", "angle_deg", "jnr_db", "offset_hz", "bw_hz", "group"]
+JAM_COLS = ["kind", "angle_deg", "jnr_db", "offset_hz", "bw_hz", "group", "rate_deg_s"]
 GPS_COLS = ["prn", "angle_deg", "snr_db", "doppler_hz"]
 ANGLES = np.linspace(-90, 90, 721)
 
@@ -19,11 +20,11 @@ def jammer_rows(df: pd.DataFrame) -> tuple[tuple, ...]:
     """Table rows -> hashable jammer tuples; raises ValueError naming the bad row."""
     rows = []
     for i, r in df.dropna(how="all").iterrows():
-        if r["kind"] not in ("narrow", "wide") or r[JAM_COLS[1:5]].isna().any():
-            raise ValueError(f"jammer row {i}: kind must be narrow/wide and angle, JNR, offset, bw must be set")
+        if r["kind"] not in ("narrow", "wide") or r[JAM_COLS[1:5] + ["rate_deg_s"]].isna().any():
+            raise ValueError(f"jammer row {i}: kind must be narrow/wide and angle, JNR, offset, bw, rate must be set")
         group = None if pd.isna(r["group"]) else int(r["group"])
         rows.append((r["kind"], float(r["angle_deg"]), float(r["jnr_db"]), float(r["offset_hz"]),
-                     float(r["bw_hz"]), group))
+                     float(r["bw_hz"]), group, float(r["rate_deg_s"])))
     return tuple(rows)
 
 
@@ -40,18 +41,19 @@ def gps_rows(df: pd.DataFrame) -> tuple[tuple, ...]:
 def make_config(M: int, L: int, K: int, seed: int, jams: tuple, sats: tuple) -> Config:
     """Plain tuples -> Config."""
     return Config(M=M, L=L, K=K, seed=seed,
-                  jammers=[Jammer(a, j, k, offset_hz=o, bw_hz=b, group=g) for k, a, j, o, b, g in jams],
+                  jammers=[Jammer(a, j, k, offset_hz=o, bw_hz=b, group=g, rate_deg_s=v)
+                           for k, a, j, o, b, g, v in jams],
                   gps=[Gps(p, a, snr_db=s, doppler_hz=d) for p, a, s, d in sats])
 
 
 def analyze(cfg: Config, out: dict) -> dict:
     """SVDs the r slider needs, plus row 0 of the same scenario without jammers."""
-    U_X, s_X, _ = np.linalg.svd(out["X"], full_matrices=False)
-    U_J, s_J, _ = np.linalg.svd(out["XJ"], full_matrices=False)
+    U_X, s_X = gram_svd(out["X"])
+    U_J, s_J = gram_svd(out["XJ"])
     clean = simulate(replace(cfg, jammers=[]), return_parts=False)["X"][0]
     return {"cfg": cfg, "X": out["X"], "XJ": out["XJ"], "XG": out["XG"], "meta": out["meta"],
             "U_X": U_X, "s_X": s_X, "U_J": U_J, "s_J": s_J,
-            "s_W": np.linalg.svd(out["XW"], compute_uv=False), "clean_row0": clean}
+            "s_W": gram_svd(out["XW"])[1], "clean_row0": clean}
 
 
 @st.cache_data(show_spinner="Simulating...", max_entries=4)
@@ -96,12 +98,13 @@ def sidebar() -> tuple[tuple, str, object, object]:
     sb.header("Array")
     M = sb.slider("M (antennas)", 2, 32, d.M)
     L = sb.slider("L (taps)", 4, 64, d.L)
-    K = sb.selectbox("K (snapshots)", [4000, 8000, 20000])
+    K = sb.selectbox("K (snapshots)", [4000, 8000, 20000, 100000])
     seed = int(sb.number_input("seed", value=d.seed, step=1))
     sb.caption(f"fs = {d.fs / 1e6:g} MHz, fc = {d.fc / 1e9:.5f} GHz (fixed)")
     with sb:
         st.header("Jammers")
-        jam_df = pd.DataFrame([[j.kind, j.angle_deg, j.jnr_db, j.offset_hz, j.bw_hz, j.group] for j in d.jammers],
+        jam_df = pd.DataFrame([[j.kind, j.angle_deg, j.jnr_db, j.offset_hz, j.bw_hz, j.group, j.rate_deg_s]
+                               for j in d.jammers],
                               columns=JAM_COLS).astype({"group": "float"})
         jam_df = table(jam_df, {
             "kind": st.column_config.SelectboxColumn("kind", options=["narrow", "wide"], required=True),
@@ -159,11 +162,17 @@ def plot_spatial(before: np.ndarray, after: np.ndarray, cfg: Config) -> plt.Figu
     fig, ax = plt.subplots(figsize=(7, 3.5))
     ax.plot(ANGLES, before, label="X")
     ax.plot(ANGLES, after, label="project(X, U)")
+    t_end = (cfg.K + cfg.L - 2) / cfg.fs
     for j in cfg.jammers:
         ax.axvline(j.angle_deg, color="r", lw=0.8, ls="--")
+        if j.rate_deg_s:  # moving: shade the sweep, dotted line at the end angle
+            end = j.angle_deg + j.rate_deg_s * t_end
+            ax.axvspan(min(j.angle_deg, end), max(j.angle_deg, end), color="r", alpha=0.08)
+            ax.axvline(end, color="r", lw=0.8, ls=":")
     for g in cfg.gps:
         ax.axvline(g.angle_deg, color="g", lw=0.8, ls=":")
-    ax.set(xlabel="angle (deg)", ylabel="dB re noise", title="Spatial response, tap 0 (red: jammers, green: GPS)")
+    ax.set(xlabel="angle (deg)", ylabel="dB re noise",
+           title="Spatial response, tap 0 (red: jammers, dotted = end of sweep; green: GPS)")
     ax.legend()
     fig.tight_layout()
     return fig

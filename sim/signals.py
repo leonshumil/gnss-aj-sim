@@ -3,7 +3,7 @@ from functools import lru_cache
 
 import numpy as np
 
-from .array import delays
+from .array import delays, moving_delays
 from .config import Config, Jammer
 
 CHIP_RATE = 1.023e6
@@ -23,9 +23,10 @@ def noise(M: int, n: int, rng: np.random.Generator) -> np.ndarray:
 
 def narrowband(n: int, fs: float, fc: float, offset_hz: float,
                taus: np.ndarray, phase0: float) -> np.ndarray:
-    """Unit-power tone at offset_hz, exactly delayed by taus (envelope + carrier), shape (M, n)."""
+    """Unit-power tone at offset_hz, exactly delayed (envelope + carrier) by taus (M,) or per sample (M, n)."""
     t = np.arange(n) / fs
-    tau = np.asarray(taus, dtype=float)[:, None]
+    tau = np.asarray(taus, dtype=float)
+    tau = tau[:, None] if tau.ndim == 1 else tau
     return np.exp(1j * (2 * np.pi * offset_hz * (t - tau) + phase0)) * np.exp(-2j * np.pi * fc * tau)
 
 
@@ -47,9 +48,15 @@ def delay_spectrum(Z: np.ndarray, taus: np.ndarray, fs: float) -> np.ndarray:
     return np.fft.ifft(Z * np.exp(-2j * np.pi * f * tau), axis=1)
 
 
-def wideband(Z: np.ndarray, taus: np.ndarray, fs: float, fc: float) -> np.ndarray:
-    """Wideband waveform at the antennas: delayed envelope times carrier phase, shape (M, n)."""
-    return delay_spectrum(Z, taus, fs) * np.exp(-2j * np.pi * fc * np.asarray(taus, dtype=float))[:, None]
+def wideband(Z: np.ndarray, taus: np.ndarray, fs: float, fc: float,
+             carrier_taus: np.ndarray | None = None) -> np.ndarray:
+    """Wideband waveform at the antennas, shape (M, n): envelope delayed by taus (exact), times carrier phase.
+
+    For a moving source pass carrier_taus (M, n) = tau_m(t) and taus at the mean angle: envelope delays are
+    ~ns against 250 ns per sample, so the envelope stays put; the carrier phase carries the direction.
+    """
+    ct = np.asarray(taus, dtype=float)[:, None] if carrier_taus is None else carrier_taus
+    return delay_spectrum(Z, taus, fs) * np.exp(-2j * np.pi * fc * ct)
 
 
 def group_leaders(jammers: list[Jammer]) -> list[int]:
@@ -75,15 +82,19 @@ def jammer_streams(cfg: Config, rngs: dict) -> np.ndarray:
     bases: dict[int, float | np.ndarray] = {}  # phase0 (narrow) or spectrum Z (wide), one per group
     for j, lead in zip(cfg.jammers, group_leaders(cfg.jammers)):
         rng = rngs["jam"][lead]
-        taus = delays(cfg.M, cfg.fc, j.angle_deg)
+        t = np.arange(n) / cfg.fs
+        moving = j.rate_deg_s != 0
+        track = moving_delays(cfg.M, cfg.fc, j.angle_deg, j.rate_deg_s, t) if moving else None
         if j.kind == "narrow":
             if lead not in bases:
                 bases[lead] = rng.uniform(0, 2 * np.pi)
+            taus = track if moving else delays(cfg.M, cfg.fc, j.angle_deg)
             stream = narrowband(n, cfg.fs, cfg.fc, j.offset_hz, taus, bases[lead])
         elif j.kind == "wide":
             if lead not in bases:
                 bases[lead] = wideband_spectrum(n, cfg.fs, j.bw_hz, j.offset_hz, rng)
-            stream = wideband(bases[lead], taus, cfg.fs, cfg.fc)
+            mean_angle = j.angle_deg + j.rate_deg_s * t.mean()
+            stream = wideband(bases[lead], delays(cfg.M, cfg.fc, mean_angle), cfg.fs, cfg.fc, track)
         else:
             raise ValueError(f"unknown jammer kind {j.kind!r}")
         S += db2amp(j.jnr_db) * stream

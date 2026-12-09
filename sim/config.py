@@ -12,6 +12,7 @@ class Jammer:
     offset_hz: float = 0.0
     bw_hz: float = 0.0
     group: int | None = None
+    rate_deg_s: float = 0.0  # angle sweep over the record: theta(t) = angle_deg + rate_deg_s * t
 
 
 @dataclass

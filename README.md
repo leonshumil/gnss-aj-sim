@@ -32,6 +32,8 @@ print(d["peak_ratio"], d["detected"])
 Every field of `Config`, `Jammer` and `Gps` can be changed the same way (see `sim/config.py`), e.g.
 `cfg.jammers.append(Jammer(-10, 50, "narrow", offset_hz=-1.3e6))`. Jammers with the same non-None
 `group` share one waveform (coherent multipath).
+`Jammer(..., rate_deg_s=100)` sweeps a jammer's angle linearly over the record (stress test); with
+the default `rate_deg_s=0` the simulation is unchanged.
 
 ## Import / export
 
