@@ -1,0 +1,74 @@
+# gnss-aj-sim
+
+Test bench for GNSS anti-jamming. It simulates the space-time data matrix X of an antenna array
+under jamming, with a known ground-truth jammer subspace, and provides the metrics to grade
+any jammer-removal method.
+
+## Quick start
+
+```bash
+pip install -r requirements.txt
+pytest -q              # checks 1-6
+python run_demo.py     # prints the check-6 table, writes figs/spectrum.png and figs/correlation.png
+```
+
+## New scenario
+
+```python
+from sim import Jammer, default_config, metrics, simulate
+
+cfg = default_config(); cfg.jammers[0].angle_deg = 45; out = simulate(cfg)
+
+U = out["meta"]["U_true"]                        # or your own estimate, (N, r) orthonormal
+g = cfg.gps[0]
+print(metrics.residual_jnr_db(out["XJ"], U))     # jammer left after projection, dB re noise
+print(metrics.gps_loss_db(out["XG"], U))         # GPS energy lost, dB
+d = metrics.detect(metrics.project(out["X"], U)[0], g.prn, cfg.fs, g.doppler_hz,
+                   out["meta"]["code_delay"][g.prn])
+print(d["peak_ratio"], d["detected"])
+```
+
+Every field of `Config`, `Jammer` and `Gps` can be changed the same way (see `sim/config.py`), e.g.
+`cfg.jammers.append(Jammer(-10, 50, "narrow", offset_hz=-1.3e6))`. Jammers with the same non-None
+`group` share one waveform (coherent multipath).
+
+## Interface (frozen)
+
+```python
+out = simulate(cfg, return_parts=True)
+out["X"]      # (N, K), N = M*L
+out["XJ"], out["XG"], out["XW"]   # jammers / GPS / noise, (N, K); None if return_parts=False
+out["S"]      # (M, K+L-1) total antenna streams (for Hankel/FFT tricks later)
+out["meta"]   # {"U_true": (N, r) or None, "r_true": int or None,
+              #  "code_delay": {prn: float samples}, "cfg": cfg}
+```
+
+`sim.metrics`: `project, detect, residual_jnr_db, gps_loss_db, max_angle`.
+
+## The matrix X (N x K)
+
+- Antenna m has stream s_m[0 .. K+L-2].
+- Row m*L + l, l = 0 newest tap. Column k = snapshot at time n = k + L - 1:
+  `X[m*L + l, k] = s_m[k + L - 1 - l]`
+- Each antenna block (L x K) is Hankel.
+
+Noise power per sample is 1; JNR and SNR are in dB relative to it.
+
+## Default scenario (`default_config()`)
+
+| Param | Value |
+|---|---|
+| M, spacing | 8, lambda/2 |
+| L, K, fs | 16, 4000 (1 ms), 4e6 Hz |
+| fc | 1.57542e9 Hz (GPS L1) |
+| Jammer 1 | narrow, 30 deg, JNR 60 dB, offset 0.2 MHz |
+| Jammer 2 | wide, -40 deg, JNR 60 dB, bandwidth 1 MHz, offset 0 |
+| GPS | PRN 1, 10 deg, SNR -20 dB, Doppler 1 kHz |
+| seed | 0 |
+
+## Not here
+
+Estimating the jammer subspace U from X (SVD, rSVD, Lanczos, ACA) is the analysis stage.
+This repo only generates X with its ground truth and grades an estimate.
+
+Design notes and the reasoning behind each check are in `specs/`.
