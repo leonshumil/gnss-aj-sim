@@ -23,6 +23,7 @@ from sim.sketch import COLORS  # noqa: E402
 
 N_SHOW = 40
 N_ZOOM = 25
+ZOOM_DB = (0.0, 3.0)
 
 
 def cases() -> dict:
@@ -138,14 +139,24 @@ def plot(data: dict, summary: dict) -> list[Path]:
             f"{s['predicted_count']} (+{s['predicted_count_gps']} GPS)\n"
             f"GPS off: {s['count_above_edge_gps_off_mean']:.1f}", fontsize=10)
         axes[1, col].set_xlabel("index k")
+        zoom = axes[1, col]
+        vis_jam = ~is_gps & ~np.isnan(pred)                   # weakest visible jammer spike, off-scale in the zoom
+        k_jam, p_jam = int(k_pred[vis_jam][-1]), float(pred[vis_jam][-1])
+        zoom.annotate(f"weakest jammer {p_jam:.1f} dB\n(edge +{p_jam - edge_db:.1f} dB)",
+                      xy=(k_jam, ZOOM_DB[1] - 0.03), xytext=(k_jam + 2.5, 2.45), fontsize=8, va="center", annotation_clip=False,
+                      arrowprops=dict(arrowstyle="->", color=COLORS["jammer"], lw=1.2))
+        k_gps, p_gps = int(k_pred[is_gps][0]), float(pred[is_gps][0])
+        zoom.annotate(f"top GPS {p_gps:.2f} dB (edge +{p_gps - edge_db:.2f} dB)",
+                      xy=(k_gps, p_gps), xytext=(k_gps + 2.5, 1.95), fontsize=8, va="center",
+                      arrowprops=dict(arrowstyle="->", color=COLORS["gps"], lw=1.2))
     axes[0, 0].set_ylim(-3, 88)
-    axes[1, 0].set_ylim(-1, 10)
+    axes[1, 0].set_ylim(*ZOOM_DB)
     axes[0, 0].set_ylabel(r"20 log$_{10}$(s$_k$ / $\sigma\sqrt{K}$)  [dB]")
     axes[1, 0].set_ylabel("zoom near the noise edge [dB]")
     axes[0, 0].legend(fontsize=8, loc="upper right", frameon=False)
     h, l = axes[1, 0].get_legend_handles_labels()
     keep = [i for i, t in enumerate(l) if t in ("measured, GPS off (mean)", "predicted GPS spike")]
-    axes[1, 0].legend([h[i] for i in keep], [l[i] for i in keep], fontsize=8, loc="upper right", frameon=False)
+    axes[1, 0].legend([h[i] for i in keep], [l[i] for i in keep], fontsize=8, loc="lower left", frameon=False)
     n = summary["default"]["n_seeds"]
     fig.suptitle(f"Singular values of X (M=8, L=16, K=4000), {n} seeds", fontsize=11)
     fig.tight_layout(rect=(0, 0.02, 1, 1))
