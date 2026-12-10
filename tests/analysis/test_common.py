@@ -4,7 +4,7 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from analysis.common import (mp_edge, mp_quantile, predicted_count, predicted_sdb, predicted_spikes, run,
+from analysis.common import (gps_spikes, mp_edge, mp_quantile, predicted_count, predicted_sdb, predicted_spikes, run,
                              sigma_hat, svals)
 from sim import default_config
 
@@ -53,12 +53,30 @@ def test_sigma_hat_noise_only(noise_only):
 
 
 def test_predicted_spikes_default():
-    """Default scenario: predicted dB matches P1-00 (top 10 within 0.5 dB, 11th within 2 dB), count 11."""
+    """Default scenario, jammers only: predicted dB matches P1-00 (top 10 within 0.5 dB, 11th within 2 dB), count 11."""
     cfg = default_config()
     beta = cfg.M * cfg.L / cfg.K
-    ells = predicted_spikes(cfg)
+    ells = predicted_spikes(cfg, include_gps=False)
     assert predicted_count(ells, beta) == 11
     sdb = predicted_sdb(np.array(ells[:11]), beta)
     np.testing.assert_allclose(sdb[:10], REFERENCE_DB[:10], atol=0.5)
     assert abs(sdb[10] - REFERENCE_DB[10]) < 2.0
     assert np.isnan(predicted_sdb(np.sqrt(beta) / 2, beta))
+
+
+def test_gps_spikes_default():
+    """GPS at -20 dB: top 3 ell within 20% of the measured 0.30 / 0.27 / 0.22, all above sqrt(beta)."""
+    cfg = default_config()
+    beta = cfg.M * cfg.L / cfg.K
+    g = gps_spikes(cfg)
+    np.testing.assert_allclose(g[:3], [0.30, 0.27, 0.22], rtol=0.2)
+    assert predicted_count(g, beta) == 3
+    assert predicted_count(predicted_spikes(cfg), beta) == 14
+
+
+@pytest.mark.parametrize("frontend_bw_hz", [None, 2e6])
+def test_gps_spikes_match_xg(frontend_bw_hz):
+    """Toeplitz prediction matches the eigenvalues of XG XG^H / K (3 seeds) within 5%, with and without front end."""
+    cfg = replace(default_config(), jammers=[], frontend_bw_hz=frontend_bw_hz)
+    meas = np.mean([svals(run(cfg, seed)["XG"])[:3] ** 2 / cfg.K for seed in range(3)], axis=0)
+    np.testing.assert_allclose(gps_spikes(cfg)[:3], meas, rtol=0.05)

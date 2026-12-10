@@ -9,12 +9,12 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.integrate import quad
-from scipy.linalg import svdvals
+from scipy.linalg import svdvals, toeplitz
 from scipy.optimize import brentq
 from scipy.signal.windows import dpss
 
 from sim import Config, simulate
-from sim.signals import db2amp
+from sim.signals import CHIP_RATE, db2amp
 from sim.provenance import footer, png_metadata, stamp
 
 ROOT = Path(__file__).resolve().parent
@@ -76,15 +76,46 @@ def sigma_hat(s: np.ndarray, N: int, K: int, r: int = 0) -> float:
 
 # ---------- spike prediction (BBP / spiked covariance) ----------
 
-def predicted_spikes(cfg: Config) -> list[float]:
-    """Spike strengths ell (excess eigenvalues over sigma^2 = 1) of each jammer, descending.
+def gps_autocorr(cfg: Config, doppler_hz: float = 0.0) -> np.ndarray:
+    """Autocorrelation r[d], d = 0..L-1, of one unit-power sampled GPS stream as sim draws it.
+
+    Chips of +-1 at 1.023 MHz with a uniform random start: r[d] = max(0, 1 - |d| Rc/fs) (sampled triangle).
+    With cfg.frontend_bw_hz, sim zeroes |f| > bw/2 and rescales to unit power, so r is the inverse DTFT of the
+    triangle's (aliased) spectrum restricted to that band, normalized to r[0] = 1. The Doppler is a phase ramp.
+    """
+    span = int(np.ceil(cfg.fs / CHIP_RATE)) + 1
+    tri_lags = np.arange(-span, span + 1)
+    tri = np.clip(1 - np.abs(tri_lags) * CHIP_RATE / cfg.fs, 0, None)
+    d = np.arange(cfg.L)
+    if cfg.frontend_bw_hz is None:
+        r = np.clip(1 - d * CHIP_RATE / cfg.fs, 0, None).astype(complex)
+    else:
+        f = np.linspace(-cfg.frontend_bw_hz / 2, cfg.frontend_bw_hz / 2, 8001)
+        f = f[np.abs(f) <= cfg.fs / 2]
+        psd = np.real(np.exp(-2j * np.pi * np.outer(f, tri_lags) / cfg.fs) @ tri)
+        r = np.trapezoid(psd[:, None] * np.exp(2j * np.pi * np.outer(f, d) / cfg.fs), f, axis=0)
+        r = r / r[0]
+    return r * np.exp(2j * np.pi * doppler_hz * d / cfg.fs)
+
+
+def gps_spikes(cfg: Config) -> list[float]:
+    """GPS spike strengths, descending: ell_k = M SNR eig_k(R_gps), R_gps the L x L Toeplitz of gps_autocorr."""
+    ells: list[float] = []
+    for g in cfg.gps:
+        R = toeplitz(gps_autocorr(cfg, g.doppler_hz))  # Hermitian: first column r, first row conj(r)
+        ells.extend(cfg.M * db2amp(g.snr_db) ** 2 * np.clip(np.linalg.eigvalsh(R), 0, None))
+    return sorted(ells, reverse=True)
+
+
+def predicted_spikes(cfg: Config, include_gps: bool = True) -> list[float]:
+    """Spike strengths ell (excess eigenvalues over sigma^2 = 1), descending: jammers, plus GPS if include_gps.
 
     Narrowband: ell = M L JNR. Wideband (flat band B, which is how sim draws it): ell_k = M JNR (fs/B) lambda_k,
-    lambda_k the DPSS concentration ratios of (L, NW = L B / (2 fs)). Each jammer is treated on its own (steering
-    vectors of different jammers are not orthogonal; that coupling is ignored), and the envelope delay across
-    the array (~ns) is neglected. Coherent groups and moving jammers have no closed form here.
+    lambda_k the DPSS concentration ratios of (L, NW = L B / (2 fs)). GPS: see gps_spikes. Each source is treated
+    on its own (steering vectors of different sources are not orthogonal; that coupling is ignored), and the
+    envelope delay across the array (~ns) is neglected. Coherent groups and moving jammers have no closed form here.
     """
-    ells: list[float] = []
+    ells: list[float] = gps_spikes(cfg) if include_gps else []
     for j in cfg.jammers:
         if j.group is not None or j.rate_deg_s:
             raise NotImplementedError("predicted_spikes covers independent, static jammers only")
