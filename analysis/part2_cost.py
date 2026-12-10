@@ -470,11 +470,12 @@ def main(argv=None) -> None:
     data = cache("p2_04_cost", compute, args.replot)
     summary = summarize(data)
     summary["environment"] = environment()
-    summary["provenance"] = stamp()
+    paths = plot_a(data, summary) + plot_b(data, summary) + plot_c(data, summary) + plot_d(data, summary)
+    summary["provenance"] = stamp()                    # after the figures: their footer stamps a clean tree
     RESULTS.mkdir(parents=True, exist_ok=True)
     path = RESULTS / "p2_04_summary.json"
     path.write_text(json.dumps(summary, indent=2) + "\n")
-    for p in plot_a(data, summary) + plot_b(data, summary) + plot_c(data, summary) + plot_d(data, summary) + [path]:
+    for p in paths + [path]:
         print(p)
 
 

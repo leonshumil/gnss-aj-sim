@@ -321,15 +321,15 @@ def main(argv=None) -> None:
     args = parse_args(argv, description=__doc__)
     data = cache("p2_03_stability", lambda: compute(args.seeds), args.replot)
     summary = summarize(data)
-    summary["provenance"] = stamp()
-    RESULTS.mkdir(parents=True, exist_ok=True)
     path = RESULTS / "p2_03_summary.json"
-    path.write_text(json.dumps(summary, indent=2) + "\n")
     paths = plot_metric(data, summary, "eta", "Backward error eta", "eta = ||cross block|| / ||X||  (float64)",
                         [("ε", lambda e, k: np.full_like(k, e), "--"), ("ε·κ_r", lambda e, k: e * k, ":")])
     paths += plot_metric(data, summary, "angle", "Angle to U_ref (gesdd, complex128)", "largest principal angle [rad]",
                          [("ε·κ_r", lambda e, k: e * k, "--"), ("ε·κ_r²", lambda e, k: np.minimum(e * k ** 2, 10), ":")])
-    paths += plot_detection(data, summary)
+    paths += plot_detection(data, summary)                  # figures first: their footer stamps a clean tree
+    summary["provenance"] = stamp()
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(summary, indent=2) + "\n")
     for p in paths + [path]:
         print(p)
 

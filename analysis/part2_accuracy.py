@@ -222,11 +222,12 @@ def main(argv=None) -> None:
     data = cache("p2_02_accuracy", lambda: compute(args.seeds), args.replot)
     summary = summarize(data)
     summary["per_direction_rsvd_q2_seed0"] = per_direction()
+    paths = plot_dres(data, summary) + plot_detection(summary)     # figures first: their footer stamps a clean tree
     summary["provenance"] = stamp()
     RESULTS.mkdir(parents=True, exist_ok=True)
     path = RESULTS / "p2_02_summary.json"
     path.write_text(json.dumps(summary, indent=2) + "\n")
-    for p in plot_dres(data, summary) + plot_detection(summary) + [path]:
+    for p in paths + [path]:
         print(p)
 
 
