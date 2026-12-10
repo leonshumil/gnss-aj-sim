@@ -157,9 +157,9 @@
     }
   },
   "provenance": {
-    "git_commit": "7b55a9ed9d47ade626e4a2b3532d24b262add01c",
-    "git_dirty": false,
-    "created_utc": "2026-12-10T13:10:24Z",
+    "git_commit": "a0ea7f9ce859c0eb96def680a522ec308a2d1b9c",
+    "git_dirty": true,
+    "created_utc": "2026-12-10T13:14:38Z",
     "sim_version": "0.2.0"
   }
 }
