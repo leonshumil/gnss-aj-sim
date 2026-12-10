@@ -5,7 +5,19 @@
   Import only. If you find a bug there: report it in the step report, do not fix it.
 - Branch: `part3-acceleration` (from `part2-algorithms`). New code goes in `analysis/part3_*.py`,
   scripts `analysis/p3_XX_*.py`, tests `tests/analysis/test_part3_*.py`.
-- Do ONE step per spec. Implement, run, write the report, commit, STOP.
+- **Unattended run.** Leon is away; do p3_01 -> p3_06 in order without stopping. Per step: re-read this file and the
+  step spec, implement, run, tests pass, commit with the report, push, then go straight to the next step.
+- Never wait for input. If something is ambiguous, take the most reasonable reading, write it in the report
+  under "Decisions taken", and continue. If a step fails irrecoverably, commit what exists with a FAILED report and
+  continue with the next step if it does not depend on the failed part (dependencies: p3_04 reads
+  p3_02_summary.json; p3_05 uses functions from p3_01, p3_03, p3_04).
+- **Step 0: rerun what was running before this run.** Results produced while Chrome/other apps were open are
+  invalid for timing. Whatever step was in progress or finished in the previous session (p2_06 and/or p3_01):
+  check `git status`/`git log`. If p2_06 is not committed and pushed, finish it first (no timing in it). Then
+  redo p3_01 FULLY from a clean tree: delete its cached raw results and its summary JSON, and rerun E1-E3
+  (keep the code if it is already written and its tests pass). Say in the p3_01 report that this is the clean rerun.
+- Runtime budget: ~1 h per step. If an experiment grid is estimated to take longer, shrink the grid (fewer sizes,
+  never fewer than 20 seeds for a detection statistic) and say so in the report.
 
 ## Goal (Brick, 18 Nov)
 Find rank-deficient sub-blocks of X, compress them (ACA/CUR), and show that the matvecs inside randomized SVD /
@@ -36,7 +48,9 @@ Krylov q=2 (p=10, half_qr) = svd accuracy (dRes < 0.1 dB, 20 seeds). Its final s
 - Predict first (numbers in the report BEFORE running), then measure. Mismatches stay in the report.
 - >= 20 seeds per statistic; detection as a RATE. Grade with residual_jnr_db, gps_loss_db, detection rate.
 - Noise is full rank: any compression/truncation at the noise floor must be checked by detection and by rank.
-- Timing: OMP/MKL/OPENBLAS threads = 1, warm-up + repeats (median), nothing heavy running. Report RATIOS vs the
+- Timing: OMP/MKL/OPENBLAS threads = 1 (and scipy.fft workers=1), warm-up + repeats (median), nothing heavy running.
+  Before each timing block, record the 1-min load average in the provenance; if it is > 1.0, wait 60 s and retry
+  (max 5 times), then run anyway and flag it. Report RATIOS vs the
   baselines measured in the same run (absolute ms varied 0.4-2x between runs).
 - Cache raw results; `--replot` regenerates figures without recomputing. Figures PNG+PDF in `analysis/figs/`,
   `analysis/results/p3_XX_summary.json` tracked. Provenance stamp; final numbers from a clean tree; save
@@ -48,6 +62,9 @@ Alon reviews from these reports without the chats, so make each one self-contain
 1. What was built (files, functions, one line each).
 2. Predictions (as written before the run) vs measured: a table.
 3. Mismatches and their likely cause.
-4. Limitations / anything suspicious. Bugs found in frozen code.
-5. Tests: count before/after, all pass.
-6. One-line takeaway for the slides.
+4. Decisions taken without asking (and why).
+5. Limitations / anything suspicious. Bugs found in frozen code.
+6. Tests: count before/after, all pass.
+7. One-line takeaway for the slides.
+Also save the report as `private/notes/part3_reports/p3_XX.md` (commit + push inside `private/`, then commit the
+submodule pointer).

@@ -48,4 +48,6 @@ the Ritz rank can undercount, never overcount (given an accurate sigma2).
 `analysis/part3_rank.py`, `analysis/p3_01_cheap_rank.py` (--replot), `tests/analysis/test_part3_rank.py`
 (sigma2 fixed point on a synthetic matrix with known spectrum; theta <= sigma; r_hat = estimate_rank on seed 0),
 `analysis/figs/p3_01_cost_vs_N.{png,pdf}` (log-log, all 6 timings), `analysis/figs/p3_01_rank_agreement.{png,pdf}`,
-`analysis/results/p3_01_summary.json`. Report per p3_00, then STOP.
+`analysis/results/p3_01_summary.json`. Report per p3_00, commit, push, continue with p3_02.
+`krylov_ranked` must also accept a linear operator (matvec/rmatvec on blocks + fro2) so p3_03/p3_04 can plug in
+fast matvecs without changing it.
