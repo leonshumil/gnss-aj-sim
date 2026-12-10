@@ -28,43 +28,43 @@
       "peak_ratio": 34.19776831778851,
       "passes": 1,
       "matvecs": null,
-      "time_s": 0.371414065011777,
+      "time_s": 0.04266836610622704,
       "rank": 11
     },
     "evd": {
-      "angle_rad": 5.236597586364259e-09,
-      "angle_deg": 3.0003494070706567e-07,
-      "residual_db": -25.062850278833672,
-      "gps_loss_db": -0.07556530064572736,
+      "angle_rad": 4.18088141865029e-09,
+      "angle_deg": 2.395468599333298e-07,
+      "residual_db": -25.062850274882887,
+      "gps_loss_db": -0.07556530066638373,
       "detected": true,
-      "peak_ratio": 34.19776831627568,
+      "peak_ratio": 34.197768315660376,
       "passes": 1,
       "matvecs": null,
-      "time_s": 0.019275230006314814,
+      "time_s": 0.009086159989237785,
       "rank": 11
     },
     "rsvd": {
-      "angle_rad": 0.11529812954842279,
-      "angle_deg": 6.606096208877235,
-      "residual_db": -24.748014756579167,
+      "angle_rad": 0.11529812954842826,
+      "angle_deg": 6.606096208877547,
+      "residual_db": -24.748014756580766,
       "gps_loss_db": -0.07615276424403247,
       "detected": true,
-      "peak_ratio": 34.02187945619743,
+      "peak_ratio": 34.02187945615708,
       "passes": 6,
       "matvecs": 126,
-      "time_s": 0.05360509501770139,
+      "time_s": 0.02141837403178215,
       "rank": 11
     },
     "krylov": {
-      "angle_rad": 0.0037879156451528784,
-      "angle_deg": 0.2170315796188343,
-      "residual_db": -25.06078940196064,
-      "gps_loss_db": -0.07557142380347508,
+      "angle_rad": 0.0037879156453140828,
+      "angle_deg": 0.21703157962807063,
+      "residual_db": -25.060789402043323,
+      "gps_loss_db": -0.07557142380349617,
       "detected": true,
-      "peak_ratio": 34.19680868248014,
+      "peak_ratio": 34.196808687562005,
       "passes": 6,
       "matvecs": 168,
-      "time_s": 0.10225399897899479,
+      "time_s": 0.028389933053404093,
       "rank": 11
     },
     "rrqr": {
@@ -76,7 +76,7 @@
       "peak_ratio": 13.943380756371479,
       "passes": 1,
       "matvecs": null,
-      "time_s": 0.10601438907906413,
+      "time_s": 0.12386763002723455,
       "rank": 11
     }
   },
@@ -94,9 +94,9 @@
     }
   },
   "provenance": {
-    "git_commit": "12248003071a852e2d2c7f6a9245069c0758f77d",
+    "git_commit": "9497ece0ba873adf892affc8c21a5e604360f6ae",
     "git_dirty": false,
-    "created_utc": "2026-12-10T15:11:31Z",
+    "created_utc": "2026-12-10T17:57:44Z",
     "sim_version": "0.2.0"
   }
 }
