@@ -5,3 +5,4 @@ figs/
 .venv/
 *.npz
 *.mat
+!analysis/results/*_summary.json
