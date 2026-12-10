@@ -268,8 +268,9 @@ def plot_sweep(data: dict, s: dict, sweep: str) -> list[Path]:
         y = 1e3 * data[f"{sweep}__{p}"][ok]
         if not np.isfinite(y).any():
             continue
+        name = NAMES[p] if p != "P6" else f"P6 {s['p6_variant']} (cols {s['p6_variant'].split('_')[-1]} + evd)"
         ax.plot(x[ok], y, marker="o", ms=5, lw=2.4 if p in ("P4", "P6", "P1") else 1.6, color=COLORS[p],
-                label=f"{NAMES[p]} (slope {s['slopes'][sweep][p]})")
+                label=f"{name} (slope {s['slopes'][sweep][p]})")
     # theory guides: slope 1 and 2 (3 for N^3) from the smallest P1 point
     y0 = 1e3 * np.nanmin([data[f"{sweep}__{p}"][ok][0] for p in PIPES])
     for sl_, ls in ((1, ":"), (2, "--")):
@@ -277,11 +278,13 @@ def plot_sweep(data: dict, s: dict, sweep: str) -> list[Path]:
         ax.annotate(f"slope {sl_}", (x[ok][-1], 0.5 * y0 * (x[ok][-1] / x[ok][0]) ** sl_), fontsize=8, color="#5f5e5a",
                     textcoords="offset points", xytext=(3, 0))
     key = f"{sweep} (x = {'N' if sweep != 'K' else 'K'})"
-    xc = s["crossovers"][key].get("P4_vs_P1")
-    if xc and sweep != "K":
-        xv = xc / (8 if sweep == "L" else 16)
-        ax.axvline(xv, color=COLORS["P4"], ls=":", lw=1)
-        ax.text(xv * 1.02, 0.03, f"P4 = P1 at N ≈ {xc:.0f}", transform=ax.get_xaxis_transform(), fontsize=8, color="#5f5e5a")
+    for j, fast in enumerate(("P4", "P3")):             # where a Part 3 Krylov pipeline overtakes P1 (evd)
+        xc = s["crossovers"][key].get(f"{fast}_vs_P1")
+        if xc and sweep != "K" and xc > (x[ok][0] * (8 if sweep == "L" else 16)):
+            xv = xc / (8 if sweep == "L" else 16)
+            ax.axvline(xv, color=COLORS[fast], ls=":", lw=1)
+            ax.text(xv * 1.02, 0.03 + 0.05 * j, f"{fast} = P1 at N ≈ {xc:.0f}", transform=ax.get_xaxis_transform(),
+                    fontsize=8, color="#5f5e5a")
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xticks(x[ok], [str(int(v)) for v in x[ok]])
