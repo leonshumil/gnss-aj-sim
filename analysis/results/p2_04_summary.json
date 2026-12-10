@@ -8,60 +8,88 @@
         "r": 11,
         "methods": {
           "svd": {
-            "t_median_s": 0.019690483110025525,
-            "t_min_s": 0.01938736892770976,
-            "mem_tracemalloc_MB": 11.851615905761719,
-            "mem_rss_MB": 19.4296875,
+            "t_median_s": 0.0067895702086389065,
+            "t_min_s": 0.006725451909005642,
+            "mem_tracemalloc_MB": 4.040249824523926,
+            "mem_rss_MB": 3.99609375,
             "theory_Mflop": 16.646144
           },
           "evd": {
-            "t_median_s": 0.003930038074031472,
-            "t_min_s": 0.0038725780323147774,
-            "mem_tracemalloc_MB": 3.9697723388671875,
-            "mem_rss_MB": 3.8515625,
+            "t_median_s": 0.0021096160635352135,
+            "t_min_s": 0.0019193650223314762,
+            "mem_tracemalloc_MB": 0.25985145568847656,
+            "mem_rss_MB": 0.25,
             "theory_Mflop": 16.646144
           },
           "rrqr": {
-            "t_median_s": 0.021644718945026398,
-            "t_min_s": 0.02064142399467528,
+            "t_median_s": 0.020839350065216422,
+            "t_min_s": 0.020200132159516215,
             "mem_tracemalloc_MB": 9.8624849319458,
-            "mem_rss_MB": 9.66015625,
+            "mem_rss_MB": 9.53515625,
             "theory_Mflop": 16.384
           },
           "rsvd_q4": {
-            "t_median_s": 0.04253679502289742,
-            "t_min_s": 0.040821028989739716,
-            "mem_tracemalloc_MB": 6.492424011230469,
-            "mem_rss_MB": 7.82421875,
-            "theory_Mflop": 62.72112
+            "t_median_s": 0.027509550098329782,
+            "t_min_s": 0.022462593158707023,
+            "mem_tracemalloc_MB": 3.8748130798339844,
+            "mem_rss_MB": 3.73046875,
+            "theory_Mflop": 62.730381
           },
           "krylov_q2": {
-            "t_median_s": 0.04584901803173125,
-            "t_min_s": 0.04484299593605101,
-            "mem_tracemalloc_MB": 9.187309265136719,
-            "mem_rss_MB": 17.12109375,
-            "theory_Mflop": 59.30736
+            "t_median_s": 0.021101717138662934,
+            "t_min_s": 0.019970895955339074,
+            "mem_tracemalloc_MB": 9.120750427246094,
+            "mem_rss_MB": 8.984375,
+            "theory_Mflop": 59.557407
           },
           "krylov_q2_hqr": {
-            "t_median_s": 0.052570912055671215,
-            "t_min_s": 0.052481574937701225,
-            "mem_tracemalloc_MB": 9.187309265136719,
-            "mem_rss_MB": 17.12109375,
-            "theory_Mflop": 62.83536
+            "t_median_s": 0.02305443794466555,
+            "t_min_s": 0.022590649081394076,
+            "mem_tracemalloc_MB": 9.122224807739258,
+            "mem_rss_MB": 8.984375,
+            "theory_Mflop": 63.085407
           },
           "project": {
-            "t_median_s": 0.003961062058806419,
-            "t_min_s": 0.0037286090664565563,
+            "t_median_s": 0.0034886531066149473,
+            "t_min_s": 0.0033515170216560364,
             "mem_tracemalloc_MB": 7.812782287597656,
-            "mem_rss_MB": 7.78125,
+            "mem_rss_MB": 7.5625,
             "theory_Mflop": 5.632
           },
           "estimate_rank": {
-            "t_median_s": 0.017415517009794712,
-            "t_min_s": 0.017182547017000616,
+            "t_median_s": 0.01767715811729431,
+            "t_min_s": 0.017497919965535402,
             "mem_tracemalloc_MB": 3.9805564880371094,
-            "mem_rss_MB": 3.86328125,
+            "mem_rss_MB": 3.89453125,
             "theory_Mflop": 16.384
+          },
+          "pipe_svd": {
+            "t_median_s": 0.008170414017513394,
+            "t_min_s": 0.007867217995226383,
+            "mem_tracemalloc_MB": 4.040249824523926,
+            "mem_rss_MB": 3.7734375,
+            "theory_Mflop": 16.646144
+          },
+          "pipe_evd": {
+            "t_median_s": 0.002357935067266226,
+            "t_min_s": 0.0022376440465450287,
+            "mem_tracemalloc_MB": 0.25985145568847656,
+            "mem_rss_MB": 0.26171875,
+            "theory_Mflop": 16.646144
+          },
+          "pipe_rsvd_q4": {
+            "t_median_s": 0.039801600156351924,
+            "t_min_s": 0.039381327107548714,
+            "mem_tracemalloc_MB": 3.9805126190185547,
+            "mem_rss_MB": 3.890625,
+            "theory_Mflop": 79.114381
+          },
+          "pipe_krylov_q2_hqr": {
+            "t_median_s": 0.040027907118201256,
+            "t_min_s": 0.0397361780051142,
+            "mem_tracemalloc_MB": 9.123756408691406,
+            "mem_rss_MB": 8.98046875,
+            "theory_Mflop": 79.469407
           }
         }
       },
@@ -71,60 +99,88 @@
         "r": 11,
         "methods": {
           "svd": {
-            "t_median_s": 0.06952548702247441,
-            "t_min_s": 0.06904237496200949,
-            "mem_tracemalloc_MB": 23.83306121826172,
-            "mem_rss_MB": 38.95703125,
+            "t_median_s": 0.027983972104266286,
+            "t_min_s": 0.027567231794819236,
+            "mem_tracemalloc_MB": 8.209195137023926,
+            "mem_rss_MB": 7.96484375,
             "theory_Mflop": 67.633152
           },
           "evd": {
-            "t_median_s": 0.013520612963475287,
-            "t_min_s": 0.013198967091739178,
-            "mem_tracemalloc_MB": 8.063522338867188,
-            "mem_rss_MB": 7.92578125,
+            "t_median_s": 0.007896187948063016,
+            "t_min_s": 0.0078787871170789,
+            "mem_tracemalloc_MB": 1.0159549713134766,
+            "mem_rss_MB": 0.83203125,
             "theory_Mflop": 67.633152
           },
           "rrqr": {
-            "t_median_s": 0.07881289208307862,
-            "t_min_s": 0.05627085000742227,
+            "t_median_s": 0.05460396711714566,
+            "t_min_s": 0.05230054701678455,
             "mem_tracemalloc_MB": 17.6769380569458,
-            "mem_rss_MB": 17.5078125,
+            "mem_rss_MB": 17.390625,
             "theory_Mflop": 65.536
           },
           "rsvd_q4": {
-            "t_median_s": 0.05391811998561025,
-            "t_min_s": 0.05264222400728613,
-            "mem_tracemalloc_MB": 10.419181823730469,
-            "mem_rss_MB": 10.51171875,
-            "theory_Mflop": 116.62224
+            "t_median_s": 0.03132924111559987,
+            "t_min_s": 0.030899018049240112,
+            "mem_tracemalloc_MB": 3.894296646118164,
+            "mem_rss_MB": 3.76171875,
+            "theory_Mflop": 116.631501
           },
           "krylov_q2": {
-            "t_median_s": 0.0546191519824788,
-            "t_min_s": 0.05382119200658053,
-            "mem_tracemalloc_MB": 10.501480102539062,
-            "mem_rss_MB": 17.33203125,
-            "theory_Mflop": 102.73872
+            "t_median_s": 0.027264690026640892,
+            "t_min_s": 0.026760723907500505,
+            "mem_tracemalloc_MB": 9.264262199401855,
+            "mem_rss_MB": 9.13671875,
+            "theory_Mflop": 102.988767
           },
           "krylov_q2_hqr": {
-            "t_median_s": 0.06250817701220512,
-            "t_min_s": 0.0616473110858351,
-            "mem_tracemalloc_MB": 10.501541137695312,
-            "mem_rss_MB": 17.33203125,
-            "theory_Mflop": 106.26672
+            "t_median_s": 0.02997398399747908,
+            "t_min_s": 0.029824076918885112,
+            "mem_tracemalloc_MB": 9.265603065490723,
+            "mem_rss_MB": 9.13671875,
+            "theory_Mflop": 106.516767
           },
           "project": {
-            "t_median_s": 0.005644881050102413,
-            "t_min_s": 0.005585128907114267,
+            "t_median_s": 0.0055389911867678165,
+            "t_min_s": 0.005503036081790924,
             "mem_tracemalloc_MB": 15.625282287597656,
-            "mem_rss_MB": 15.47265625,
+            "mem_rss_MB": 15.33203125,
             "theory_Mflop": 11.264
           },
           "estimate_rank": {
-            "t_median_s": 0.07583826803602278,
-            "t_min_s": 0.0738562720362097,
-            "mem_tracemalloc_MB": 7.957118988037109,
-            "mem_rss_MB": 7.68359375,
+            "t_median_s": 0.04998019803315401,
+            "t_min_s": 0.04962766682729125,
+            "mem_tracemalloc_MB": 7.957075119018555,
+            "mem_rss_MB": 7.56640625,
             "theory_Mflop": 65.536
+          },
+          "pipe_svd": {
+            "t_median_s": 0.028107727179303765,
+            "t_min_s": 0.02773242606781423,
+            "mem_tracemalloc_MB": 8.209195137023926,
+            "mem_rss_MB": 7.93359375,
+            "theory_Mflop": 67.633152
+          },
+          "pipe_evd": {
+            "t_median_s": 0.008235266897827387,
+            "t_min_s": 0.008021963993087411,
+            "mem_tracemalloc_MB": 1.0159549713134766,
+            "mem_rss_MB": 0.8046875,
+            "theory_Mflop": 67.633152
+          },
+          "pipe_rsvd_q4": {
+            "t_median_s": 0.08263625204563141,
+            "t_min_s": 0.08195481495931745,
+            "mem_tracemalloc_MB": 7.957075119018555,
+            "mem_rss_MB": 7.56640625,
+            "theory_Mflop": 182.167501
+          },
+          "pipe_krylov_q2_hqr": {
+            "t_median_s": 0.08111108909361064,
+            "t_min_s": 0.08046783390454948,
+            "mem_tracemalloc_MB": 9.267354965209961,
+            "mem_rss_MB": 9.13671875,
+            "theory_Mflop": 172.052767
           }
         }
       },
@@ -134,60 +190,88 @@
         "r": 11,
         "methods": {
           "svd": {
-            "t_median_s": 0.21896743797697127,
-            "t_min_s": 0.19644051406066865,
-            "mem_tracemalloc_MB": 48.06938934326172,
-            "mem_rss_MB": 78.21484375,
+            "t_median_s": 0.08921412797644734,
+            "t_min_s": 0.08537617395631969,
+            "mem_tracemalloc_MB": 16.820523262023926,
+            "mem_rss_MB": 16.5546875,
             "theory_Mflop": 278.921216
           },
           "evd": {
-            "t_median_s": 0.05879058002028614,
-            "t_min_s": 0.055590562988072634,
-            "mem_tracemalloc_MB": 16.626022338867188,
-            "mem_rss_MB": 16.59375,
+            "t_median_s": 0.03557409509085119,
+            "t_min_s": 0.03550822497345507,
+            "mem_tracemalloc_MB": 4.028162002563477,
+            "mem_rss_MB": 3.80078125,
             "theory_Mflop": 278.921216
           },
           "rrqr": {
-            "t_median_s": 0.3330961730098352,
-            "t_min_s": 0.2907842620043084,
+            "t_median_s": 0.24132309993728995,
+            "t_min_s": 0.23520948993973434,
             "mem_tracemalloc_MB": 33.3058443069458,
-            "mem_rss_MB": 33.19921875,
+            "mem_rss_MB": 33.01171875,
             "theory_Mflop": 262.144
           },
           "rsvd_q4": {
-            "t_median_s": 0.09571147593669593,
-            "t_min_s": 0.0876062789466232,
-            "mem_tracemalloc_MB": 18.27269744873047,
-            "mem_rss_MB": 18.453125,
-            "theory_Mflop": 224.42448
+            "t_median_s": 0.050215073861181736,
+            "t_min_s": 0.04985731281340122,
+            "mem_tracemalloc_MB": 3.935312271118164,
+            "mem_rss_MB": 3.96484375,
+            "theory_Mflop": 224.433741
           },
           "krylov_q2": {
-            "t_median_s": 0.0856493649771437,
-            "t_min_s": 0.0755283220205456,
-            "mem_tracemalloc_MB": 18.437026977539062,
-            "mem_rss_MB": 18.4453125,
-            "theory_Mflop": 189.60144
+            "t_median_s": 0.04163013305515051,
+            "t_min_s": 0.04127269401215017,
+            "mem_tracemalloc_MB": 9.551459312438965,
+            "mem_rss_MB": 9.3515625,
+            "theory_Mflop": 189.851487
           },
           "krylov_q2_hqr": {
-            "t_median_s": 0.08825967903248966,
-            "t_min_s": 0.08307350694667548,
-            "mem_tracemalloc_MB": 18.437088012695312,
-            "mem_rss_MB": 18.4453125,
-            "theory_Mflop": 193.12944
+            "t_median_s": 0.04548751516267657,
+            "t_min_s": 0.04468246689066291,
+            "mem_tracemalloc_MB": 9.552621841430664,
+            "mem_rss_MB": 9.3515625,
+            "theory_Mflop": 193.379487
           },
           "project": {
-            "t_median_s": 0.021046144072897732,
-            "t_min_s": 0.01918182708323002,
+            "t_median_s": 0.010389807866886258,
+            "t_min_s": 0.01026864186860621,
             "mem_tracemalloc_MB": 31.250282287597656,
-            "mem_rss_MB": 31.27734375,
+            "mem_rss_MB": 30.9765625,
             "theory_Mflop": 22.528
           },
           "estimate_rank": {
-            "t_median_s": 0.2407731639686972,
-            "t_min_s": 0.22732109494972974,
-            "mem_tracemalloc_MB": 15.91024398803711,
-            "mem_rss_MB": 15.83203125,
+            "t_median_s": 0.21945806685835123,
+            "t_min_s": 0.2162828608416021,
+            "mem_tracemalloc_MB": 15.910200119018555,
+            "mem_rss_MB": 15.6875,
             "theory_Mflop": 262.144
+          },
+          "pipe_svd": {
+            "t_median_s": 0.08992426097393036,
+            "t_min_s": 0.08582348213531077,
+            "mem_tracemalloc_MB": 16.820523262023926,
+            "mem_rss_MB": 16.5546875,
+            "theory_Mflop": 278.921216
+          },
+          "pipe_evd": {
+            "t_median_s": 0.03645672486163676,
+            "t_min_s": 0.0357199520803988,
+            "mem_tracemalloc_MB": 4.028162002563477,
+            "mem_rss_MB": 3.80078125,
+            "theory_Mflop": 278.921216
+          },
+          "pipe_rsvd_q4": {
+            "t_median_s": 0.27269182400777936,
+            "t_min_s": 0.26656132098287344,
+            "mem_tracemalloc_MB": 15.910200119018555,
+            "mem_rss_MB": 15.65234375,
+            "theory_Mflop": 486.577741
+          },
+          "pipe_krylov_q2_hqr": {
+            "t_median_s": 0.2619995118584484,
+            "t_min_s": 0.25874117994681,
+            "mem_tracemalloc_MB": 15.910200119018555,
+            "mem_rss_MB": 15.65234375,
+            "theory_Mflop": 455.523487
           }
         }
       },
@@ -197,66 +281,95 @@
         "r": 11,
         "methods": {
           "svd": {
-            "t_median_s": 0.629543371964246,
-            "t_min_s": 0.616781774093397,
-            "mem_tracemalloc_MB": 98.13582611083984,
-            "mem_rss_MB": 156.4140625,
+            "t_median_s": 0.3217827929183841,
+            "t_min_s": 0.3197481660172343,
+            "mem_tracemalloc_MB": 35.63694667816162,
+            "mem_rss_MB": 35.39453125,
             "theory_Mflop": 1182.793728
           },
           "evd": {
-            "t_median_s": 0.2642187139717862,
-            "t_min_s": 0.2510202650446445,
-            "mem_tracemalloc_MB": 35.25102233886719,
-            "mem_rss_MB": 35.1640625,
+            "t_median_s": 0.16850164299830794,
+            "t_min_s": 0.1681696861051023,
+            "mem_tracemalloc_MB": 16.05266761779785,
+            "mem_rss_MB": 15.70703125,
             "theory_Mflop": 1182.793728
           },
           "rrqr": {
-            "t_median_s": 0.9178438161034137,
-            "t_min_s": 0.8741884580813348,
+            "t_median_s": 0.7521229980047792,
+            "t_min_s": 0.7501413328573108,
             "mem_tracemalloc_MB": 64.60223865509033,
-            "mem_rss_MB": 64.46875,
+            "mem_rss_MB": 64.21875,
             "theory_Mflop": 1048.576
           },
           "rsvd_q4": {
-            "t_median_s": 0.2538607140304521,
-            "t_min_s": 0.1942084920592606,
-            "mem_tracemalloc_MB": 33.979759216308594,
-            "mem_rss_MB": 33.98828125,
-            "theory_Mflop": 440.02896
+            "t_median_s": 0.09063956793397665,
+            "t_min_s": 0.08880817797034979,
+            "mem_tracemalloc_MB": 4.017463684082031,
+            "mem_rss_MB": 3.828125,
+            "theory_Mflop": 440.038221
           },
           "krylov_q2": {
-            "t_median_s": 0.14461923600174487,
-            "t_min_s": 0.14025423396378756,
-            "mem_tracemalloc_MB": 34.30815124511719,
-            "mem_rss_MB": 34.37109375,
-            "theory_Mflop": 363.32688
+            "t_median_s": 0.07099815481342375,
+            "t_min_s": 0.06995318504050374,
+            "mem_tracemalloc_MB": 10.12570858001709,
+            "mem_rss_MB": 9.92578125,
+            "theory_Mflop": 363.576927
           },
           "krylov_q2_hqr": {
-            "t_median_s": 0.1700111269019544,
-            "t_min_s": 0.16227200301364064,
-            "mem_tracemalloc_MB": 34.30821228027344,
-            "mem_rss_MB": 34.37109375,
-            "theory_Mflop": 366.85488
+            "t_median_s": 0.07355077308602631,
+            "t_min_s": 0.07326361280865967,
+            "mem_tracemalloc_MB": 10.126872062683105,
+            "mem_rss_MB": 9.9296875,
+            "theory_Mflop": 367.104927
           },
           "project": {
-            "t_median_s": 0.05327707901597023,
-            "t_min_s": 0.04199370602145791,
+            "t_median_s": 0.021153517067432404,
+            "t_min_s": 0.020836032927036285,
             "mem_tracemalloc_MB": 62.500282287597656,
-            "mem_rss_MB": 62.5859375,
+            "mem_rss_MB": 62.19140625,
             "theory_Mflop": 45.056
           },
           "estimate_rank": {
-            "t_median_s": 0.6158427560003474,
-            "t_min_s": 0.5895625749835745,
-            "mem_tracemalloc_MB": 31.816572189331055,
-            "mem_rss_MB": 31.66796875,
+            "t_median_s": 0.6351259590592235,
+            "t_min_s": 0.6317549869418144,
+            "mem_tracemalloc_MB": 31.81661605834961,
+            "mem_rss_MB": 31.421875,
             "theory_Mflop": 1048.576
+          },
+          "pipe_svd": {
+            "t_median_s": 0.3242677138186991,
+            "t_min_s": 0.3224028670229018,
+            "mem_tracemalloc_MB": 35.636990547180176,
+            "mem_rss_MB": 35.26171875,
+            "theory_Mflop": 1182.793728
+          },
+          "pipe_evd": {
+            "t_median_s": 0.16955563891679049,
+            "t_min_s": 0.16905714897438884,
+            "mem_tracemalloc_MB": 16.05266761779785,
+            "mem_rss_MB": 15.5859375,
+            "theory_Mflop": 1182.793728
+          },
+          "pipe_rsvd_q4": {
+            "t_median_s": 0.722082412103191,
+            "t_min_s": 0.7194146160036325,
+            "mem_tracemalloc_MB": 31.816572189331055,
+            "mem_rss_MB": 31.421875,
+            "theory_Mflop": 1488.614221
+          },
+          "pipe_krylov_q2_hqr": {
+            "t_median_s": 0.7067641508765519,
+            "t_min_s": 0.6994785300921649,
+            "mem_tracemalloc_MB": 31.8165283203125,
+            "mem_rss_MB": 31.41796875,
+            "theory_Mflop": 1415.680927
           }
         }
       }
     ],
-    "M_crossover_N_krylov_vs_svd": 109.7,
-    "M_crossover_N_krylov_vs_evd": 334.2,
+    "M_crossover_N_krylov_vs_svd": 126.0,
+    "M_crossover_N_krylov_vs_evd": 284.8,
+    "M_crossover_N_pipe_krylov_hqr_vs_pipe_svd": null,
     "L": [
       {
         "N": 64,
@@ -264,60 +377,88 @@
         "r": 8,
         "methods": {
           "svd": {
-            "t_median_s": 0.02230285305995494,
-            "t_min_s": 0.022068736026994884,
-            "mem_tracemalloc_MB": 11.851615905761719,
-            "mem_rss_MB": 19.328125,
+            "t_median_s": 0.007399124791845679,
+            "t_min_s": 0.007353594060987234,
+            "mem_tracemalloc_MB": 4.040249824523926,
+            "mem_rss_MB": 3.5546875,
             "theory_Mflop": 16.646144
           },
           "evd": {
-            "t_median_s": 0.003898344002664089,
-            "t_min_s": 0.0037794479867443442,
-            "mem_tracemalloc_MB": 3.9697723388671875,
-            "mem_rss_MB": 3.66015625,
+            "t_median_s": 0.0019647860899567604,
+            "t_min_s": 0.001961244037374854,
+            "mem_tracemalloc_MB": 0.25985145568847656,
+            "mem_rss_MB": 0.25,
             "theory_Mflop": 16.646144
           },
           "rrqr": {
-            "t_median_s": 0.020387123920954764,
-            "t_min_s": 0.019994382979348302,
+            "t_median_s": 0.020020377123728395,
+            "t_min_s": 0.019805704010650516,
             "mem_tracemalloc_MB": 9.8624849319458,
-            "mem_rss_MB": 9.5390625,
+            "mem_rss_MB": 9.3671875,
             "theory_Mflop": 16.384
           },
           "rsvd_q4": {
-            "t_median_s": 0.03402375802397728,
-            "t_min_s": 0.033475025091320276,
-            "mem_tracemalloc_MB": 6.123283386230469,
-            "mem_rss_MB": 6.58203125,
-            "theory_Mflop": 52.66368
+            "t_median_s": 0.01713828113861382,
+            "t_min_s": 0.01691578491590917,
+            "mem_tracemalloc_MB": 3.3214988708496094,
+            "mem_rss_MB": 2.984375,
+            "theory_Mflop": 52.669512
           },
           "krylov_q2": {
-            "t_median_s": 0.03775510401464999,
-            "t_min_s": 0.03715191804803908,
-            "mem_tracemalloc_MB": 7.8671417236328125,
-            "mem_rss_MB": 14.5,
-            "theory_Mflop": 48.83904
+            "t_median_s": 0.016125981928780675,
+            "t_min_s": 0.015805361093953252,
+            "mem_tracemalloc_MB": 7.8184614181518555,
+            "mem_rss_MB": 7.36328125,
+            "theory_Mflop": 48.996504
           },
           "krylov_q2_hqr": {
-            "t_median_s": 0.04313454788643867,
-            "t_min_s": 0.04276489303447306,
-            "mem_tracemalloc_MB": 7.8671417236328125,
-            "mem_rss_MB": 14.5,
-            "theory_Mflop": 51.43104
+            "t_median_s": 0.018070210935547948,
+            "t_min_s": 0.017858094070106745,
+            "mem_tracemalloc_MB": 7.819757461547852,
+            "mem_rss_MB": 7.35546875,
+            "theory_Mflop": 51.588504
           },
           "project": {
-            "t_median_s": 0.0032012179726734757,
-            "t_min_s": 0.0031131639843806624,
+            "t_median_s": 0.003083316143602133,
+            "t_min_s": 0.00307174283079803,
             "mem_tracemalloc_MB": 7.812782287597656,
-            "mem_rss_MB": 7.5859375,
+            "mem_rss_MB": 7.34765625,
             "theory_Mflop": 4.096
           },
           "estimate_rank": {
-            "t_median_s": 0.017563270055688918,
-            "t_min_s": 0.016957332962192595,
-            "mem_tracemalloc_MB": 3.9805564880371094,
-            "mem_rss_MB": 3.66796875,
+            "t_median_s": 0.017166211968287826,
+            "t_min_s": 0.016949534183368087,
+            "mem_tracemalloc_MB": 3.9805126190185547,
+            "mem_rss_MB": 3.4375,
             "theory_Mflop": 16.384
+          },
+          "pipe_svd": {
+            "t_median_s": 0.0076682609505951405,
+            "t_min_s": 0.0075739731546491385,
+            "mem_tracemalloc_MB": 4.040249824523926,
+            "mem_rss_MB": 3.5546875,
+            "theory_Mflop": 16.646144
+          },
+          "pipe_evd": {
+            "t_median_s": 0.0021941910963505507,
+            "t_min_s": 0.0021643079817295074,
+            "mem_tracemalloc_MB": 0.25985145568847656,
+            "mem_rss_MB": 0.25390625,
+            "theory_Mflop": 16.646144
+          },
+          "pipe_rsvd_q4": {
+            "t_median_s": 0.035179957980290055,
+            "t_min_s": 0.034305808832868934,
+            "mem_tracemalloc_MB": 3.9805126190185547,
+            "mem_rss_MB": 3.4375,
+            "theory_Mflop": 69.053512
+          },
+          "pipe_krylov_q2_hqr": {
+            "t_median_s": 0.03526974399574101,
+            "t_min_s": 0.035126930102705956,
+            "mem_tracemalloc_MB": 7.821596145629883,
+            "mem_rss_MB": 7.4453125,
+            "theory_Mflop": 67.972504
           }
         }
       },
@@ -327,60 +468,88 @@
         "r": 11,
         "methods": {
           "svd": {
-            "t_median_s": 0.07984238397330046,
-            "t_min_s": 0.06831171899102628,
-            "mem_tracemalloc_MB": 23.83306121826172,
-            "mem_rss_MB": 38.828125,
+            "t_median_s": 0.026813679840415716,
+            "t_min_s": 0.026297251926735044,
+            "mem_tracemalloc_MB": 8.209195137023926,
+            "mem_rss_MB": 7.6953125,
             "theory_Mflop": 67.633152
           },
           "evd": {
-            "t_median_s": 0.013199853943660855,
-            "t_min_s": 0.012997443089261651,
-            "mem_tracemalloc_MB": 8.063522338867188,
-            "mem_rss_MB": 7.80078125,
+            "t_median_s": 0.007760982029139996,
+            "t_min_s": 0.007692243903875351,
+            "mem_tracemalloc_MB": 1.0159549713134766,
+            "mem_rss_MB": 0.56640625,
             "theory_Mflop": 67.633152
           },
           "rrqr": {
-            "t_median_s": 0.07818310789298266,
-            "t_min_s": 0.05325143598020077,
+            "t_median_s": 0.053548042895272374,
+            "t_min_s": 0.05217984109185636,
             "mem_tracemalloc_MB": 17.6769380569458,
-            "mem_rss_MB": 17.37890625,
+            "mem_rss_MB": 17.15234375,
             "theory_Mflop": 65.536
           },
           "rsvd_q4": {
-            "t_median_s": 0.05250657198484987,
-            "t_min_s": 0.05217149597592652,
-            "mem_tracemalloc_MB": 10.419181823730469,
-            "mem_rss_MB": 10.3828125,
-            "theory_Mflop": 116.62224
+            "t_median_s": 0.03061071317642927,
+            "t_min_s": 0.030328400898724794,
+            "mem_tracemalloc_MB": 3.8943405151367188,
+            "mem_rss_MB": 3.5234375,
+            "theory_Mflop": 116.631501
           },
           "krylov_q2": {
-            "t_median_s": 0.05279520992189646,
-            "t_min_s": 0.05245229706633836,
-            "mem_tracemalloc_MB": 10.501480102539062,
-            "mem_rss_MB": 17.19921875,
-            "theory_Mflop": 102.73872
+            "t_median_s": 0.027197605930268764,
+            "t_min_s": 0.026901757111772895,
+            "mem_tracemalloc_MB": 9.264351844787598,
+            "mem_rss_MB": 8.8984375,
+            "theory_Mflop": 102.988767
           },
           "krylov_q2_hqr": {
-            "t_median_s": 0.061307854019105434,
-            "t_min_s": 0.059968824964016676,
-            "mem_tracemalloc_MB": 10.501541137695312,
-            "mem_rss_MB": 17.19921875,
-            "theory_Mflop": 106.26672
+            "t_median_s": 0.029316660948097706,
+            "t_min_s": 0.02922782814130187,
+            "mem_tracemalloc_MB": 9.265646934509277,
+            "mem_rss_MB": 8.8984375,
+            "theory_Mflop": 106.516767
           },
           "project": {
-            "t_median_s": 0.0056112309684976935,
-            "t_min_s": 0.005487254005856812,
+            "t_median_s": 0.00539053906686604,
+            "t_min_s": 0.00523889996111393,
             "mem_tracemalloc_MB": 15.625282287597656,
-            "mem_rss_MB": 15.34375,
+            "mem_rss_MB": 15.09765625,
             "theory_Mflop": 11.264
           },
           "estimate_rank": {
-            "t_median_s": 0.0721461969660595,
-            "t_min_s": 0.07117669901344925,
-            "mem_tracemalloc_MB": 7.957075119018555,
-            "mem_rss_MB": 7.5546875,
+            "t_median_s": 0.0499022810254246,
+            "t_min_s": 0.048492366913706064,
+            "mem_tracemalloc_MB": 7.957118988037109,
+            "mem_rss_MB": 7.3203125,
             "theory_Mflop": 65.536
+          },
+          "pipe_svd": {
+            "t_median_s": 0.027100899955257773,
+            "t_min_s": 0.026816675206646323,
+            "mem_tracemalloc_MB": 8.209195137023926,
+            "mem_rss_MB": 7.69140625,
+            "theory_Mflop": 67.633152
+          },
+          "pipe_evd": {
+            "t_median_s": 0.00817313906736672,
+            "t_min_s": 0.008023435017094016,
+            "mem_tracemalloc_MB": 1.0159549713134766,
+            "mem_rss_MB": 0.56640625,
+            "theory_Mflop": 67.633152
+          },
+          "pipe_rsvd_q4": {
+            "t_median_s": 0.07978872209787369,
+            "t_min_s": 0.07943266816437244,
+            "mem_tracemalloc_MB": 7.957118988037109,
+            "mem_rss_MB": 7.32421875,
+            "theory_Mflop": 182.167501
+          },
+          "pipe_krylov_q2_hqr": {
+            "t_median_s": 0.07942423014901578,
+            "t_min_s": 0.0770228449255228,
+            "mem_tracemalloc_MB": 9.267308235168457,
+            "mem_rss_MB": 8.89453125,
+            "theory_Mflop": 172.052767
           }
         }
       },
@@ -390,60 +559,88 @@
         "r": 16,
         "methods": {
           "svd": {
-            "t_median_s": 0.22484238201286644,
-            "t_min_s": 0.20990146207623184,
-            "mem_tracemalloc_MB": 48.06938934326172,
-            "mem_rss_MB": 77.96875,
+            "t_median_s": 0.08242475893348455,
+            "t_min_s": 0.08108370518311858,
+            "mem_tracemalloc_MB": 16.820523262023926,
+            "mem_rss_MB": 16.31640625,
             "theory_Mflop": 278.921216
           },
           "evd": {
-            "t_median_s": 0.055744071025401354,
-            "t_min_s": 0.05524598294869065,
-            "mem_tracemalloc_MB": 16.626022338867188,
-            "mem_rss_MB": 16.34375,
+            "t_median_s": 0.03497398179024458,
+            "t_min_s": 0.03469364996999502,
+            "mem_tracemalloc_MB": 4.028162002563477,
+            "mem_rss_MB": 3.56640625,
             "theory_Mflop": 278.921216
           },
           "rrqr": {
-            "t_median_s": 0.3200695780105889,
-            "t_min_s": 0.3142777590546757,
+            "t_median_s": 0.23226384189911187,
+            "t_min_s": 0.2303951510693878,
             "mem_tracemalloc_MB": 33.3058443069458,
-            "mem_rss_MB": 32.921875,
+            "mem_rss_MB": 32.77734375,
             "theory_Mflop": 262.144
           },
           "rsvd_q4": {
-            "t_median_s": 0.11729435797315091,
-            "t_min_s": 0.11105274700094014,
-            "mem_tracemalloc_MB": 18.90258026123047,
-            "mem_rss_MB": 18.734375,
-            "theory_Mflop": 280.62528
+            "t_median_s": 0.06002494506537914,
+            "t_min_s": 0.05986074102111161,
+            "mem_tracemalloc_MB": 4.870458602905273,
+            "mem_rss_MB": 4.7265625,
+            "theory_Mflop": 280.642856
           },
           "krylov_q2": {
-            "t_median_s": 0.0945151299238205,
-            "t_min_s": 0.0934000980341807,
-            "mem_tracemalloc_MB": 19.105972290039062,
-            "mem_rss_MB": 21.40234375,
-            "theory_Mflop": 239.92384
+            "t_median_s": 0.049805297050625086,
+            "t_min_s": 0.0486528140027076,
+            "mem_tracemalloc_MB": 11.824408531188965,
+            "mem_rss_MB": 11.40234375,
+            "theory_Mflop": 240.398392
           },
           "krylov_q2_hqr": {
-            "t_median_s": 0.10470542497932911,
-            "t_min_s": 0.10401053202804178,
-            "mem_tracemalloc_MB": 19.106033325195312,
-            "mem_rss_MB": 21.40234375,
-            "theory_Mflop": 245.33184
+            "t_median_s": 0.053721764823421836,
+            "t_min_s": 0.05285524413920939,
+            "mem_tracemalloc_MB": 11.82557201385498,
+            "mem_rss_MB": 11.41015625,
+            "theory_Mflop": 245.806392
           },
           "project": {
-            "t_median_s": 0.016926569980569184,
-            "t_min_s": 0.016782413003966212,
+            "t_median_s": 0.01137840817682445,
+            "t_min_s": 0.011309001129120588,
             "mem_tracemalloc_MB": 31.250282287597656,
-            "mem_rss_MB": 30.95703125,
+            "mem_rss_MB": 30.76171875,
             "theory_Mflop": 32.768
           },
           "estimate_rank": {
-            "t_median_s": 0.24198576097842306,
-            "t_min_s": 0.23223870096262544,
-            "mem_tracemalloc_MB": 15.910200119018555,
-            "mem_rss_MB": 15.48828125,
+            "t_median_s": 0.20862169796600938,
+            "t_min_s": 0.20685779210180044,
+            "mem_tracemalloc_MB": 15.91024398803711,
+            "mem_rss_MB": 15.47265625,
             "theory_Mflop": 262.144
+          },
+          "pipe_svd": {
+            "t_median_s": 0.08356163487769663,
+            "t_min_s": 0.08244690601713955,
+            "mem_tracemalloc_MB": 16.820523262023926,
+            "mem_rss_MB": 16.31640625,
+            "theory_Mflop": 278.921216
+          },
+          "pipe_evd": {
+            "t_median_s": 0.03541859705001116,
+            "t_min_s": 0.035320211900398135,
+            "mem_tracemalloc_MB": 4.028162002563477,
+            "mem_rss_MB": 3.5625,
+            "theory_Mflop": 278.921216
+          },
+          "pipe_rsvd_q4": {
+            "t_median_s": 0.26812596688978374,
+            "t_min_s": 0.2666436929721385,
+            "mem_tracemalloc_MB": 15.91024398803711,
+            "mem_rss_MB": 15.47265625,
+            "theory_Mflop": 542.786856
+          },
+          "pipe_krylov_q2_hqr": {
+            "t_median_s": 0.2615466678980738,
+            "t_min_s": 0.25912494910880923,
+            "mem_tracemalloc_MB": 15.910200119018555,
+            "mem_rss_MB": 15.484375,
+            "theory_Mflop": 507.950392
           }
         }
       },
@@ -453,66 +650,95 @@
         "r": 25,
         "methods": {
           "svd": {
-            "t_median_s": 0.6247773349750787,
-            "t_min_s": 0.6106104949722067,
-            "mem_tracemalloc_MB": 98.13582611083984,
-            "mem_rss_MB": 156.11328125,
+            "t_median_s": 0.3274392250459641,
+            "t_min_s": 0.31970118498429656,
+            "mem_tracemalloc_MB": 35.636990547180176,
+            "mem_rss_MB": 35.19140625,
             "theory_Mflop": 1182.793728
           },
           "evd": {
-            "t_median_s": 0.2581765149952844,
-            "t_min_s": 0.25383917102590203,
-            "mem_tracemalloc_MB": 35.25102233886719,
-            "mem_rss_MB": 34.84765625,
+            "t_median_s": 0.16975550213828683,
+            "t_min_s": 0.1688814079388976,
+            "mem_tracemalloc_MB": 16.05266761779785,
+            "mem_rss_MB": 15.48828125,
             "theory_Mflop": 1182.793728
           },
           "rrqr": {
-            "t_median_s": 0.9717759309569374,
-            "t_min_s": 0.9524579360149801,
+            "t_median_s": 0.751375658204779,
+            "t_min_s": 0.7503202299121767,
             "mem_tracemalloc_MB": 64.60223865509033,
-            "mem_rss_MB": 64.078125,
+            "mem_rss_MB": 64.12109375,
             "theory_Mflop": 1048.576
           },
           "rsvd_q4": {
-            "t_median_s": 0.27923761401325464,
-            "t_min_s": 0.25904297991655767,
-            "mem_tracemalloc_MB": 35.798118591308594,
-            "mem_rss_MB": 35.4453125,
-            "theory_Mflop": 744.436
+            "t_median_s": 0.14078932302072644,
+            "t_min_s": 0.13994315802119672,
+            "mem_tracemalloc_MB": 6.690361976623535,
+            "mem_rss_MB": 6.25,
+            "theory_Mflop": 744.478875
           },
           "krylov_q2": {
-            "t_median_s": 0.21850113396067172,
-            "t_min_s": 0.21689781406894326,
-            "mem_tracemalloc_MB": 36.34526062011719,
-            "mem_rss_MB": 35.98046875,
-            "theory_Mflop": 626.948
+            "t_median_s": 0.11614356888458133,
+            "t_min_s": 0.11528347013518214,
+            "mem_tracemalloc_MB": 16.872825622558594,
+            "mem_rss_MB": 16.390625,
+            "theory_Mflop": 628.105625
           },
           "krylov_q2_hqr": {
-            "t_median_s": 0.24197345704305917,
-            "t_min_s": 0.2343310370342806,
-            "mem_tracemalloc_MB": 36.34532165527344,
-            "mem_rss_MB": 35.96875,
-            "theory_Mflop": 636.748
+            "t_median_s": 0.12261172104626894,
+            "t_min_s": 0.12208548211492598,
+            "mem_tracemalloc_MB": 16.87403106689453,
+            "mem_rss_MB": 16.40625,
+            "theory_Mflop": 637.905625
           },
           "project": {
-            "t_median_s": 0.058457809034734964,
-            "t_min_s": 0.047729071928188205,
+            "t_median_s": 0.027440726989880204,
+            "t_min_s": 0.027194492053240538,
             "mem_tracemalloc_MB": 62.500282287597656,
-            "mem_rss_MB": 62.3125,
+            "mem_rss_MB": 61.9453125,
             "theory_Mflop": 102.4
           },
           "estimate_rank": {
-            "t_median_s": 0.6118740090169013,
-            "t_min_s": 0.589792218990624,
-            "mem_tracemalloc_MB": 31.816572189331055,
-            "mem_rss_MB": 31.39453125,
+            "t_median_s": 0.629406516905874,
+            "t_min_s": 0.6270120898261666,
+            "mem_tracemalloc_MB": 31.81661605834961,
+            "mem_rss_MB": 31.59765625,
             "theory_Mflop": 1048.576
+          },
+          "pipe_svd": {
+            "t_median_s": 0.3243281200993806,
+            "t_min_s": 0.32113007898442447,
+            "mem_tracemalloc_MB": 35.636990547180176,
+            "mem_rss_MB": 35.30859375,
+            "theory_Mflop": 1182.793728
+          },
+          "pipe_evd": {
+            "t_median_s": 0.17143002594821155,
+            "t_min_s": 0.16917916806414723,
+            "mem_tracemalloc_MB": 16.05266761779785,
+            "mem_rss_MB": 15.59375,
+            "theory_Mflop": 1182.793728
+          },
+          "pipe_rsvd_q4": {
+            "t_median_s": 0.7773192629683763,
+            "t_min_s": 0.773755787871778,
+            "mem_tracemalloc_MB": 31.816572189331055,
+            "mem_rss_MB": 31.55859375,
+            "theory_Mflop": 1793.054875
+          },
+          "pipe_krylov_q2_hqr": {
+            "t_median_s": 0.7547712738160044,
+            "t_min_s": 0.7546273451298475,
+            "mem_tracemalloc_MB": 31.816572189331055,
+            "mem_rss_MB": 31.58984375,
+            "theory_Mflop": 1686.481625
           }
         }
       }
     ],
-    "L_crossover_N_krylov_vs_svd": 94.4,
-    "L_crossover_N_krylov_vs_evd": 433.5,
+    "L_crossover_N_krylov_vs_svd": 130.5,
+    "L_crossover_N_krylov_vs_evd": 357.6,
+    "L_crossover_N_pipe_krylov_hqr_vs_pipe_svd": null,
     "K": [
       {
         "N": 128,
@@ -520,60 +746,88 @@
         "r": 10,
         "methods": {
           "svd": {
-            "t_median_s": 0.018035689019598067,
-            "t_min_s": 0.0175991989672184,
-            "mem_tracemalloc_MB": 6.254936218261719,
-            "mem_rss_MB": 9.203125,
+            "t_median_s": 0.00925843883305788,
+            "t_min_s": 0.009217868791893125,
+            "mem_tracemalloc_MB": 2.3497753143310547,
+            "mem_rss_MB": 2.02734375,
             "theory_Mflop": 18.481152
           },
           "evd": {
-            "t_median_s": 0.005578943993896246,
-            "t_min_s": 0.005442640045657754,
-            "mem_tracemalloc_MB": 2.2041473388671875,
-            "mem_rss_MB": 1.609375,
+            "t_median_s": 0.004440994001924992,
+            "t_min_s": 0.003899067174643278,
+            "mem_tracemalloc_MB": 1.0159549713134766,
+            "mem_rss_MB": 0.6640625,
             "theory_Mflop": 18.481152
           },
           "rrqr": {
-            "t_median_s": 0.012311715981923044,
-            "t_min_s": 0.01206473505590111,
+            "t_median_s": 0.012029442936182022,
+            "t_min_s": 0.01201704889535904,
             "mem_tracemalloc_MB": 4.424679756164551,
-            "mem_rss_MB": 3.984375,
+            "mem_rss_MB": 4.02734375,
             "theory_Mflop": 16.384
           },
           "rsvd_q4": {
-            "t_median_s": 0.011660421034321189,
-            "t_min_s": 0.011273570009507239,
-            "mem_tracemalloc_MB": 2.6047286987304688,
-            "mem_rss_MB": 2.453125,
-            "theory_Mflop": 27.856
+            "t_median_s": 0.007184905931353569,
+            "t_min_s": 0.007125543896108866,
+            "mem_tracemalloc_MB": 0.9628801345825195,
+            "mem_rss_MB": 0.71875,
+            "theory_Mflop": 27.864
           },
           "krylov_q2": {
-            "t_median_s": 0.012586363940499723,
-            "t_min_s": 0.012460634927265346,
-            "mem_tracemalloc_MB": 2.6831207275390625,
-            "mem_rss_MB": 4.40625,
-            "theory_Mflop": 24.848
+            "t_median_s": 0.006490278989076614,
+            "t_min_s": 0.0063112638890743256,
+            "mem_tracemalloc_MB": 2.4147415161132812,
+            "mem_rss_MB": 2.13671875,
+            "theory_Mflop": 25.064
           },
           "krylov_q2_hqr": {
-            "t_median_s": 0.015949198976159096,
-            "t_min_s": 0.01400805392768234,
-            "mem_tracemalloc_MB": 2.6831817626953125,
-            "mem_rss_MB": 4.41015625,
-            "theory_Mflop": 25.648
+            "t_median_s": 0.006986767984926701,
+            "t_min_s": 0.006938674952834845,
+            "mem_tracemalloc_MB": 2.4159040451049805,
+            "mem_rss_MB": 2.1328125,
+            "theory_Mflop": 25.864
           },
           "project": {
-            "t_median_s": 0.0015070460503920913,
-            "t_min_s": 0.0014760500052943826,
+            "t_median_s": 0.001401972956955433,
+            "t_min_s": 0.0013763320166617632,
             "mem_tracemalloc_MB": 3.9065322875976562,
-            "mem_rss_MB": 3.484375,
+            "mem_rss_MB": 3.50390625,
             "theory_Mflop": 2.56
           },
           "estimate_rank": {
-            "t_median_s": 0.012236402020789683,
-            "t_min_s": 0.011972156004048884,
-            "mem_tracemalloc_MB": 2.0977439880371094,
-            "mem_rss_MB": 1.484375,
+            "t_median_s": 0.012229855172336102,
+            "t_min_s": 0.01195451500825584,
+            "mem_tracemalloc_MB": 2.0977001190185547,
+            "mem_rss_MB": 1.65234375,
             "theory_Mflop": 16.384
+          },
+          "pipe_svd": {
+            "t_median_s": 0.009613798931241035,
+            "t_min_s": 0.009486349998041987,
+            "mem_tracemalloc_MB": 2.349820137023926,
+            "mem_rss_MB": 2.02734375,
+            "theory_Mflop": 18.481152
+          },
+          "pipe_evd": {
+            "t_median_s": 0.004057293990626931,
+            "t_min_s": 0.004038539947941899,
+            "mem_tracemalloc_MB": 1.0159549713134766,
+            "mem_rss_MB": 0.66015625,
+            "theory_Mflop": 18.481152
+          },
+          "pipe_rsvd_q4": {
+            "t_median_s": 0.019754532957449555,
+            "t_min_s": 0.019463489996269345,
+            "mem_tracemalloc_MB": 2.09765625,
+            "mem_rss_MB": 1.65234375,
+            "theory_Mflop": 44.248
+          },
+          "pipe_krylov_q2_hqr": {
+            "t_median_s": 0.019310515839606524,
+            "t_min_s": 0.01920443493872881,
+            "mem_tracemalloc_MB": 2.417613983154297,
+            "mem_rss_MB": 2.1171875,
+            "theory_Mflop": 42.248
           }
         }
       },
@@ -583,60 +837,88 @@
         "r": 11,
         "methods": {
           "svd": {
-            "t_median_s": 0.034269713098183274,
-            "t_min_s": 0.03375793294981122,
-            "mem_tracemalloc_MB": 12.114311218261719,
-            "mem_rss_MB": 19.02734375,
+            "t_median_s": 0.015494286082684994,
+            "t_min_s": 0.015241187997162342,
+            "mem_tracemalloc_MB": 4.302945137023926,
+            "mem_rss_MB": 4.02734375,
             "theory_Mflop": 34.865152
           },
           "evd": {
-            "t_median_s": 0.008278034045360982,
-            "t_min_s": 0.008092483039945364,
-            "mem_tracemalloc_MB": 4.1572723388671875,
-            "mem_rss_MB": 3.609375,
+            "t_median_s": 0.004985738079994917,
+            "t_min_s": 0.004873601021245122,
+            "mem_tracemalloc_MB": 1.0159549713134766,
+            "mem_rss_MB": 0.87109375,
             "theory_Mflop": 34.865152
           },
           "rrqr": {
-            "t_median_s": 0.025596413994207978,
-            "t_min_s": 0.025268116034567356,
+            "t_median_s": 0.025352083146572113,
+            "t_min_s": 0.025093695847317576,
             "mem_tracemalloc_MB": 8.8420991897583,
-            "mem_rss_MB": 8.484375,
+            "mem_rss_MB": 8.40234375,
             "theory_Mflop": 32.768
           },
           "rsvd_q4": {
-            "t_median_s": 0.026411321945488453,
-            "t_min_s": 0.02609688602387905,
-            "mem_tracemalloc_MB": 5.231193542480469,
-            "mem_rss_MB": 5.30078125,
-            "theory_Mflop": 58.45224
+            "t_median_s": 0.014244945021346211,
+            "t_min_s": 0.013900317950174212,
+            "mem_tracemalloc_MB": 1.9716005325317383,
+            "mem_rss_MB": 2.33984375,
+            "theory_Mflop": 58.461501
           },
           "krylov_q2": {
-            "t_median_s": 0.027592381928116083,
-            "t_min_s": 0.026832832023501396,
-            "mem_tracemalloc_MB": 5.3134918212890625,
-            "mem_rss_MB": 8.76171875,
-            "theory_Mflop": 51.79272
+            "t_median_s": 0.013274413999170065,
+            "t_min_s": 0.013175828848034143,
+            "mem_tracemalloc_MB": 4.778265953063965,
+            "mem_rss_MB": 4.8671875,
+            "theory_Mflop": 52.042767
           },
           "krylov_q2_hqr": {
-            "t_median_s": 0.031105328002013266,
-            "t_min_s": 0.030531264026649296,
-            "mem_tracemalloc_MB": 5.3135528564453125,
-            "mem_rss_MB": 8.74609375,
-            "theory_Mflop": 53.55672
+            "t_median_s": 0.014532333007082343,
+            "t_min_s": 0.014151235111057758,
+            "mem_tracemalloc_MB": 4.779427528381348,
+            "mem_rss_MB": 4.8671875,
+            "theory_Mflop": 53.806767
           },
           "project": {
-            "t_median_s": 0.0033935620449483395,
-            "t_min_s": 0.00335932697635144,
+            "t_median_s": 0.0033002449199557304,
+            "t_min_s": 0.0032257100101560354,
             "mem_tracemalloc_MB": 7.812782287597656,
-            "mem_rss_MB": 7.69921875,
+            "mem_rss_MB": 7.78515625,
             "theory_Mflop": 5.632
           },
           "estimate_rank": {
-            "t_median_s": 0.024436912965029478,
-            "t_min_s": 0.024050549953244627,
-            "mem_tracemalloc_MB": 4.05078125,
-            "mem_rss_MB": 3.74609375,
+            "t_median_s": 0.02399528189562261,
+            "t_min_s": 0.023542918963357806,
+            "mem_tracemalloc_MB": 4.050825119018555,
+            "mem_rss_MB": 3.77734375,
             "theory_Mflop": 32.768
+          },
+          "pipe_svd": {
+            "t_median_s": 0.01578644081018865,
+            "t_min_s": 0.015554019017145038,
+            "mem_tracemalloc_MB": 4.302945137023926,
+            "mem_rss_MB": 3.90234375,
+            "theory_Mflop": 34.865152
+          },
+          "pipe_evd": {
+            "t_median_s": 0.00520803895778954,
+            "t_min_s": 0.005114972125738859,
+            "mem_tracemalloc_MB": 1.0159549713134766,
+            "mem_rss_MB": 0.84765625,
+            "theory_Mflop": 34.865152
+          },
+          "pipe_rsvd_q4": {
+            "t_median_s": 0.03791346098296344,
+            "t_min_s": 0.037576571106910706,
+            "mem_tracemalloc_MB": 4.050825119018555,
+            "mem_rss_MB": 3.77734375,
+            "theory_Mflop": 91.229501
+          },
+          "pipe_krylov_q2_hqr": {
+            "t_median_s": 0.037975006038323045,
+            "t_min_s": 0.03764642798341811,
+            "mem_tracemalloc_MB": 4.781516075134277,
+            "mem_rss_MB": 4.828125,
+            "theory_Mflop": 86.574767
           }
         }
       },
@@ -646,60 +928,88 @@
         "r": 11,
         "methods": {
           "svd": {
-            "t_median_s": 0.10179668001364917,
-            "t_min_s": 0.09788865991868079,
-            "mem_tracemalloc_MB": 29.69243621826172,
-            "mem_rss_MB": 48.37109375,
+            "t_median_s": 0.03323803888633847,
+            "t_min_s": 0.03295080806128681,
+            "mem_tracemalloc_MB": 10.162320137023926,
+            "mem_rss_MB": 9.82421875,
             "theory_Mflop": 84.017152
           },
           "evd": {
-            "t_median_s": 0.017042319057509303,
-            "t_min_s": 0.016018858994357288,
-            "mem_tracemalloc_MB": 10.016647338867188,
-            "mem_rss_MB": 9.5078125,
+            "t_median_s": 0.00895371800288558,
+            "t_min_s": 0.008857818087562919,
+            "mem_tracemalloc_MB": 1.0159549713134766,
+            "mem_rss_MB": 0.82421875,
             "theory_Mflop": 84.017152
           },
           "rrqr": {
-            "t_median_s": 0.1147273750975728,
-            "t_min_s": 0.10465044702868909,
+            "t_median_s": 0.07260571396909654,
+            "t_min_s": 0.06924556801095605,
             "mem_tracemalloc_MB": 22.09435749053955,
-            "mem_rss_MB": 21.60546875,
+            "mem_rss_MB": 21.703125,
             "theory_Mflop": 81.92
           },
           "rsvd_q4": {
-            "t_median_s": 0.06786255701445043,
-            "t_min_s": 0.06616233801469207,
-            "mem_tracemalloc_MB": 13.013175964355469,
-            "mem_rss_MB": 12.75390625,
-            "theory_Mflop": 145.70724
+            "t_median_s": 0.03967311792075634,
+            "t_min_s": 0.039171970915049314,
+            "mem_tracemalloc_MB": 4.855781555175781,
+            "mem_rss_MB": 4.4765625,
+            "theory_Mflop": 145.716501
           },
           "krylov_q2": {
-            "t_median_s": 0.06804400298278779,
-            "t_min_s": 0.06576784001663327,
-            "mem_tracemalloc_MB": 13.095474243164062,
-            "mem_rss_MB": 20.97265625,
-            "theory_Mflop": 128.21172
+            "t_median_s": 0.0324082369916141,
+            "t_min_s": 0.03216665401123464,
+            "mem_tracemalloc_MB": 11.507393836975098,
+            "mem_rss_MB": 11.2109375,
+            "theory_Mflop": 128.461767
           },
           "krylov_q2_hqr": {
-            "t_median_s": 0.076639918028377,
-            "t_min_s": 0.07592768897302449,
-            "mem_tracemalloc_MB": 13.095535278320312,
-            "mem_rss_MB": 20.97265625,
-            "theory_Mflop": 132.62172
+            "t_median_s": 0.03611479909159243,
+            "t_min_s": 0.03585806488990784,
+            "mem_tracemalloc_MB": 11.508733749389648,
+            "mem_rss_MB": 11.20703125,
+            "theory_Mflop": 132.871767
           },
           "project": {
-            "t_median_s": 0.007689247955568135,
-            "t_min_s": 0.007315144990570843,
+            "t_median_s": 0.006713277893140912,
+            "t_min_s": 0.006652668118476868,
             "mem_tracemalloc_MB": 19.531532287597656,
             "mem_rss_MB": 19.05078125,
             "theory_Mflop": 14.08
           },
           "estimate_rank": {
-            "t_median_s": 0.07291838398668915,
-            "t_min_s": 0.0717405469622463,
-            "mem_tracemalloc_MB": 9.910200119018555,
-            "mem_rss_MB": 9.15234375,
+            "t_median_s": 0.10875764000229537,
+            "t_min_s": 0.10853509302251041,
+            "mem_tracemalloc_MB": 9.91024398803711,
+            "mem_rss_MB": 9.859375,
             "theory_Mflop": 81.92
+          },
+          "pipe_svd": {
+            "t_median_s": 0.0453382208943367,
+            "t_min_s": 0.0449386949185282,
+            "mem_tracemalloc_MB": 10.162320137023926,
+            "mem_rss_MB": 9.73828125,
+            "theory_Mflop": 84.017152
+          },
+          "pipe_evd": {
+            "t_median_s": 0.009451966965571046,
+            "t_min_s": 0.009260563179850578,
+            "mem_tracemalloc_MB": 1.0159549713134766,
+            "mem_rss_MB": 0.75390625,
+            "theory_Mflop": 84.017152
+          },
+          "pipe_rsvd_q4": {
+            "t_median_s": 0.14917888306081295,
+            "t_min_s": 0.146793601103127,
+            "mem_tracemalloc_MB": 9.910200119018555,
+            "mem_rss_MB": 9.83984375,
+            "theory_Mflop": 227.636501
+          },
+          "pipe_krylov_q2_hqr": {
+            "t_median_s": 0.1453774741385132,
+            "t_min_s": 0.1436912091448903,
+            "mem_tracemalloc_MB": 11.510530471801758,
+            "mem_rss_MB": 11.34765625,
+            "theory_Mflop": 214.791767
           }
         }
       },
@@ -709,60 +1019,88 @@
         "r": 11,
         "methods": {
           "svd": {
-            "t_median_s": 0.32972543593496084,
-            "t_min_s": 0.31417911394964904,
-            "mem_tracemalloc_MB": 58.98931121826172,
-            "mem_rss_MB": 97.13671875,
+            "t_median_s": 0.11490207794122398,
+            "t_min_s": 0.11161866597831249,
+            "mem_tracemalloc_MB": 19.927945137023926,
+            "mem_rss_MB": 19.37890625,
             "theory_Mflop": 165.937152
           },
           "evd": {
-            "t_median_s": 0.034230820019729435,
-            "t_min_s": 0.0330419628880918,
-            "mem_tracemalloc_MB": 19.782272338867188,
-            "mem_rss_MB": 19.2578125,
+            "t_median_s": 0.0159518679138273,
+            "t_min_s": 0.01577377296052873,
+            "mem_tracemalloc_MB": 1.0159549713134766,
+            "mem_rss_MB": 0.5625,
             "theory_Mflop": 165.937152
           },
           "rrqr": {
-            "t_median_s": 0.3783709559356794,
-            "t_min_s": 0.3726148509886116,
+            "t_median_s": 0.31107576796784997,
+            "t_min_s": 0.29282671003602445,
             "mem_tracemalloc_MB": 44.1814546585083,
-            "mem_rss_MB": 43.6328125,
+            "mem_rss_MB": 43.73046875,
             "theory_Mflop": 163.84
           },
           "rsvd_q4": {
-            "t_median_s": 0.16725523199420422,
-            "t_min_s": 0.16160420002415776,
-            "mem_tracemalloc_MB": 25.98314666748047,
-            "mem_rss_MB": 25.7890625,
-            "theory_Mflop": 291.13224
+            "t_median_s": 0.08232194208540022,
+            "t_min_s": 0.08207622799091041,
+            "mem_tracemalloc_MB": 9.66234302520752,
+            "mem_rss_MB": 9.359375,
+            "theory_Mflop": 291.141501
           },
           "krylov_q2": {
-            "t_median_s": 0.17741541098803282,
-            "t_min_s": 0.17006360308732837,
-            "mem_tracemalloc_MB": 26.065444946289062,
-            "mem_rss_MB": 41.86328125,
-            "theory_Mflop": 255.57672
+            "t_median_s": 0.06804360705427825,
+            "t_min_s": 0.06721344403922558,
+            "mem_tracemalloc_MB": 22.722692489624023,
+            "mem_rss_MB": 22.4609375,
+            "theory_Mflop": 255.826767
           },
           "krylov_q2_hqr": {
-            "t_median_s": 0.19986449205316603,
-            "t_min_s": 0.184913738979958,
-            "mem_tracemalloc_MB": 26.065505981445312,
-            "mem_rss_MB": 41.78125,
-            "theory_Mflop": 264.39672
+            "t_median_s": 0.07519645406864583,
+            "t_min_s": 0.07511404296383262,
+            "mem_tracemalloc_MB": 22.72398853302002,
+            "mem_rss_MB": 22.4609375,
+            "theory_Mflop": 264.646767
           },
           "project": {
-            "t_median_s": 0.032656267983838916,
-            "t_min_s": 0.023095119977369905,
+            "t_median_s": 0.013637157157063484,
+            "t_min_s": 0.013551444048061967,
             "mem_tracemalloc_MB": 39.062782287597656,
-            "mem_rss_MB": 38.59765625,
+            "mem_rss_MB": 38.6328125,
             "theory_Mflop": 28.16
           },
           "estimate_rank": {
-            "t_median_s": 0.338748223031871,
-            "t_min_s": 0.3365534550976008,
-            "mem_tracemalloc_MB": 19.67586898803711,
-            "mem_rss_MB": 18.97265625,
+            "t_median_s": 0.2818212350830436,
+            "t_min_s": 0.28036370989866555,
+            "mem_tracemalloc_MB": 19.675825119018555,
+            "mem_rss_MB": 19.05078125,
             "theory_Mflop": 163.84
+          },
+          "pipe_svd": {
+            "t_median_s": 0.1158027839846909,
+            "t_min_s": 0.11343848193064332,
+            "mem_tracemalloc_MB": 19.927945137023926,
+            "mem_rss_MB": 19.54296875,
+            "theory_Mflop": 165.937152
+          },
+          "pipe_evd": {
+            "t_median_s": 0.016258700052276254,
+            "t_min_s": 0.015842535998672247,
+            "mem_tracemalloc_MB": 1.0159549713134766,
+            "mem_rss_MB": 0.6015625,
+            "theory_Mflop": 165.937152
+          },
+          "pipe_rsvd_q4": {
+            "t_median_s": 0.36997873103246093,
+            "t_min_s": 0.36238841991871595,
+            "mem_tracemalloc_MB": 19.67586898803711,
+            "mem_rss_MB": 19.0234375,
+            "theory_Mflop": 454.981501
+          },
+          "pipe_krylov_q2_hqr": {
+            "t_median_s": 0.36050868197344244,
+            "t_min_s": 0.35375547781586647,
+            "mem_tracemalloc_MB": 22.725603103637695,
+            "mem_rss_MB": 22.4453125,
+            "theory_Mflop": 428.486767
           }
         }
       },
@@ -772,60 +1110,88 @@
         "r": 11,
         "methods": {
           "svd": {
-            "t_median_s": 0.9532899069599807,
-            "t_min_s": 0.8753963679773733,
-            "mem_tracemalloc_MB": 117.58306121826172,
-            "mem_rss_MB": 194.84765625,
+            "t_median_s": 0.35218772385269403,
+            "t_min_s": 0.3388974810950458,
+            "mem_tracemalloc_MB": 39.459195137023926,
+            "mem_rss_MB": 39.00390625,
             "theory_Mflop": 329.777152
           },
           "evd": {
-            "t_median_s": 0.0794855069834739,
-            "t_min_s": 0.06488570896908641,
-            "mem_tracemalloc_MB": 39.31352233886719,
-            "mem_rss_MB": 38.7734375,
+            "t_median_s": 0.0293912619818002,
+            "t_min_s": 0.029038025066256523,
+            "mem_tracemalloc_MB": 1.0159549713134766,
+            "mem_rss_MB": 0.5546875,
             "theory_Mflop": 329.777152
           },
           "rrqr": {
-            "t_median_s": 0.8661337490193546,
-            "t_min_s": 0.8605911630438641,
+            "t_median_s": 0.7424580561928451,
+            "t_min_s": 0.7372679710388184,
             "mem_tracemalloc_MB": 88.3556489944458,
-            "mem_rss_MB": 87.81640625,
+            "mem_rss_MB": 87.875,
             "theory_Mflop": 327.68
           },
           "rsvd_q4": {
-            "t_median_s": 0.4086464929860085,
-            "t_min_s": 0.39965247304644436,
-            "mem_tracemalloc_MB": 51.92308807373047,
-            "mem_rss_MB": 51.59765625,
-            "theory_Mflop": 581.98224
+            "t_median_s": 0.1552624439354986,
+            "t_min_s": 0.15490653296001256,
+            "mem_tracemalloc_MB": 19.27519989013672,
+            "mem_rss_MB": 18.90625,
+            "theory_Mflop": 581.991501
           },
           "krylov_q2": {
-            "t_median_s": 0.5150256640044972,
-            "t_min_s": 0.4678119330201298,
-            "mem_tracemalloc_MB": 52.00538635253906,
-            "mem_rss_MB": 83.47265625,
-            "theory_Mflop": 510.30672
+            "t_median_s": 0.15235195797868073,
+            "t_min_s": 0.1497173709794879,
+            "mem_tracemalloc_MB": 45.153024673461914,
+            "mem_rss_MB": 44.8359375,
+            "theory_Mflop": 510.556767
           },
           "krylov_q2_hqr": {
-            "t_median_s": 0.5784269409487024,
-            "t_min_s": 0.5181837379932404,
-            "mem_tracemalloc_MB": 52.00544738769531,
-            "mem_rss_MB": 83.5390625,
-            "theory_Mflop": 527.94672
+            "t_median_s": 0.1672572698444128,
+            "t_min_s": 0.1660870499908924,
+            "mem_tracemalloc_MB": 45.15440845489502,
+            "mem_rss_MB": 44.83203125,
+            "theory_Mflop": 528.196767
           },
           "project": {
-            "t_median_s": 0.06539736303966492,
-            "t_min_s": 0.05183536896947771,
+            "t_median_s": 0.02728351508267224,
+            "t_min_s": 0.02716954192146659,
             "mem_tracemalloc_MB": 78.12528228759766,
-            "mem_rss_MB": 77.65625,
+            "mem_rss_MB": 77.65234375,
             "theory_Mflop": 56.32
           },
           "estimate_rank": {
-            "t_median_s": 0.8283050550380722,
-            "t_min_s": 0.8198012739885598,
-            "mem_tracemalloc_MB": 39.20703125,
-            "mem_rss_MB": 38.53515625,
+            "t_median_s": 0.7264533010311425,
+            "t_min_s": 0.7119605040643364,
+            "mem_tracemalloc_MB": 39.20711898803711,
+            "mem_rss_MB": 38.5,
             "theory_Mflop": 327.68
+          },
+          "pipe_svd": {
+            "t_median_s": 0.34893555217422545,
+            "t_min_s": 0.33564374898560345,
+            "mem_tracemalloc_MB": 39.459195137023926,
+            "mem_rss_MB": 38.9921875,
+            "theory_Mflop": 329.777152
+          },
+          "pipe_evd": {
+            "t_median_s": 0.029790680157020688,
+            "t_min_s": 0.029405344976112247,
+            "mem_tracemalloc_MB": 1.0159549713134766,
+            "mem_rss_MB": 0.54296875,
+            "theory_Mflop": 329.777152
+          },
+          "pipe_rsvd_q4": {
+            "t_median_s": 0.8877567951567471,
+            "t_min_s": 0.866846201941371,
+            "mem_tracemalloc_MB": 39.207075119018555,
+            "mem_rss_MB": 38.62109375,
+            "theory_Mflop": 909.671501
+          },
+          "pipe_krylov_q2_hqr": {
+            "t_median_s": 0.901393661973998,
+            "t_min_s": 0.8713210779242218,
+            "mem_tracemalloc_MB": 45.15602684020996,
+            "mem_rss_MB": 44.83203125,
+            "theory_Mflop": 855.876767
           }
         }
       },
@@ -835,60 +1201,88 @@
         "r": 11,
         "methods": {
           "svd": {
-            "t_median_s": 2.6639311800245196,
-            "t_min_s": 2.641367745003663,
-            "mem_tracemalloc_MB": 293.3643112182617,
-            "mem_rss_MB": 487.63671875,
+            "t_median_s": 1.101866212906316,
+            "t_min_s": 1.085792348952964,
+            "mem_tracemalloc_MB": 98.05294513702393,
+            "mem_rss_MB": 97.61328125,
             "theory_Mflop": 821.297152
           },
           "evd": {
-            "t_median_s": 0.17697149701416492,
-            "t_min_s": 0.17156926891766489,
-            "mem_tracemalloc_MB": 97.90727233886719,
-            "mem_rss_MB": 97.3046875,
+            "t_median_s": 0.0697806729003787,
+            "t_min_s": 0.06870719511061907,
+            "mem_tracemalloc_MB": 1.0159549713134766,
+            "mem_rss_MB": 0.77734375,
             "theory_Mflop": 821.297152
           },
           "rrqr": {
-            "t_median_s": 2.2769165619974956,
-            "t_min_s": 2.268164667999372,
+            "t_median_s": 2.0867729778401554,
+            "t_min_s": 2.035648135934025,
             "mem_tracemalloc_MB": 220.8782320022583,
-            "mem_rss_MB": 220.30859375,
+            "mem_rss_MB": 220.54296875,
             "theory_Mflop": 819.2
           },
           "rsvd_q4": {
-            "t_median_s": 1.0184429660439491,
-            "t_min_s": 1.0091952129732817,
-            "mem_tracemalloc_MB": 129.74291229248047,
-            "mem_rss_MB": 129.46875,
-            "theory_Mflop": 1454.53224
+            "t_median_s": 0.43334550387226045,
+            "t_min_s": 0.43024824606254697,
+            "mem_tracemalloc_MB": 48.11453723907471,
+            "mem_rss_MB": 47.890625,
+            "theory_Mflop": 1454.541501
           },
           "krylov_q2": {
-            "t_median_s": 1.4661481770453975,
-            "t_min_s": 1.4181881229160354,
-            "mem_tracemalloc_MB": 129.82521057128906,
-            "mem_rss_MB": 208.43359375,
-            "theory_Mflop": 1274.49672
+            "t_median_s": 0.46038987999781966,
+            "t_min_s": 0.4550699437968433,
+            "mem_tracemalloc_MB": 112.44432830810547,
+            "mem_rss_MB": 112.23046875,
+            "theory_Mflop": 1274.746767
           },
           "krylov_q2_hqr": {
-            "t_median_s": 1.7149924109689891,
-            "t_min_s": 1.6684809209546074,
-            "mem_tracemalloc_MB": 129.8252716064453,
-            "mem_rss_MB": 208.3515625,
-            "theory_Mflop": 1318.59672
+            "t_median_s": 0.5198199560400099,
+            "t_min_s": 0.5113361978437752,
+            "mem_tracemalloc_MB": 112.44575691223145,
+            "mem_rss_MB": 112.23046875,
+            "theory_Mflop": 1318.846767
           },
           "project": {
-            "t_median_s": 0.1379011559765786,
-            "t_min_s": 0.13637287099845707,
+            "t_median_s": 0.08302039001137018,
+            "t_min_s": 0.07001368096098304,
             "mem_tracemalloc_MB": 195.31278228759766,
-            "mem_rss_MB": 194.8359375,
+            "mem_rss_MB": 194.9921875,
             "theory_Mflop": 140.8
           },
           "estimate_rank": {
-            "t_median_s": 2.2388795650331303,
-            "t_min_s": 2.204438040032983,
+            "t_median_s": 1.9744068880099803,
+            "t_min_s": 1.9710129429586232,
             "mem_tracemalloc_MB": 97.80082511901855,
-            "mem_rss_MB": 97.07421875,
+            "mem_rss_MB": 97.2421875,
             "theory_Mflop": 819.2
+          },
+          "pipe_svd": {
+            "t_median_s": 1.0977210439741611,
+            "t_min_s": 1.0850851361174136,
+            "mem_tracemalloc_MB": 98.05290126800537,
+            "mem_rss_MB": 97.48828125,
+            "theory_Mflop": 821.297152
+          },
+          "pipe_evd": {
+            "t_median_s": 0.07036200491711497,
+            "t_min_s": 0.06963696097955108,
+            "mem_tracemalloc_MB": 1.0159549713134766,
+            "mem_rss_MB": 0.80859375,
+            "theory_Mflop": 821.297152
+          },
+          "pipe_rsvd_q4": {
+            "t_median_s": 2.4045212059281766,
+            "t_min_s": 2.3986807609908283,
+            "mem_tracemalloc_MB": 97.80082511901855,
+            "mem_rss_MB": 97.234375,
+            "theory_Mflop": 2273.741501
+          },
+          "pipe_krylov_q2_hqr": {
+            "t_median_s": 2.493369121104479,
+            "t_min_s": 2.4875177999492735,
+            "mem_tracemalloc_MB": 112.44719696044922,
+            "mem_rss_MB": 112.17578125,
+            "theory_Mflop": 2138.046767
           }
         }
       },
@@ -898,238 +1292,351 @@
         "r": 11,
         "methods": {
           "svd": {
-            "t_median_s": 5.726592288003303,
-            "t_min_s": 5.668206089991145,
-            "mem_tracemalloc_MB": 586.3330612182617,
-            "mem_rss_MB": 975.93359375,
+            "t_median_s": 2.539820587961003,
+            "t_min_s": 2.5202233348973095,
+            "mem_tracemalloc_MB": 195.70919513702393,
+            "mem_rss_MB": 195.29296875,
             "theory_Mflop": 1640.497152
           },
           "evd": {
-            "t_median_s": 0.35475002601742744,
-            "t_min_s": 0.34784036804921925,
-            "mem_tracemalloc_MB": 195.5635223388672,
-            "mem_rss_MB": 194.85546875,
+            "t_median_s": 0.13694361899979413,
+            "t_min_s": 0.13659648690372705,
+            "mem_tracemalloc_MB": 1.0159549713134766,
+            "mem_rss_MB": 0.6328125,
             "theory_Mflop": 1640.497152
           },
           "rrqr": {
-            "t_median_s": 4.724586235941388,
-            "t_min_s": 4.693198463995941,
+            "t_median_s": 4.9939247840084136,
+            "t_min_s": 4.953976003918797,
             "mem_tracemalloc_MB": 441.7492036819458,
-            "mem_rss_MB": 441.1015625,
+            "mem_rss_MB": 441.328125,
             "theory_Mflop": 1638.4
           },
           "rsvd_q4": {
-            "t_median_s": 2.484889327082783,
-            "t_min_s": 2.44604890991468,
-            "mem_tracemalloc_MB": 259.44261932373047,
-            "mem_rss_MB": 259.12890625,
-            "theory_Mflop": 2908.78224
+            "t_median_s": 1.046598999062553,
+            "t_min_s": 1.0245640249922872,
+            "mem_tracemalloc_MB": 96.17963314056396,
+            "mem_rss_MB": 95.90234375,
+            "theory_Mflop": 2908.791501
           },
           "krylov_q2": {
-            "t_median_s": 3.301878744037822,
-            "t_min_s": 3.2579166929936036,
-            "mem_tracemalloc_MB": 259.52491760253906,
-            "mem_rss_MB": 416.53125,
-            "theory_Mflop": 2548.14672
+            "t_median_s": 1.1994200609624386,
+            "t_min_s": 1.1911349641159177,
+            "mem_tracemalloc_MB": 224.59642791748047,
+            "mem_rss_MB": 224.41796875,
+            "theory_Mflop": 2548.396767
           },
           "krylov_q2_hqr": {
-            "t_median_s": 3.79028458497487,
-            "t_min_s": 3.7537920270115137,
-            "mem_tracemalloc_MB": 259.5249786376953,
-            "mem_rss_MB": 416.6328125,
-            "theory_Mflop": 2636.34672
+            "t_median_s": 1.3845676290802658,
+            "t_min_s": 1.3505726619623601,
+            "mem_tracemalloc_MB": 224.5975456237793,
+            "mem_rss_MB": 224.41796875,
+            "theory_Mflop": 2636.596767
           },
           "project": {
-            "t_median_s": 0.28993547102436423,
-            "t_min_s": 0.27939549600705504,
+            "t_median_s": 0.5819033719599247,
+            "t_min_s": 0.566343448124826,
             "mem_tracemalloc_MB": 390.62528228759766,
-            "mem_rss_MB": 390.109375,
+            "mem_rss_MB": 390.28125,
             "theory_Mflop": 281.6
           },
           "estimate_rank": {
-            "t_median_s": 4.479800825938582,
-            "t_min_s": 4.442406766000204,
+            "t_median_s": 4.2916439040564,
+            "t_min_s": 4.273929022951052,
             "mem_tracemalloc_MB": 195.4571189880371,
-            "mem_rss_MB": 194.6015625,
+            "mem_rss_MB": 194.8828125,
             "theory_Mflop": 1638.4
+          },
+          "pipe_svd": {
+            "t_median_s": 2.51393343298696,
+            "t_min_s": 2.4948560069315135,
+            "mem_tracemalloc_MB": 195.70919513702393,
+            "mem_rss_MB": 195.37890625,
+            "theory_Mflop": 1640.497152
+          },
+          "pipe_evd": {
+            "t_median_s": 0.13883127202279866,
+            "t_min_s": 0.137838841881603,
+            "mem_tracemalloc_MB": 1.0159549713134766,
+            "mem_rss_MB": 0.65625,
+            "theory_Mflop": 1640.497152
+          },
+          "pipe_rsvd_q4": {
+            "t_median_s": 5.366754855029285,
+            "t_min_s": 5.330496120965108,
+            "mem_tracemalloc_MB": 195.45707511901855,
+            "mem_rss_MB": 194.88671875,
+            "theory_Mflop": 4547.191501
+          },
+          "pipe_krylov_q2_hqr": {
+            "t_median_s": 5.693599712103605,
+            "t_min_s": 5.679908083984628,
+            "mem_tracemalloc_MB": 224.59943103790283,
+            "mem_rss_MB": 224.33203125,
+            "theory_Mflop": 4274.996767
           }
         }
       }
     ],
     "K_crossover_N_krylov_vs_svd": null,
-    "K_crossover_N_krylov_vs_evd": null
+    "K_crossover_N_krylov_vs_evd": null,
+    "K_crossover_N_pipe_krylov_hqr_vs_pipe_svd": null
   },
   "slopes": {
     "M": {
       "svd": {
-        "time": 1.665,
-        "mem_tracemalloc": 1.016,
-        "mem_rss": 1.003,
+        "time": 1.837,
+        "mem_tracemalloc": 1.046,
+        "mem_rss": 1.05,
         "theory_flops_at_these_sizes": 2.05,
         "theory_leading": 2
       },
       "evd": {
-        "time": 2.033,
-        "mem_tracemalloc": 1.05,
-        "mem_rss": 1.064,
+        "time": 2.113,
+        "mem_tracemalloc": 1.983,
+        "mem_rss": 2.011,
         "theory_flops_at_these_sizes": 2.05,
         "theory_leading": 2
       },
       "rrqr": {
-        "time": 1.83,
+        "time": 1.766,
         "mem_tracemalloc": 0.905,
-        "mem_rss": 0.914,
+        "mem_rss": 0.918,
         "theory_flops_at_these_sizes": 2.0,
         "theory_leading": 2
       },
       "rsvd_q4": {
-        "time": 0.856,
-        "mem_tracemalloc": 0.797,
-        "mem_rss": 0.717,
+        "time": 0.584,
+        "mem_tracemalloc": 0.017,
+        "mem_rss": 0.019,
         "theory_flops_at_these_sizes": 0.938,
         "theory_leading": 1
       },
       "krylov_q2": {
-        "time": 0.562,
-        "mem_tracemalloc": 0.651,
-        "mem_rss": 0.311,
-        "theory_flops_at_these_sizes": 0.873,
+        "time": 0.586,
+        "mem_tracemalloc": 0.05,
+        "mem_rss": 0.046,
+        "theory_flops_at_these_sizes": 0.871,
         "theory_leading": 1
       },
       "krylov_q2_hqr": {
-        "time": 0.558,
-        "mem_tracemalloc": 0.651,
-        "mem_rss": 0.311,
-        "theory_flops_at_these_sizes": 0.85,
+        "time": 0.562,
+        "mem_tracemalloc": 0.05,
+        "mem_rss": 0.047,
+        "theory_flops_at_these_sizes": 0.848,
         "theory_leading": 1
       },
       "project": {
-        "time": 1.315,
+        "time": 0.871,
         "mem_tracemalloc": 1.0,
-        "mem_rss": 1.004,
+        "mem_rss": 1.013,
         "theory_flops_at_these_sizes": 1.0,
         "theory_leading": 1
       },
       "estimate_rank": {
-        "time": 1.71,
+        "time": 1.764,
         "mem_tracemalloc": 1.0,
-        "mem_rss": 1.015,
+        "mem_rss": 1.009,
         "theory_flops_at_these_sizes": 2.0,
+        "theory_leading": 2
+      },
+      "pipe_svd": {
+        "time": 1.761,
+        "mem_tracemalloc": 1.046,
+        "mem_rss": 1.073,
+        "theory_flops_at_these_sizes": 2.05,
+        "theory_leading": 2
+      },
+      "pipe_evd": {
+        "time": 2.065,
+        "mem_tracemalloc": 1.983,
+        "mem_rss": 1.993,
+        "theory_flops_at_these_sizes": 2.05,
+        "theory_leading": 2
+      },
+      "pipe_rsvd_q4": {
+        "time": 1.427,
+        "mem_tracemalloc": 1.0,
+        "mem_rss": 1.009,
+        "theory_flops_at_these_sizes": 1.412,
+        "theory_leading": 2
+      },
+      "pipe_krylov_q2_hqr": {
+        "time": 1.412,
+        "mem_tracemalloc": 0.619,
+        "mem_rss": 0.62,
+        "theory_flops_at_these_sizes": 1.387,
         "theory_leading": 2
       }
     },
     "L": {
       "svd": {
-        "time": 1.592,
-        "mem_tracemalloc": 1.016,
-        "mem_rss": 1.005,
+        "time": 1.802,
+        "mem_tracemalloc": 1.046,
+        "mem_rss": 1.101,
         "theory_flops_at_these_sizes": 2.05,
         "theory_leading": 2
       },
       "evd": {
-        "time": 2.023,
-        "mem_tracemalloc": 1.05,
-        "mem_rss": 1.082,
+        "time": 2.147,
+        "mem_tracemalloc": 1.983,
+        "mem_rss": 2.051,
         "theory_flops_at_these_sizes": 2.05,
         "theory_leading": 2
       },
       "rrqr": {
-        "time": 1.876,
+        "time": 1.781,
         "mem_tracemalloc": 0.905,
-        "mem_rss": 0.917,
+        "mem_rss": 0.926,
         "theory_flops_at_these_sizes": 2.0,
         "theory_leading": 2
       },
       "rsvd_q4": {
-        "time": 1.027,
-        "mem_tracemalloc": 0.85,
-        "mem_rss": 0.814,
+        "time": 1.009,
+        "mem_tracemalloc": 0.335,
+        "mem_rss": 0.362,
         "theory_flops_at_these_sizes": 1.273,
         "theory_leading": 1
       },
       "krylov_q2": {
-        "time": 0.844,
-        "mem_tracemalloc": 0.749,
-        "mem_rss": 0.425,
-        "theory_flops_at_these_sizes": 1.227,
+        "time": 0.942,
+        "mem_tracemalloc": 0.368,
+        "mem_rss": 0.382,
+        "theory_flops_at_these_sizes": 1.226,
         "theory_leading": 1
       },
       "krylov_q2_hqr": {
-        "time": 0.824,
-        "mem_tracemalloc": 0.749,
-        "mem_rss": 0.425,
-        "theory_flops_at_these_sizes": 1.21,
+        "time": 0.916,
+        "mem_tracemalloc": 0.368,
+        "mem_rss": 0.383,
+        "theory_flops_at_these_sizes": 1.209,
         "theory_leading": 1
       },
       "project": {
-        "time": 1.417,
+        "time": 1.054,
         "mem_tracemalloc": 1.0,
-        "mem_rss": 1.013,
+        "mem_rss": 1.025,
         "theory_flops_at_these_sizes": 1.547,
         "theory_leading": 1
       },
       "estimate_rank": {
-        "time": 1.711,
+        "time": 1.765,
         "mem_tracemalloc": 1.0,
-        "mem_rss": 1.033,
+        "mem_rss": 1.068,
         "theory_flops_at_these_sizes": 2.0,
+        "theory_leading": 2
+      },
+      "pipe_svd": {
+        "time": 1.783,
+        "mem_tracemalloc": 1.046,
+        "mem_rss": 1.102,
+        "theory_flops_at_these_sizes": 2.05,
+        "theory_leading": 2
+      },
+      "pipe_evd": {
+        "time": 2.098,
+        "mem_tracemalloc": 1.983,
+        "mem_rss": 2.047,
+        "theory_flops_at_these_sizes": 2.05,
+        "theory_leading": 2
+      },
+      "pipe_rsvd_q4": {
+        "time": 1.515,
+        "mem_tracemalloc": 1.0,
+        "mem_rss": 1.067,
+        "theory_flops_at_these_sizes": 1.567,
+        "theory_leading": 2
+      },
+      "pipe_krylov_q2_hqr": {
+        "time": 1.498,
+        "mem_tracemalloc": 0.685,
+        "mem_rss": 0.705,
+        "theory_flops_at_these_sizes": 1.546,
         "theory_leading": 2
       }
     },
     "K": {
       "svd": {
-        "time": 1.303,
-        "mem_tracemalloc": 0.988,
-        "mem_rss": 1.011,
+        "time": 1.28,
+        "mem_tracemalloc": 0.965,
+        "mem_rss": 0.992,
         "theory_flops_at_these_sizes": 0.977,
         "theory_leading": 1
       },
       "evd": {
-        "time": 0.929,
-        "mem_tracemalloc": 0.977,
-        "mem_rss": 1.034,
+        "time": 0.774,
+        "mem_tracemalloc": 0.0,
+        "mem_rss": -0.034,
         "theory_flops_at_these_sizes": 0.977,
         "theory_leading": 1
       },
       "rrqr": {
-        "time": 1.333,
+        "time": 1.349,
         "mem_tracemalloc": 1.0,
         "mem_rss": 1.018,
         "theory_flops_at_these_sizes": 1.0,
         "theory_leading": 1
       },
       "rsvd_q4": {
-        "time": 1.163,
-        "mem_tracemalloc": 0.999,
-        "mem_rss": 1.006,
+        "time": 1.07,
+        "mem_tracemalloc": 0.997,
+        "mem_rss": 1.023,
         "theory_flops_at_these_sizes": 1.005,
         "theory_leading": 1
       },
       "krylov_q2": {
-        "time": 1.231,
-        "mem_tracemalloc": 0.993,
-        "mem_rss": 0.987,
-        "theory_flops_at_these_sizes": 1.002,
+        "time": 1.123,
+        "mem_tracemalloc": 0.983,
+        "mem_rss": 0.999,
+        "theory_flops_at_these_sizes": 1.0,
         "theory_leading": 1
       },
       "krylov_q2_hqr": {
-        "time": 1.221,
-        "mem_tracemalloc": 0.993,
-        "mem_rss": 0.987,
-        "theory_flops_at_these_sizes": 1.002,
+        "time": 1.135,
+        "mem_tracemalloc": 0.983,
+        "mem_rss": 0.999,
+        "theory_flops_at_these_sizes": 1.0,
         "theory_leading": 1
       },
       "project": {
-        "time": 1.168,
+        "time": 1.197,
         "mem_tracemalloc": 1.0,
-        "mem_rss": 1.017,
+        "mem_rss": 1.016,
         "theory_flops_at_these_sizes": 1.013,
         "theory_leading": 1
       },
       "estimate_rank": {
-        "time": 1.346,
+        "time": 1.308,
         "mem_tracemalloc": 0.986,
-        "mem_rss": 1.043,
+        "mem_rss": 1.025,
+        "theory_flops_at_these_sizes": 1.0,
+        "theory_leading": 1
+      },
+      "pipe_svd": {
+        "time": 1.258,
+        "mem_tracemalloc": 0.965,
+        "mem_rss": 0.995,
+        "theory_flops_at_these_sizes": 0.977,
+        "theory_leading": 1
+      },
+      "pipe_evd": {
+        "time": 0.784,
+        "mem_tracemalloc": 0.0,
+        "mem_rss": -0.019,
+        "theory_flops_at_these_sizes": 0.977,
+        "theory_leading": 1
+      },
+      "pipe_rsvd_q4": {
+        "time": 1.243,
+        "mem_tracemalloc": 0.986,
+        "mem_rss": 1.025,
+        "theory_flops_at_these_sizes": 1.003,
+        "theory_leading": 1
+      },
+      "pipe_krylov_q2_hqr": {
+        "time": 1.26,
+        "mem_tracemalloc": 0.983,
+        "mem_rss": 1.0,
         "theory_flops_at_these_sizes": 1.0,
         "theory_leading": 1
       }
@@ -1138,139 +1645,204 @@
   "default": {
     "c128": {
       "svd": {
-        "t_median_s": 0.07107090996578336,
-        "t_min_s": 0.06891909998375922,
-        "mem_tracemalloc_MB": 23.83306121826172,
-        "mem_rss_MB": 38.49609375
+        "t_median_s": 0.026239761849865317,
+        "t_min_s": 0.025921344058588147,
+        "mem_tracemalloc_MB": 8.209195137023926,
+        "mem_rss_MB": 7.77734375
       },
       "evd": {
-        "t_median_s": 0.01360939594451338,
-        "t_min_s": 0.013577195000834763,
-        "mem_tracemalloc_MB": 8.063522338867188,
-        "mem_rss_MB": 7.46875
+        "t_median_s": 0.00772849190980196,
+        "t_min_s": 0.00769631308503449,
+        "mem_tracemalloc_MB": 1.0159549713134766,
+        "mem_rss_MB": 0.80859375
       },
       "rrqr": {
-        "t_median_s": 0.05885464500170201,
-        "t_min_s": 0.055797416949644685,
+        "t_median_s": 0.05269928392954171,
+        "t_min_s": 0.04994238796643913,
         "mem_tracemalloc_MB": 17.6769380569458,
-        "mem_rss_MB": 17.48046875
+        "mem_rss_MB": 17.234375
       },
       "rsvd_q4": {
-        "t_median_s": 0.0595237280940637,
-        "t_min_s": 0.05388752499129623,
-        "mem_tracemalloc_MB": 10.419181823730469,
-        "mem_rss_MB": 10.046875
+        "t_median_s": 0.030160375870764256,
+        "t_min_s": 0.030088413041085005,
+        "mem_tracemalloc_MB": 3.8944778442382812,
+        "mem_rss_MB": 4.15625
       },
       "krylov_q2": {
-        "t_median_s": 0.05529438192024827,
-        "t_min_s": 0.054783317958936095,
-        "mem_tracemalloc_MB": 10.501480102539062,
-        "mem_rss_MB": 16.7421875
+        "t_median_s": 0.026664581848308444,
+        "t_min_s": 0.02644267794676125,
+        "mem_tracemalloc_MB": 9.264351844787598,
+        "mem_rss_MB": 9.27734375
       },
       "krylov_q2_hqr": {
-        "t_median_s": 0.06336722197011113,
-        "t_min_s": 0.06285975605715066,
-        "mem_tracemalloc_MB": 10.501541137695312,
-        "mem_rss_MB": 16.7421875
+        "t_median_s": 0.029176085954532027,
+        "t_min_s": 0.029056787956506014,
+        "mem_tracemalloc_MB": 9.265514373779297,
+        "mem_rss_MB": 9.27734375
       },
       "project": {
-        "t_median_s": 0.005572571069933474,
-        "t_min_s": 0.005444517941214144,
+        "t_median_s": 0.005211169831454754,
+        "t_min_s": 0.005202930886298418,
         "mem_tracemalloc_MB": 15.625282287597656,
-        "mem_rss_MB": 15.0078125
+        "mem_rss_MB": 15.84765625
       },
       "estimate_rank": {
-        "t_median_s": 0.05042858503293246,
-        "t_min_s": 0.05012493999674916,
+        "t_median_s": 0.045874234987422824,
+        "t_min_s": 0.045265196124091744,
         "mem_tracemalloc_MB": 7.957075119018555,
-        "mem_rss_MB": 7.70703125
+        "mem_rss_MB": 7.890625
+      },
+      "pipe_svd": {
+        "t_median_s": 0.026598217897117138,
+        "t_min_s": 0.026136598084121943,
+        "mem_tracemalloc_MB": 8.209195137023926,
+        "mem_rss_MB": 7.7734375
+      },
+      "pipe_evd": {
+        "t_median_s": 0.00796325784176588,
+        "t_min_s": 0.007908872095867991,
+        "mem_tracemalloc_MB": 1.0159549713134766,
+        "mem_rss_MB": 0.8046875
+      },
+      "pipe_rsvd_q4": {
+        "t_median_s": 0.07699788617901504,
+        "t_min_s": 0.07623154600150883,
+        "mem_tracemalloc_MB": 7.957118988037109,
+        "mem_rss_MB": 7.89453125
+      },
+      "pipe_krylov_q2_hqr": {
+        "t_median_s": 0.07627397798933089,
+        "t_min_s": 0.07555370102636516,
+        "mem_tracemalloc_MB": 9.267358779907227,
+        "mem_rss_MB": 9.234375
       }
     },
     "c64": {
       "svd": {
-        "t_median_s": 0.07051882601808757,
-        "t_min_s": 0.06973808398470283,
-        "mem_tracemalloc_MB": 23.69091796875,
-        "mem_rss_MB": 34.57421875
+        "t_median_s": 0.013805540045723319,
+        "t_min_s": 0.013775509782135487,
+        "mem_tracemalloc_MB": 4.1144609451293945,
+        "mem_rss_MB": 3.65234375
       },
       "evd": {
-        "t_median_s": 0.008664496941491961,
-        "t_min_s": 0.007959644077345729,
-        "mem_tracemalloc_MB": 4.0322723388671875,
-        "mem_rss_MB": 3.44921875
+        "t_median_s": 0.004151826957240701,
+        "t_min_s": 0.004144561011344194,
+        "mem_tracemalloc_MB": 0.5110683441162109,
+        "mem_rss_MB": 0.375
       },
       "rrqr": {
-        "t_median_s": 0.04431873594876379,
-        "t_min_s": 0.04313248407561332,
+        "t_median_s": 0.04001932102255523,
+        "t_min_s": 0.03966551413759589,
         "mem_tracemalloc_MB": 8.85515308380127,
-        "mem_rss_MB": 8.140625
+        "mem_rss_MB": 8.3515625
       },
       "rsvd_q4": {
-        "t_median_s": 0.04163511598017067,
-        "t_min_s": 0.04092373698949814,
-        "mem_tracemalloc_MB": 5.210685729980469,
-        "mem_rss_MB": 6.0234375
+        "t_median_s": 0.01628045318648219,
+        "t_min_s": 0.016195632051676512,
+        "mem_tracemalloc_MB": 2.6916656494140625,
+        "mem_rss_MB": 2.20703125
       },
       "krylov_q2": {
-        "t_median_s": 0.04996900202240795,
-        "t_min_s": 0.047920698998495936,
-        "mem_tracemalloc_MB": 10.465805053710938,
-        "mem_rss_MB": 17.81640625
+        "t_median_s": 0.014803402125835419,
+        "t_min_s": 0.014727220172062516,
+        "mem_tracemalloc_MB": 4.634669303894043,
+        "mem_rss_MB": 4.25
       },
       "krylov_q2_hqr": {
-        "t_median_s": 0.05659890396054834,
-        "t_min_s": 0.05567235604394227,
-        "mem_tracemalloc_MB": 10.465805053710938,
-        "mem_rss_MB": 17.94140625
+        "t_median_s": 0.016267558094114065,
+        "t_min_s": 0.01600806089118123,
+        "mem_tracemalloc_MB": 4.63601016998291,
+        "mem_rss_MB": 4.25
       },
       "project": {
-        "t_median_s": 0.0036363760009407997,
-        "t_min_s": 0.003555044997483492,
+        "t_median_s": 0.003394019091501832,
+        "t_min_s": 0.0033677490428090096,
         "mem_tracemalloc_MB": 7.812782287597656,
-        "mem_rss_MB": 7.1953125
+        "mem_rss_MB": 7.6484375
       },
       "estimate_rank": {
-        "t_median_s": 0.03815741301514208,
-        "t_min_s": 0.0364487279439345,
-        "mem_tracemalloc_MB": 3.9824066162109375,
-        "mem_rss_MB": 3.2421875
+        "t_median_s": 0.03351775510236621,
+        "t_min_s": 0.03345237695612013,
+        "mem_tracemalloc_MB": 3.982450485229492,
+        "mem_rss_MB": 3.4609375
+      },
+      "pipe_svd": {
+        "t_median_s": 0.014480633893981576,
+        "t_min_s": 0.014230326982215047,
+        "mem_tracemalloc_MB": 4.1144609451293945,
+        "mem_rss_MB": 3.55078125
+      },
+      "pipe_evd": {
+        "t_median_s": 0.004705213941633701,
+        "t_min_s": 0.00453336606733501,
+        "mem_tracemalloc_MB": 0.5110683441162109,
+        "mem_rss_MB": 0.2578125
+      },
+      "pipe_rsvd_q4": {
+        "t_median_s": 0.05023582302965224,
+        "t_min_s": 0.05005670804530382,
+        "mem_tracemalloc_MB": 3.982450485229492,
+        "mem_rss_MB": 3.4375
+      },
+      "pipe_krylov_q2_hqr": {
+        "t_median_s": 0.04992195498198271,
+        "t_min_s": 0.04953481908887625,
+        "mem_tracemalloc_MB": 4.637624740600586,
+        "mem_rss_MB": 4.2265625
       }
     }
   },
   "ratios_default": {
-    "evd_over_svd": 0.19149038546242814,
-    "krylov_over_svd": 0.7780170810655077,
-    "hqr_over_krylov": 1.1459974733329403,
-    "estimate_rank_over_svd": 0.7095531076949906,
+    "evd_over_svd": 0.29453361482553353,
+    "krylov_over_svd": 1.0161899334633369,
+    "hqr_over_krylov": 1.094188767726088,
+    "estimate_rank_over_svd": 1.7482717735739772,
+    "pipelines_ms": {
+      "pipe_svd": 26.598217897117138,
+      "pipe_evd": 7.963257841765881,
+      "pipe_rsvd_q4": 76.99788617901504,
+      "pipe_krylov_q2_hqr": 76.27397798933089
+    },
+    "pipe_krylov_hqr_over_pipe_svd": 2.8676349026224757,
     "c64_over_c128_time": {
-      "svd": 0.9922319279721958,
-      "evd": 0.6366555118844234,
-      "rrqr": 0.7530201897825081,
-      "rsvd_q4": 0.6994709053568662,
-      "krylov_q2": 0.903690398320734,
-      "krylov_q2_hqr": 0.8931889737448921,
-      "project": 0.6525490577519384,
-      "estimate_rank": 0.7566623769083215
+      "svd": 0.5261305390160841,
+      "evd": 0.5372104940648234,
+      "rrqr": 0.7593902238986885,
+      "rsvd_q4": 0.5397960972450456,
+      "krylov_q2": 0.5551709833685061,
+      "krylov_q2_hqr": 0.5575647850594286,
+      "project": 0.6512969642661512,
+      "estimate_rank": 0.7306444480557692,
+      "pipe_svd": 0.5444212070896324,
+      "pipe_evd": 0.5908654516943662,
+      "pipe_rsvd_q4": 0.6524311967845097,
+      "pipe_krylov_q2_hqr": 0.6545083434479546
     },
     "c64_over_c128_mem_tracemalloc": {
-      "svd": 0.9940358794780922,
-      "evd": 0.5000633928216618,
+      "svd": 0.5012015034912433,
+      "evd": 0.5030423183573546,
       "rrqr": 0.5009438317470266,
-      "rsvd_q4": 0.5001050771676467,
-      "krylov_q2": 0.9966028551709106,
-      "krylov_q2_hqr": 0.9965970628962162,
+      "rsvd_q4": 0.6911493034672852,
+      "krylov_q2": 0.5002691371767845,
+      "krylov_q2_hqr": 0.5003510849977706,
       "project": 0.5000090330399304,
-      "estimate_rank": 0.5004862410677025
+      "estimate_rank": 0.5004917542767521,
+      "pipe_svd": 0.5012015034912433,
+      "pipe_evd": 0.5030423183573546,
+      "pipe_rsvd_q4": 0.5004889949762957,
+      "pipe_krylov_q2_hqr": 0.500425725467274
     }
   },
   "krylov_breakdown_default_s": {
-    "one_XXH_apply": 0.005355026922188699,
-    "X_Omega": 0.003990415949374437,
-    "B_QhX": 0.0058822279097512364,
-    "svd_B": 0.034631113056093454,
-    "qr_Kb": 0.003826302010565996,
-    "matvecs_total": 0.014700469793751836,
-    "half_qr_extra": 0.007652604021131992,
+    "one_XXH_apply": 0.004342697095125914,
+    "X_Omega": 0.003978734137490392,
+    "B_QhX": 0.005383583949878812,
+    "ritz_total": 0.012894778978079557,
+    "ritz_qr_svd": 0.007138603134080768,
+    "svd_B_full": 0.029169224901124835,
+    "qr_Kb": 0.0020035780034959316,
+    "matvecs_total": 0.012664128327742219,
+    "half_qr_extra": 0.004007156006991863,
     "r": 11.0,
     "b": 21.0,
     "m": 63.0
@@ -1310,9 +1882,9 @@
     }
   },
   "provenance": {
-    "git_commit": "220914ad38cf90073c22b58e0312585b8cb74b8a",
+    "git_commit": "136093e706a7b73b7abc8e9bc65685232c25c634",
     "git_dirty": false,
-    "created_utc": "2026-12-10T15:58:34Z",
+    "created_utc": "2026-12-10T17:35:11Z",
     "sim_version": "0.2.0"
   }
 }
