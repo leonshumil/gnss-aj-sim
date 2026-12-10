@@ -2269,5 +2269,311 @@
     "git_dirty": true,
     "created_utc": "2026-12-10T14:18:25Z",
     "sim_version": "0.2.0"
+  },
+  "gps_snr_check": {
+    "scenarios": [
+      "gps_only_K4000",
+      "default_K4000",
+      "s04_n1w1_K4000",
+      "s05_n1w2_K4000",
+      "s10_n3w1_K4000",
+      "s11_n3w2_K4000",
+      "s14_n2w2_K4000",
+      "gps_only_K20000",
+      "default_K20000",
+      "s04_n1w1_K20000",
+      "s05_n1w2_K20000",
+      "s10_n3w1_K20000",
+      "s11_n3w2_K20000",
+      "s14_n2w2_K20000"
+    ],
+    "margins_db": [
+      2.0,
+      3.0,
+      3.5,
+      4.0
+    ],
+    "snr_db": [
+      -20.0,
+      -15.0
+    ],
+    "n_seeds": 20,
+    "by_snr": {
+      "-20": {
+        "gps_bound_db": 1.149,
+        "K4000": {
+          "gps_top_db_over_edge": 0.156,
+          "m2": {
+            "p_under": 0.025,
+            "p_exact": 0.975,
+            "p_over": 0.0,
+            "detection_rate": 0.8916666666666667,
+            "mean_gps_loss_db": -0.21625047252717702,
+            "median_residual_db": -23.31550036121301,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -22.874099390777207
+          },
+          "m3": {
+            "p_under": 0.3333333333333333,
+            "p_exact": 0.6666666666666666,
+            "p_over": 0.0,
+            "detection_rate": 0.8833333333333333,
+            "mean_gps_loss_db": -0.21447526260748043,
+            "median_residual_db": -22.12246632605258,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -21.583342145412434
+          },
+          "m3.5": {
+            "p_under": 0.3333333333333333,
+            "p_exact": 0.6666666666666666,
+            "p_over": 0.0,
+            "detection_rate": 0.8833333333333333,
+            "mean_gps_loss_db": -0.21447526260748043,
+            "median_residual_db": -22.12246632605258,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -21.583342145412434
+          },
+          "m4": {
+            "p_under": 0.38333333333333336,
+            "p_exact": 0.6166666666666667,
+            "p_over": 0.0,
+            "detection_rate": 0.8833333333333333,
+            "mean_gps_loss_db": -0.21436840319589465,
+            "median_residual_db": -21.503309302358684,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -21.130238571500787
+          },
+          "r_true": {
+            "p_under": 0.0,
+            "p_exact": 1.0,
+            "p_over": 0.0,
+            "detection_rate": 0.8916666666666667,
+            "mean_gps_loss_db": -0.21636937092329098,
+            "median_residual_db": -23.36787929813994,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -22.958670682947954
+          }
+        },
+        "K20000": {
+          "gps_top_db_over_edge": 0.571,
+          "m2": {
+            "p_under": 0.0,
+            "p_exact": 0.9916666666666667,
+            "p_over": 0.008333333333333333,
+            "detection_rate": 0.8916666666666667,
+            "mean_gps_loss_db": -0.2156498331989341,
+            "median_residual_db": -26.730624957978726,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -25.999158337688087
+          },
+          "m3": {
+            "p_under": 0.016666666666666666,
+            "p_exact": 0.9833333333333333,
+            "p_over": 0.0,
+            "detection_rate": 0.8916666666666667,
+            "mean_gps_loss_db": -0.21555659311310738,
+            "median_residual_db": -26.726034522976626,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -25.825355204766947
+          },
+          "m3.5": {
+            "p_under": 0.3333333333333333,
+            "p_exact": 0.6666666666666666,
+            "p_over": 0.0,
+            "detection_rate": 0.8916666666666667,
+            "mean_gps_loss_db": -0.21438932689662255,
+            "median_residual_db": -24.396472819494846,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -23.770767074515724
+          },
+          "m4": {
+            "p_under": 0.3333333333333333,
+            "p_exact": 0.6666666666666666,
+            "p_over": 0.0,
+            "detection_rate": 0.8916666666666667,
+            "mean_gps_loss_db": -0.21438932689662255,
+            "median_residual_db": -24.396472819494846,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -23.770767074515724
+          },
+          "r_true": {
+            "p_under": 0.0,
+            "p_exact": 1.0,
+            "p_over": 0.0,
+            "detection_rate": 0.8916666666666667,
+            "mean_gps_loss_db": -0.2156270886897558,
+            "median_residual_db": -26.728835042055962,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -25.930040153459238
+          }
+        }
+      },
+      "-15": {
+        "gps_bound_db": 2.917,
+        "K4000": {
+          "gps_top_db_over_edge": 1.63,
+          "m2": {
+            "p_under": 0.03333333333333333,
+            "p_exact": 0.9666666666666667,
+            "p_over": 0.0,
+            "detection_rate": 1.0,
+            "mean_gps_loss_db": -0.22513853355895228,
+            "median_residual_db": -23.120627031929192,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -22.71232670156265
+          },
+          "m3": {
+            "p_under": 0.3333333333333333,
+            "p_exact": 0.6666666666666666,
+            "p_over": 0.0,
+            "detection_rate": 1.0,
+            "mean_gps_loss_db": -0.21894965509968284,
+            "median_residual_db": -22.08758781717298,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -21.500586685764556
+          },
+          "m3.5": {
+            "p_under": 0.3333333333333333,
+            "p_exact": 0.6666666666666666,
+            "p_over": 0.0,
+            "detection_rate": 1.0,
+            "mean_gps_loss_db": -0.21894965509968284,
+            "median_residual_db": -22.08758781717298,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -21.500586685764556
+          },
+          "m4": {
+            "p_under": 0.39166666666666666,
+            "p_exact": 0.6083333333333333,
+            "p_over": 0.0,
+            "detection_rate": 1.0,
+            "mean_gps_loss_db": -0.21867811525768704,
+            "median_residual_db": -21.452049145180634,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -20.98572174007877
+          },
+          "r_true": {
+            "p_under": 0.0,
+            "p_exact": 1.0,
+            "p_over": 0.0,
+            "detection_rate": 1.0,
+            "mean_gps_loss_db": -0.2257065250524746,
+            "median_residual_db": -23.146771247471364,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -22.81646940219999
+          }
+        },
+        "K20000": {
+          "gps_top_db_over_edge": 2.277,
+          "m2": {
+            "p_under": 0.0,
+            "p_exact": 0.008333333333333333,
+            "p_over": 0.9916666666666667,
+            "detection_rate": 1.0,
+            "mean_gps_loss_db": -1.5300198541524488,
+            "median_residual_db": -26.712207046934317,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 1.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -25.962233092279828
+          },
+          "m3": {
+            "p_under": 0.016666666666666666,
+            "p_exact": 0.9833333333333333,
+            "p_over": 0.0,
+            "detection_rate": 1.0,
+            "mean_gps_loss_db": -0.22123087759250845,
+            "median_residual_db": -26.636438802594487,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -25.71842960125927
+          },
+          "m3.5": {
+            "p_under": 0.3333333333333333,
+            "p_exact": 0.6666666666666666,
+            "p_over": 0.0,
+            "detection_rate": 1.0,
+            "mean_gps_loss_db": -0.2184901546363534,
+            "median_residual_db": -24.32303448959079,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -23.695655755208445
+          },
+          "m4": {
+            "p_under": 0.3333333333333333,
+            "p_exact": 0.6666666666666666,
+            "p_over": 0.0,
+            "detection_rate": 1.0,
+            "mean_gps_loss_db": -0.2184901546363534,
+            "median_residual_db": -24.32303448959079,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -23.695655755208445
+          },
+          "r_true": {
+            "p_under": 0.0,
+            "p_exact": 1.0,
+            "p_over": 0.0,
+            "detection_rate": 1.0,
+            "mean_gps_loss_db": -0.22140248408169316,
+            "median_residual_db": -26.64355310142374,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -25.821534980757665
+          }
+        }
+      }
+    },
+    "criterion": "margin works if, for every GPS SNR and K: detection rate >= r_true's - 0.02 and <= 1% false counts with jammers off",
+    "margins_that_work_for_all": [
+      3.0,
+      3.5,
+      4.0
+    ],
+    "answer": "No margin below the GPS bound works: at GPS -15 dB the bound is 2.92 dB, and m = 2 counts the satellite in 100% of jammer-off runs at K = 20000 (GPS loss -1.53 dB with jammers). Margins [3.0, 3.5, 4.0] work for both SNRs here, because they exceed that bound. So the margin is set by the strongest GPS assumed: m = gps_bound_db(SNR_max) + buffer. The price is more undercounts of weak jammer components (residual vs r_true at K = 4000: {'m2': 0.1, 'm3': 1.32, 'm3.5': 1.32, 'm4': 1.83} dB); detection is at most 0.008 below r_true's. m = 3 dB sits only 0.08 dB above the -15 dB bound (the K -> inf limit), and below it with a 2 MHz front end (3.09 dB), so ~3.5 dB is the safer single choice if SNR_max = -15 dB.",
+    "r_true_detection_reference_snr_minus20": {
+      "K4000": 0.8916666666666667,
+      "K20000": 0.8916666666666667
+    },
+    "provenance": {
+      "git_commit": "6ab2d29c439fb1f4aa8bba9b7ff465695d602708",
+      "git_dirty": true,
+      "created_utc": "2026-12-10T14:18:43Z",
+      "sim_version": "0.2.0"
+    }
   }
 }
