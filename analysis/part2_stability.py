@@ -188,10 +188,10 @@ def slope(data: dict, key: str, field: str) -> dict | None:
     v = _rowstat(np.nanmedian, data[f"{key}__{field}"])
     a = _rowstat(np.nanmedian, data[f"{key}__angle"])
     ok = ~np.isnan(v) & (v > 0) & (a < SAT_ANGLE)
-    if ok.sum() < 3:
+    if ok.sum() < 2:
         return None
     s, c = np.polyfit(np.log10(k[ok]), np.log10(v[ok]), 1)
-    return {"slope": round(float(s), 3), "log10_coef": round(float(c), 3),
+    return {"slope": round(float(s), 3), "log10_coef": round(float(c), 3), "n_points": int(ok.sum()),
             "jnr_db": [int(x) for x in data["jnr"][ok]]}
 
 
@@ -293,7 +293,7 @@ def plot_detection(data: dict, summary: dict) -> list[Path]:
                 ax.plot(x, np.nanmean(v, axis=1), color=COLORS[label], ls=ls, marker="o" if ls == "-" else None,
                         ms=4, lw=2 if ls == "-" else 1.2, label=label.replace("_", " ") + suffix)
         ax.set_ylim(-0.03, 1.05)
-        ax.set_title(f"complex{dt[1:]}" + (" (solid: 2 passes, dotted: 1 pass)" if dt == "c64" else " (2 passes)"),
+        ax.set_title(f"complex{dt[1:]}" + (" (solid: 2 passes, dotted: 1 pass)" if dt == "c64" else " (2 passes; all 5 methods overlap)"),
                      fontsize=10)
         _style(ax)
     axes[0].set_ylabel("GPS detection rate over seeds")
