@@ -5,13 +5,16 @@ Run from the repo root: python -m analysis.part2_cost [--replot]     (seed 0 onl
 Theory (leading terms, complex multiply-adds; b = r + p, m = b (q + 1)):
 | Method             | Flops                                                        | Extra memory          |
 |--------------------|--------------------------------------------------------------|-----------------------|
-| svd (TSQR)         | ~N^2 K (QR of X^H) + N^3                                     | ~N K (Q factor)       |
+| svd (TSQR)         | ~N^2 K (R of X^H, no Q since p2_04b) + N^3                   | ~N K (conj. copy of X)|
 | evd                | ~N^2 K (forming X X^H) + N^3 (eigh)                          | ~N^2                  |
 | rrqr (scipy, full) | ~N^2 K                                                       | ~N K                  |
-| rsvd q=4           | (2q+2) N K b + QRs of K x b, N x b                           | ~K b                  |
-| krylov q=2         | (2q+2) N K b + orthogonalization + final svd of B: K m^2     | ~N m + K m            |
+| rsvd q=4           | (2q+2) N K b + QRs of K x b, N x b + Ritz: K b^2 + b^3       | ~K b                  |
+| krylov q=2         | (2q+2) N K b + orthogonalization + Ritz: R of B^H K m^2 + m^3| ~N m + K m            |
 | project            | 2 N K r                                                      | ~N K (output)         |
 | estimate_rank      | ~N^2 K (singular values only)                                | ~N K                  |
+| evd: X X^H is formed by the numpy GEMM on a conjugate copy of X: extra memory ~N K, not N^2 (see methods.py). |
+Pipelines (rank + U, p2_04b): find_U_ranked(svd), find_U_ranked(evd) = one factorization each;
+estimate_rank + rsvd q=4 and estimate_rank + krylov q=2 half_qr = the singular values (~N^2 K) plus the method.
 theory_flops() below spells out the terms actually coded in analysis/methods.py.
 
 Sweeps (default scenario, seed 0): M = 4..32 at L = 16; L = 8..64 at M = 8 (both K = 4000, N = 64..512);
@@ -46,7 +49,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 from analysis.common import RESULTS, cache, parse_args, savefig  # noqa: E402
-from analysis.methods import find_U, project  # noqa: E402
+from analysis.methods import _r_factor, _ritz, find_U, find_U_ranked, project  # noqa: E402
+import scipy.linalg as sl  # noqa: E402
 from analysis.part1_rank_rule import estimate_rank  # noqa: E402
 from sim import default_config, simulate  # noqa: E402
 from sim.provenance import stamp  # noqa: E402
@@ -54,16 +58,20 @@ from sim.provenance import stamp  # noqa: E402
 P = 10
 CELLS = (("svd", "svd", {}), ("evd", "evd", {}), ("rrqr", "rrqr", {}), ("rsvd_q4", "rsvd", {"p": P, "q": 4}),
          ("krylov_q2", "krylov", {"p": P, "q": 2}), ("krylov_q2_hqr", "krylov", {"p": P, "q": 2, "half_qr": True}))
-LABELS = [c[0] for c in CELLS] + ["project", "estimate_rank"]
+METHOD_LABELS = [c[0] for c in CELLS] + ["project", "estimate_rank"]
+PIPES = ("pipe_svd", "pipe_evd", "pipe_rsvd_q4", "pipe_krylov_q2_hqr")   # rank + U, total (p2_04b)
+LABELS = METHOD_LABELS + list(PIPES)
 SWEEPS = {"M": [(M, 16, 4000) for M in (4, 8, 16, 32)],
           "L": [(8, L, 4000) for L in (8, 16, 32, 64)],
           "K": [(8, 16, K) for K in (1000, 2000, 5000, 10_000, 20_000, 50_000, 100_000)]}
 DEFAULT = (8, 16, 4000)
 REPEATS = 5
 COLORS = {"svd": "#222222", "evd": "#888780", "rrqr": "#D85A30", "rsvd_q4": "#378ADD", "krylov_q2": "#1D9E75",
-          "krylov_q2_hqr": "#BA7517", "project": "#7F77DD", "estimate_rank": "#D4537E"}
+          "krylov_q2_hqr": "#BA7517", "project": "#7F77DD", "estimate_rank": "#D4537E",
+          "pipe_svd": "#222222", "pipe_evd": "#888780", "pipe_rsvd_q4": "#378ADD", "pipe_krylov_q2_hqr": "#BA7517"}
 NOMINAL = {"svd": (2, 1), "evd": (2, 1), "rrqr": (2, 1), "rsvd_q4": (1, 1), "krylov_q2": (1, 1),
-           "krylov_q2_hqr": (1, 1), "project": (1, 1), "estimate_rank": (2, 1)}   # leading (N, K) exponents
+           "krylov_q2_hqr": (1, 1), "project": (1, 1), "estimate_rank": (2, 1),
+           **{pl: (2, 1) for pl in PIPES}}   # leading (N, K) exponents
 
 
 # ---------- theory ----------
@@ -80,12 +88,12 @@ def theory_terms(label: str, N: int, K: int, r: int, p: int = P, q: int | None =
     if label == "rsvd_q4":
         q = 4 if q is None else q
         return {"matvecs": (2 * q + 1) * N * K * b, "qr_Kb": q * K * b * b, "qr_Nb": (q + 1) * N * b * b,
-                "B": N * K * b, "svd_B": K * b * b}
+                "B": N * K * b, "ritz_qr_BH": K * b * b, "ritz_svd_R": b ** 3}
     if label.startswith("krylov"):
         q = 2 if q is None else q
         m = b * (q + 1)
         t = {"matvecs": (2 * q + 1) * N * K * b, "gram_schmidt": 2 * q * (q + 1) * N * b * b, "qr_Nb": (q + 1) * N * b * b,
-             "B": N * K * m, "svd_B": K * m * m}
+             "B": N * K * m, "ritz_qr_BH": K * m * m, "ritz_svd_R": m ** 3}
         if label.endswith("hqr"):
             t["qr_Kb"] = q * K * b * b
         return t
@@ -93,6 +101,11 @@ def theory_terms(label: str, N: int, K: int, r: int, p: int = P, q: int | None =
         return {"UhX_and_update": 2 * N * K * r}
     if label == "estimate_rank":
         return {"svdvals": N * N * K}
+    if label in ("pipe_svd", "pipe_evd"):
+        return theory_terms(label[5:], N, K, r, p, q)
+    if label in ("pipe_rsvd_q4", "pipe_krylov_q2_hqr"):
+        return {**{f"rank_{k}": v for k, v in theory_terms("estimate_rank", N, K, r).items()},
+                **theory_terms(label[5:], N, K, r, p, q)}
     raise ValueError(label)
 
 
@@ -178,6 +191,10 @@ def callables(X, cfg, r: int, U_svd) -> dict:
     fns = {label: (lambda m=method, o=opts: find_U(X, r, m, **o)) for label, method, opts in CELLS}
     fns["project"] = lambda: project(U_svd, X)
     fns["estimate_rank"] = lambda: estimate_rank(X, cfg)
+    fns["pipe_svd"] = lambda: find_U_ranked(X, "svd", cfg_like=cfg)
+    fns["pipe_evd"] = lambda: find_U_ranked(X, "evd", cfg_like=cfg)
+    fns["pipe_rsvd_q4"] = lambda: find_U(X, estimate_rank(X, cfg), "rsvd", p=P, q=4)
+    fns["pipe_krylov_q2_hqr"] = lambda: find_U(X, estimate_rank(X, cfg), "krylov", p=P, q=2, half_qr=True)
     return fns
 
 
@@ -199,7 +216,8 @@ def measure_size(M: int, L: int, K: int, dtype=np.complex128) -> dict:
 
 
 def krylov_breakdown(M: int = 8, L: int = 16, K: int = 4000, q: int = 2) -> dict:
-    """Default size: time of the pieces of krylov q=2 (matvecs, B = Q^H X, svd(B)) and of the extra half_qr QRs."""
+    """Default size: time of the pieces of krylov q=2 (matvecs, B = Q^H X, Rayleigh-Ritz) and of the extra half_qr
+    QRs. svd_B_full is the pre-p2_04b final step (full svd of B), for comparison."""
     cfg, X = make_X(M, L, K)
     r = estimate_rank(X, cfg)
     b = r + P
@@ -207,13 +225,15 @@ def krylov_breakdown(M: int = 8, L: int = 16, K: int = 4000, q: int = 2) -> dict
     rng = np.random.default_rng(0)
     Y = np.linalg.qr(rng.standard_normal((M * L, b)) + 1j * rng.standard_normal((M * L, b)))[0]
     Q = np.linalg.qr(rng.standard_normal((M * L, m)) + 1j * rng.standard_normal((M * L, m)))[0]
-    Z = X.conj().T @ Y
+    Z = (Y.conj().T @ X).conj().T
     B = Q.conj().T @ X
-    parts = {"one_XXH_apply": time_call(lambda: X @ (X.conj().T @ Y))["median"],
+    parts = {"one_XXH_apply": time_call(lambda: X @ (Y.conj().T @ X).conj().T)["median"],
              "X_Omega": time_call(lambda: X @ (rng.standard_normal((K, b)) + 1j * rng.standard_normal((K, b))))["median"],
              "B_QhX": time_call(lambda: Q.conj().T @ X)["median"],
-             "svd_B": time_call(lambda: np.linalg.svd(B, full_matrices=False))["median"],
-             "qr_Kb": time_call(lambda: np.linalg.qr(Z))["median"]}
+             "ritz_total": time_call(lambda: _ritz(Q, X, r))["median"],
+             "ritz_qr_svd": time_call(lambda: sl.svd(_r_factor(B.conj().T), check_finite=False))["median"],
+             "svd_B_full": time_call(lambda: sl.svd(B, full_matrices=False, check_finite=False))["median"],
+             "qr_Kb": time_call(lambda: sl.qr(Z, mode="economic", check_finite=False))["median"]}
     parts["matvecs_total"] = parts["X_Omega"] + q * parts["one_XXH_apply"]
     parts["half_qr_extra"] = q * parts["qr_Kb"]
     parts.update({"r": r, "b": b, "m": m})
@@ -316,6 +336,8 @@ def summarize(data: dict) -> dict:
         for ref in ("svd", "evd"):
             out["sweeps"][f"{sweep}_crossover_N_krylov_vs_{ref}"] = None if sweep == "K" else crossover(
                 N, data[f"{sweep}__krylov_q2__t_median"], data[f"{sweep}__{ref}__t_median"])
+        out["sweeps"][f"{sweep}_crossover_N_pipe_krylov_hqr_vs_pipe_svd"] = None if sweep == "K" else crossover(
+            N, data[f"{sweep}__pipe_krylov_q2_hqr__t_median"], data[f"{sweep}__pipe_svd__t_median"])
     for dt in ("c128", "c64"):
         out["default"][dt] = {label: {"t_median_s": float(data[f"default_{dt}__{label}__t_median"]),
                                       "t_min_s": float(data[f"default_{dt}__{label}__t_min"]),
@@ -328,6 +350,8 @@ def summarize(data: dict) -> dict:
         "krylov_over_svd": d["c128"]["krylov_q2"]["t_median_s"] / d["c128"]["svd"]["t_median_s"],
         "hqr_over_krylov": d["c128"]["krylov_q2_hqr"]["t_median_s"] / d["c128"]["krylov_q2"]["t_median_s"],
         "estimate_rank_over_svd": d["c128"]["estimate_rank"]["t_median_s"] / d["c128"]["svd"]["t_median_s"],
+        "pipelines_ms": {pl: 1e3 * d["c128"][pl]["t_median_s"] for pl in PIPES},
+        "pipe_krylov_hqr_over_pipe_svd": d["c128"]["pipe_krylov_q2_hqr"]["t_median_s"] / d["c128"]["pipe_svd"]["t_median_s"],
         "c64_over_c128_time": {lb: d["c64"][lb]["t_median_s"] / d["c128"][lb]["t_median_s"] for lb in LABELS},
         "c64_over_c128_mem_tracemalloc": {lb: (d["c64"][lb]["mem_tracemalloc_MB"] / d["c128"][lb]["mem_tracemalloc_MB"]
                                                if d["c128"][lb]["mem_tracemalloc_MB"] else None) for lb in LABELS},
@@ -348,8 +372,8 @@ def _style(ax, xlabel):
     ax.set_xlabel(xlabel)
 
 
-def _lines(ax, data, sweep, field, x, scale=1.0):
-    for label in LABELS:
+def _lines(ax, data, sweep, field, x, scale=1.0, labels=METHOD_LABELS):
+    for label in labels:
         y = data[f"{sweep}__{label}__{field}"] * scale
         ls = "--" if label == "estimate_rank" else "-"
         ax.plot(x, y, color=COLORS[label], ls=ls, marker="o", ms=4, lw=2, label=label.replace("_", " "))
@@ -366,7 +390,7 @@ def plot_a(data, summary):
     N = data["M__N"]
     fig, ax = plt.subplots(figsize=(7.6, 5.2))
     _lines(ax, data, "M", "t_median", N)
-    _guides(ax, N, np.nanmin([data[f"M__{lb}__t_median"][0] for lb in LABELS]) * 0.5)
+    _guides(ax, N, np.nanmin([data[f"M__{lb}__t_median"][0] for lb in METHOD_LABELS]) * 0.5)
     xc = summary["sweeps"]["M_crossover_N_krylov_vs_svd"]
     if xc:
         ax.axvline(xc, color=COLORS["krylov_q2"], ls=":", lw=1)
@@ -388,13 +412,13 @@ def plot_b(data, summary):
     fig, axes = plt.subplots(1, 2, figsize=(12.4, 4.8))
     K = data["K__K"]
     _lines(axes[0], data, "K", "t_median", K)
-    _guides(axes[0], K, np.nanmin([data[f"K__{lb}__t_median"][0] for lb in LABELS]) * 0.5, slopes=(1,))
+    _guides(axes[0], K, np.nanmin([data[f"K__{lb}__t_median"][0] for lb in METHOD_LABELS]) * 0.5, slopes=(1,))
     axes[0].set_ylabel("time per call [s]")
     axes[0].set_title("Time vs K (M = 8, L = 16, N = 128)", fontsize=10)
     _style(axes[0], "K")
     N = data["L__N"]
     _lines(axes[1], data, "L", "t_median", N)
-    _guides(axes[1], N, np.nanmin([data[f"L__{lb}__t_median"][0] for lb in LABELS]) * 0.5)
+    _guides(axes[1], N, np.nanmin([data[f"L__{lb}__t_median"][0] for lb in METHOD_LABELS]) * 0.5)
     axes[1].set_xticks(N, [f"{int(n)}\n(L={int(n) // 8}, r={int(r)})" for n, r in zip(N, data["L__r"])])
     axes[1].minorticks_off()
     axes[1].set_title("Time vs N = M·L, L sweep (M = 8, K = 4000; r grows)", fontsize=10)
@@ -425,6 +449,22 @@ def plot_c(data, summary):
     return paths
 
 
+def plot_d(data, summary):
+    """Rank + U pipelines: time vs N (M sweep) and vs K."""
+    fig, axes = plt.subplots(1, 2, figsize=(12.4, 4.8), sharey=False)
+    for ax, sweep, xl in ((axes[0], "M", "N (M sweep, L = 16, K = 4000)"), (axes[1], "K", "K (N = 128)")):
+        x = data[f"{sweep}__N"] if sweep == "M" else data["K__K"]
+        _lines(ax, data, sweep, "t_median", x, labels=PIPES)
+        _style(ax, xl)
+    axes[0].set_ylabel("rank + U, time per call [s]")
+    axes[0].legend(fontsize=8, frameon=False, loc="upper left")
+    fig.suptitle("Pipelines: find_U_ranked(svd / evd) vs estimate_rank + rsvd / krylov half_qr", fontsize=11)
+    fig.tight_layout(rect=(0, 0.03, 1, 0.94))
+    paths = savefig(fig, "fig_p2_04d")
+    plt.close(fig)
+    return paths
+
+
 def main(argv=None) -> None:
     args = parse_args(argv, description=__doc__)
     data = cache("p2_04_cost", compute, args.replot)
@@ -434,7 +474,7 @@ def main(argv=None) -> None:
     RESULTS.mkdir(parents=True, exist_ok=True)
     path = RESULTS / "p2_04_summary.json"
     path.write_text(json.dumps(summary, indent=2) + "\n")
-    for p in plot_a(data, summary) + plot_b(data, summary) + plot_c(data, summary) + [path]:
+    for p in plot_a(data, summary) + plot_b(data, summary) + plot_c(data, summary) + plot_d(data, summary) + [path]:
         print(p)
 
 

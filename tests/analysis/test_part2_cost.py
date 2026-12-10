@@ -5,7 +5,7 @@ from analysis.part2_cost import mem_call, theory_flops, theory_terms, time_call
 
 
 def test_theory_scaling_in_N():
-    # K >> N so the N^3 term of svd is negligible; N >> b (q+1) so krylov's N-free svd(B) term is negligible.
+    # K >> N so the N^3 term of svd is negligible; N >> b (q+1) so krylov's N-free Rayleigh-Ritz terms are negligible.
     K, r = 10**7, 11
     assert abs(theory_flops("svd", 2 * 4096, K, r) / theory_flops("svd", 4096, K, r) - 4) < 0.05 * 4
     assert abs(theory_flops("krylov_q2", 2 * 4096, K, r) / theory_flops("krylov_q2", 4096, K, r) - 2) < 0.05 * 2
@@ -13,7 +13,7 @@ def test_theory_scaling_in_N():
     a, b = theory_terms("krylov_q2", 128, 4000, r), theory_terms("krylov_q2", 256, 4000, r)
     for k in ("matvecs", "B", "qr_Nb", "gram_schmidt"):
         assert b[k] == 2 * a[k], k
-    assert b["svd_B"] == a["svd_B"]
+    assert b["ritz_qr_BH"] == a["ritz_qr_BH"] and b["ritz_svd_R"] == a["ritz_svd_R"]
 
 
 def test_time_harness():
