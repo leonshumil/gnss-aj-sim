@@ -68,20 +68,20 @@
         "evd": {
           "detection_rate": 0.95,
           "residual_db": {
-            "median": -25.598187660255718,
-            "min": -26.295590177216567,
-            "max": -24.70824207370649
+            "median": -25.598187658927387,
+            "min": -26.29559017934179,
+            "max": -24.70824207833411
           },
-          "dres_db_median": -2.6006077291640395e-09,
-          "dres_db_max": 2.396674858573533e-09,
-          "dres_db_min": -5.538709046959411e-09,
+          "dres_db_median": -1.3501573192797878e-09,
+          "dres_db_max": 2.1963124652302213e-09,
+          "dres_db_min": -1.1780731057342564e-08,
           "n_dres_gt_0p5": 0,
-          "gps_loss_db_median": -0.07522803888035354,
-          "angle_rad_median": 5.126320583373941e-09,
-          "angle_rad_max": 6.0991864806813155e-09,
+          "gps_loss_db_median": -0.07522803890024199,
+          "angle_rad_median": 4.714181371483449e-09,
+          "angle_rad_max": 5.590291568435924e-09,
           "passes": 1,
           "matvecs_median": null,
-          "peak_median": 28.31749086192014
+          "peak_median": 28.317490843119103
         },
         "rrqr": {
           "detection_rate": 0.0,
@@ -335,20 +335,20 @@
         "evd": {
           "detection_rate": 1.0,
           "residual_db": {
-            "median": -25.714864323621768,
-            "min": -26.372446209800092,
-            "max": -24.806404292284693
+            "median": -25.714864323869662,
+            "min": -26.372446208171553,
+            "max": -24.80640429226815
           },
-          "dres_db_median": -3.978826157435833e-10,
-          "dres_db_max": 9.525145117095235e-10,
-          "dres_db_min": -2.115346120490358e-09,
+          "dres_db_median": -3.8335734586780745e-10,
+          "dres_db_max": 1.9444996723905206e-09,
+          "dres_db_min": -1.6661303448017861e-09,
           "n_dres_gt_0p5": 0,
-          "gps_loss_db_median": -0.04005276124227893,
-          "angle_rad_median": 1.8866287091832993e-09,
-          "angle_rad_max": 2.3694010947295117e-09,
+          "gps_loss_db_median": -0.040052761240119236,
+          "angle_rad_median": 1.6474538318263137e-09,
+          "angle_rad_max": 2.0342878824856207e-09,
           "passes": 1,
           "matvecs_median": null,
-          "peak_median": 30.56879936250986
+          "peak_median": 30.56879936426757
         },
         "rrqr": {
           "detection_rate": 0.2,
@@ -649,9 +649,9 @@
     "residual_rsvd_db": -24.748014756580766
   },
   "provenance": {
-    "git_commit": "91c9250cb09fa83a64251aa65ee66c236c629e04",
+    "git_commit": "a9dd98edcc8e1f39bb07eb48fa0c25812e4dc97e",
     "git_dirty": false,
-    "created_utc": "2026-12-10T16:14:48Z",
+    "created_utc": "2026-12-10T17:21:53Z",
     "sim_version": "0.2.0"
   }
 }
