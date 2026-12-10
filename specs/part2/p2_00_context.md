@@ -16,7 +16,9 @@ Compare 5 methods on **3 criteria**:
 r always comes from `estimate_rank(X)` (blind). `r_true` is a reference only.
 
 ## What to import
-- `analysis/common.py`: `run, svals, estimate_rank, rsvd, sigma_hat, mp_edge, savefig, cache, parse_args`.
+- `analysis/common.py`: `run, svals, rsvd, sigma_hat, mp_edge, savefig, cache, parse_args`.
+- `analysis/part1_rank_rule.py`: `estimate_rank`.
+- `analysis/methods.py` (built in p2_01): `find_U(X, r, method, **opts)`, `project(U, X)`.
 - `sim.simulate(cfg, return_parts=True)` -> `{X, XJ, XG, XW, S, meta{U_true, r_true, cfg}}`.
 - `sim.metrics`: `project, detect, residual_jnr_db, gps_loss_db, max_angle`.
 - `sim.truth.qr_svd`: SVD via tall-skinny QR (never forms X X^H).
