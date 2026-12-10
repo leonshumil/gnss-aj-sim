@@ -24,6 +24,7 @@ Projection in the method's dtype, one pass and a second pass. Graded:
                 including data rounding and the rounding of the projection itself (k = 1, 2 passes);
   det1/det2   : sim.metrics.detect on row 0 of Y_1 / Y_2.
 BBP floor: max_angle(svd U, U_true) where r == r_true; algorithm error matters only above it.
+Rank in complex64 (p2_04b): r of find_U_ranked(X.astype(complex64), evd / svd) vs estimate_rank on complex128 X.
 """
 import os
 
@@ -44,7 +45,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 from analysis.common import RESULTS, cache, parse_args, run, savefig, svals  # noqa: E402
-from analysis.methods import find_U, project  # noqa: E402
+from analysis.methods import find_U, find_U_ranked, project  # noqa: E402
 from analysis.part1_rank_rule import estimate_rank  # noqa: E402
 from sim import default_config, metrics  # noqa: E402
 from sim.provenance import stamp  # noqa: E402
@@ -58,7 +59,7 @@ CELLS = (("svd", "svd", {}), ("evd", "evd", {}), ("rsvd_q4", "rsvd", {"p": P, "q
          ("krylov_q2", "krylov", {"p": P, "q": 2}), ("krylov_q2_hqr", "krylov", {"p": P, "q": 2, "half_qr": True}))
 LABELS = {"c128": [c[0] for c in CELLS], "c64": [c[0] for c in CELLS] + ["svd_rounded"]}
 FIELDS = ("eta", "angle", "orth", "res_sub_db", "res1_db", "res2_db", "det1", "det2")
-GLOBAL = ("r", "r_true", "s1", "sr", "sr1", "bbp_angle")
+GLOBAL = ("r", "r_true", "s1", "sr", "sr1", "bbp_angle", "r_evd64", "r_svd64")   # r_*64: find_U_ranked on complex64
 SAT_ANGLE = 0.1                                            # rad: fit slopes only below this (unsaturated)
 COLORS = {"svd": "#222222", "evd": "#888780", "rsvd_q4": "#378ADD", "krylov_q2": "#1D9E75",
           "krylov_q2_hqr": "#BA7517", "svd_rounded": "#D4537E"}
@@ -133,6 +134,8 @@ def run_seed(cfg, seed: int) -> dict:
         if dt == "c64":
             Xr = Xd.astype(np.complex128)
             res[(dt, "svd_rounded")] = grade(find_U(Xr, r, "svd")[0], Xr, X, XJ, S_gw, s[0], Uref, g, cfg.fs, cd)
+            res["r_evd64"] = find_U_ranked(Xd, "evd", cfg_like=cfg)[0]     # rank from one complex64 eigh
+            res["r_svd64"] = find_U_ranked(Xd, "svd", cfg_like=cfg)[0]     # rank from one complex64 TSQR
     res["bbp_angle"] = metrics.max_angle(U_svd, out["meta"]["U_true"]) if r == res["r_true"] else np.nan
     return res
 
@@ -165,6 +168,11 @@ def compute(n_seeds: int, jnrs=JNRS) -> dict:
 def _med(v):
     v = v[~np.isnan(v)]
     return float(np.median(v)) if len(v) else None
+
+
+def _min(v):
+    v = v[~np.isnan(v)]
+    return float(np.min(v)) if len(v) else None
 
 
 def _max(v):
@@ -208,7 +216,11 @@ def summarize(data: dict) -> dict:
                "s1_db": _med(20 * np.log10(data["s1"][i] / np.sqrt(K))),
                "sr_db": _med(20 * np.log10(data["sr"][i] / np.sqrt(K))),
                "sr1_db": _med(20 * np.log10(data["sr1"][i] / np.sqrt(K))),
-               "bbp_angle_rad_median": _med(data["bbp_angle"][i]), "methods": {}}
+               "bbp_angle_rad_median": _med(data["bbp_angle"][i]),
+               "rank_c64_find_U_ranked": {m: {"frac_equal_estimate_rank": float(np.mean(data[f"r_{m}64"][i] == data["r"][i])),
+                                              "median": _med(data[f"r_{m}64"][i]), "min": _min(data[f"r_{m}64"][i]),
+                                              "max": _max(data[f"r_{m}64"][i])} for m in ("evd", "svd")},
+               "methods": {}}
         for dt, labels in LABELS.items():
             for label in labels:
                 p = f"{dt}__{label}__"

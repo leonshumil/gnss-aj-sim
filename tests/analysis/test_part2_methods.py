@@ -104,7 +104,10 @@ def test_same_U_as_before_p2_04b(case, label):
         assert int(f["r"]) == r
         U_old = f[label]
     method, opts = SAVED_CELLS[label]
-    assert metrics.max_angle(find_U(X, r, method, **opts)[0], U_old) < 1e-10
+    # evd: 1e-7, not 1e-10. Since p2_04b step 2 it forms X X^H with herk instead of a GEMM; the different rounding
+    # moves U by ~6e-9, evd's own sensitivity eps kappa^2 ~ 5e-9 at the default scenario. Every other method: 1e-10.
+    tol = 1e-7 if label == "evd" else 1e-10
+    assert metrics.max_angle(find_U(X, r, method, **opts)[0], U_old) < tol
 
 
 @pytest.mark.parametrize("method", ["svd", "evd"])

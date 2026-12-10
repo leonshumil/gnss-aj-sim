@@ -12,14 +12,15 @@ Precision (p2_04b): every factorization is scipy.linalg (LAPACK in the dtype of 
 compute complex64 in complex128 and cast back, a hidden upcast that find_U's dtype check cannot see.
 No wasted work (p2_04b): R factors come from geqrf without forming Q; the Rayleigh-Ritz step uses
 qr(B^H) -> R, then svd of the small R^H (only Ub is needed); X^H Q is computed as (Q^H X)^H, so X is never
-conjugate-copied. Exception: evd forms X X^H with the numpy GEMM on a conjugate copy (~N K bytes). A copy-free
-product (zherk, or zgemm with trans_b = C) rounds differently and moves evd's U by ~6e-9 rad at the default
-scenario (evd's own rounding sensitivity, eps kappa^2), which would change the p2_02 / p2_03 results.
+conjugate-copied. evd forms X X^H with BLAS herk (half the flops of a GEMM, ~N^2 extra memory): since p2_04b
+step 2 it replaces the numpy GEMM on a conjugate copy; this moved evd's U by ~6e-9 rad at the default scenario,
+which is evd's own rounding sensitivity (eps kappa^2), so the evd results of p2_02 / p2_03 were rerun.
 """
 from time import perf_counter
 
 import numpy as np
 import scipy.linalg as sl
+from scipy.linalg import get_blas_funcs
 
 from sim.metrics import project as _sim_project
 
@@ -72,10 +73,16 @@ def _svd(X, r):
     return _svd_full(X)[0][:, :r], {"passes": 1, "matvecs": None}
 
 
+def _gram(X: np.ndarray) -> np.ndarray:
+    """Upper triangle of C = X X^H / K by BLAS herk in the dtype of X, without copying X: herk on the F-ordered view
+    X^T with trans = C gives conj(X X^H) / K; its conjugate (N x N, cheap) is C."""
+    herk = get_blas_funcs("herk", (X,))
+    return herk(1.0 / X.shape[1], X.T, trans=2, lower=0).conj()
+
+
 def _evd_full(X):
-    """C = X X^H / K, eigh (LAPACK heevd, as numpy). Returns V (descending) and lambda (descending)."""
-    C = X @ X.conj().T / X.shape[1]
-    w, V = sl.eigh(C, driver="evd", **_F)
+    """C = X X^H / K (herk, upper triangle), eigh (LAPACK heevd). Returns V (descending) and lambda (descending)."""
+    w, V = sl.eigh(_gram(X), lower=False, driver="evd", **_F)
     return V[:, ::-1], w[::-1]
 
 
