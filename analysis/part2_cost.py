@@ -313,8 +313,9 @@ def summarize(data: dict) -> dict:
                 "mem_rss": _fit(x, data[p + "mem_rss"]),
                 "theory_flops_at_these_sizes": _fit(x, th),
                 "theory_leading": NOMINAL[label][1 if sweep == "K" else 0]}
-        out["sweeps"][sweep + "_crossover_N_krylov_vs_svd"] = None if sweep == "K" else crossover(
-            N, data[f"{sweep}__krylov_q2__t_median"], data[f"{sweep}__svd__t_median"])
+        for ref in ("svd", "evd"):
+            out["sweeps"][f"{sweep}_crossover_N_krylov_vs_{ref}"] = None if sweep == "K" else crossover(
+                N, data[f"{sweep}__krylov_q2__t_median"], data[f"{sweep}__{ref}__t_median"])
     for dt in ("c128", "c64"):
         out["default"][dt] = {label: {"t_median_s": float(data[f"default_{dt}__{label}__t_median"]),
                                       "t_min_s": float(data[f"default_{dt}__{label}__t_min"]),
@@ -369,7 +370,8 @@ def plot_a(data, summary):
     xc = summary["sweeps"]["M_crossover_N_krylov_vs_svd"]
     if xc:
         ax.axvline(xc, color=COLORS["krylov_q2"], ls=":", lw=1)
-        ax.text(xc * 1.03, ax.get_ylim()[0] * 3, f"krylov = svd\nat N ≈ {xc:.0f}", fontsize=8, color="#5f5e5a")
+        ax.text(xc * 1.03, 0.04, f"krylov = svd\nat N ≈ {xc:.0f}", fontsize=8, color="#5f5e5a",
+                transform=ax.get_xaxis_transform())
     ax.set_xticks(N, [f"{int(n)}\n(M={int(n) // 16})" for n in N])
     ax.minorticks_off()
     ax.set_ylabel("time per call [s] (median of 5, single thread)")
