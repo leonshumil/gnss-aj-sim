@@ -1,6 +1,7 @@
 """P1-03 blind rank rule: pick r (jammer directions to remove) from X alone, and what a wrong r costs.
 
-Run from the repo root: python -m analysis.part1_rank_rule [--seeds 20 | --quick] [--replot]
+Run from the repo root: python -m analysis.part1_rank_rule [gps15] [--seeds 20 | --quick] [--replot]
+(gps15: GPS SNR -20 vs -15 dB margin check, merged into rank_rule_summary.json)
 Part 2 imports estimate_rank(X).
 
 Singular values and the left basis U come from one QR-SVD per run (sim.truth.qr_svd: never forms X X^H; equals
@@ -36,6 +37,9 @@ D_RANGE = np.arange(-4, 13)
 K_EXTRA = np.arange(1, 13)
 JNRS = (30.0, 45.0, 60.0, 75.0)
 BWS = (0.5e6, 1e6, 2e6)
+GPS15_BASES = (4, 5, 10, 11, 14)  # grid base scenarios (mixed JNR / B) for the GPS SNR check
+GPS15_SNRS = (-20.0, -15.0)
+GPS15_MARGINS = (2.0, 3.0, 3.5, 4.0)
 CAL_FACTOR = 10                # calibration seeds = 10 x --seeds (200 at the default)
 CAL_SEED0 = 10_000             # calibration seeds do not reuse the grid's draws
 
@@ -237,6 +241,92 @@ def compute_grid(n_seeds: int) -> dict:
                 rows[k].append(v)
         print(f"  grid {i + 1}/{len(grid_scenarios())}", flush=True)
     return {k: np.array(v) for k, v in rows.items()}
+
+
+def gps15_scenarios() -> list[tuple[str, object]]:
+    """GPS SNR check: jammer-off, default and 5 grid scenarios, each at K in K_GRID (GPS SNR set per run)."""
+    base = default_config()
+    grid = dict(grid_scenarios())
+    out = []
+    for K in K_GRID:
+        out.append((f"gps_only_K{K}", replace(base, jammers=[], K=K)))
+        out.append((f"default_K{K}", replace(base, K=K)))
+        for i in GPS15_BASES:
+            name = next(n for n in grid if n.startswith(f"s{i:02d}_") and n.endswith(f"_K{K}"))
+            out.append((name, grid[name]))
+    return out
+
+
+def compute_gps15(n_seeds: int) -> dict:
+    """Per run (scenario x GPS SNR x seed): r_true, singular values and grades for every r."""
+    rows = {k: [] for k in ("scen", "snr", "seed", "r_true", "s", "residual_db", "gps_loss_db", "detected")}
+    for i, (_, cfg) in enumerate(gps15_scenarios()):
+        for snr in GPS15_SNRS:
+            c = replace(cfg, gps=[replace(g, snr_db=snr) for g in cfg.gps])
+            for seed in range(n_seeds):
+                out = run(c, seed)
+                U, s = qr_svd(out["X"])
+                gr = grade_all_r(out, U)
+                for k, v in (("scen", i), ("snr", snr), ("seed", seed), ("r_true", int(out["meta"]["r_true"])),
+                             ("s", s), ("residual_db", gr["residual_db"]), ("gps_loss_db", gr["gps_loss_db"]),
+                             ("detected", gr["detected"])):
+                    rows[k].append(v)
+        print(f"  gps15 {i + 1}/{len(gps15_scenarios())}", flush=True)
+    return {k: np.array(v) for k, v in rows.items()}
+
+
+def summarize_gps15(d: dict) -> dict:
+    """Per GPS SNR and K: P(under/exact/over), detection rate, residual and GPS loss for each margin and r_true,
+    jammer-off false counts, and the GPS bound; then which margins work for both SNRs."""
+    scen = gps15_scenarios()
+    names = np.array([scen[i][0] for i in d["scen"]])
+    Ks = np.array([scen[i][1].K for i in d["scen"]])
+    N = d["s"].shape[1]
+    r_by_m = {m: np.array([rule_mp_iter(s, N, int(K), db_margin(m)) for s, K in zip(d["s"], Ks)])
+              for m in GPS15_MARGINS}
+    out = {"scenarios": [n for n, _ in scen], "margins_db": list(GPS15_MARGINS), "snr_db": list(GPS15_SNRS),
+           "n_seeds": int(np.max(d["seed"]) + 1), "by_snr": {}}
+    base = default_config()
+    for snr in GPS15_SNRS:
+        cfg = replace(base, gps=[replace(g, snr_db=snr) for g in base.gps])
+        res = {"gps_bound_db": round(gps_bound_db(cfg), 3)}
+        for K in K_GRID:
+            jam = (d["snr"] == snr) & (Ks == K) & ~np.char.startswith(names, "gps_only")
+            off = (d["snr"] == snr) & (Ks == K) & np.char.startswith(names, "gps_only")
+            row = {"gps_top_db_over_edge": round(safe_window(replace(cfg, K=K))["gps_top_db"], 3)}
+            for label, r in [*((f"m{m:g}", r_by_m[m]) for m in GPS15_MARGINS), ("r_true", d["r_true"])]:
+                st = rule_stats(d, r, jam)
+                st["jammer_off_false_count_rate"] = float(np.mean(r[off] > 0))
+                st["jammer_off_detection_rate"] = float(np.mean(at_rank(d, "detected", r)[off]))
+                st["mean_residual_db"] = float(np.nanmean(at_rank(d, "residual_db", r)[jam]))
+                row[label] = st
+            res[f"K{K}"] = row
+        out["by_snr"][f"{snr:g}"] = res
+    ref = {K: out["by_snr"][f"{GPS15_SNRS[0]:g}"][f"K{K}"]["r_true"]["detection_rate"] for K in K_GRID}
+    works = []
+    for m in GPS15_MARGINS:
+        ok = all(out["by_snr"][f"{snr:g}"][f"K{K}"][f"m{m:g}"]["detection_rate"] >=
+                 out["by_snr"][f"{snr:g}"][f"K{K}"]["r_true"]["detection_rate"] - 0.02
+                 and out["by_snr"][f"{snr:g}"][f"K{K}"][f"m{m:g}"]["jammer_off_false_count_rate"] <= 0.01
+                 for snr in GPS15_SNRS for K in K_GRID)
+        if ok:
+            works.append(m)
+    out["criterion"] = ("margin works if, for every GPS SNR and K: detection rate >= r_true's - 0.02 and "
+                        "<= 1% false counts with jammers off")
+    out["margins_that_work_for_all"] = works
+    out["r_true_detection_reference_snr_minus20"] = {f"K{K}": v for K, v in ref.items()}
+    return out
+
+
+def run_gps15(args) -> None:
+    """Subcommand gps15: compute (or load) the GPS SNR check and merge it into rank_rule_summary.json."""
+    d = cache("rank_gps15", lambda: compute_gps15(args.seeds), args.replot)
+    path = RESULTS / "rank_rule_summary.json"
+    summary = json.loads(path.read_text())
+    summary["gps_snr_check"] = summarize_gps15(d)
+    summary["gps_snr_check"]["provenance"] = stamp()
+    path.write_text(json.dumps(summary, indent=2) + "\n")
+    print(path)
 
 
 # ---------- summarize ----------
@@ -566,7 +656,10 @@ def plot_cost(grid: dict, summary: dict) -> list[Path]:
 
 
 def main(argv=None) -> None:
-    args = parse_args(argv, description=__doc__)
+    args = parse_args(argv, description=__doc__, commands=("gps15",))
+    if args.cmd == "gps15":
+        run_gps15(args)
+        return
     cal = cache("rank_calibration", lambda: compute_calibration(CAL_FACTOR * args.seeds), args.replot)
     print("calibration done", flush=True)
     gpsc = cache("rank_gps_check", lambda: compute_gps_check(args.seeds), args.replot)
