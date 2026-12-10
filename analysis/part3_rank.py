@@ -30,6 +30,11 @@ error of sigma2 is ~ eps * JNR (eps of the Ritz values, i.e. of X's dtype). comp
 complex64 (p3_01 side check, 5 seeds): fine at 40 dB, sigma2 off by -54..+84 % at 60 dB (rank off by 1 on 3/5 seeds),
 negative or 1e3-1e4 % off from 80 dB. A non-positive sigma2 (that, or a breakdown above) raises FloatingPointError
 instead of returning a rank near N.
+sigma2_mode="residual" (p3_07 C) avoids that subtraction: bulk energy(k) = ||X - Q Q^H X||_F^2 + sum_{i>k} theta_i^2,
+Q = the whole Krylov basis (all m Ritz vectors; Q^H X has singular values theta, so in exact arithmetic this equals
+fro2 - sum_{i<=k} theta_i^2), the theta tail summed from the small end. The residual is formed entrywise, whose
+rounding is ~eps * sqrt(JNR) per entry instead of eps * JNR for the energy. Cost: one extra pass (dense X: X - Q (Q^H X);
+operator: X^H (I - Q Q^H), N columns). Default stays "fro".
 """
 from time import perf_counter
 
@@ -118,25 +123,45 @@ def fro2(X: np.ndarray) -> float:
 
 
 def noise_fixed_point(theta: np.ndarray, f2: float, N: int, K: int, margin: float,
-                      max_iter: int = 50) -> tuple[int, float, int, bool]:
-    """Fixed point of (k, sigma2) from k = 0. Returns k, sigma2 (at that k), iterations, converged."""
+                      max_iter: int = 50, residual: float | None = None) -> tuple[int, float, int, bool]:
+    """Fixed point of (k, sigma2) from k = 0. Returns k, sigma2 (at that k), iterations, converged.
+    residual=None: bulk energy(k) = f2 - sum_{i<=k} theta_i^2 ("fro"). residual = ||X - Q Q^H X||_F^2: bulk energy(k)
+    = residual + sum_{i>k} theta_i^2 ("residual", no cancellation; f2 unused)."""
     unit = (1 + margin) * np.sqrt(K) * mp_edge(N / K)
-    cum = np.concatenate(([0.0], np.cumsum(theta ** 2)))
+    if residual is None:
+        cum = np.concatenate(([0.0], np.cumsum(theta ** 2)))
+        bulk = f2 - cum
+    else:
+        tail = np.concatenate((np.cumsum((theta ** 2)[::-1])[::-1], [0.0]))      # tail[k] = sum_{i>=k} (0-based)
+        bulk = residual + tail
     k = 0
     for it in range(1, max_iter + 1):
-        sigma2 = (f2 - cum[k]) / ((N - k) * K)
+        sigma2 = bulk[k] / ((N - k) * K)
         k_new = int(np.sum(theta > unit * np.sqrt(max(sigma2, 0.0))))
         if k_new == k:
             return k, float(sigma2), it, True
         k = k_new
-    return k, float((f2 - cum[k]) / ((N - k) * K)), max_iter, False
+    return k, float(bulk[k] / ((N - k) * K)), max_iter, False
+
+
+def residual_energy(op, Q: np.ndarray) -> float:
+    """||X - Q Q^H X||_F^2 formed entrywise (no energy subtraction). Dense: X - Q (X^H Q)^H; operator:
+    ||X^H (I - Q Q^H)||_F^2 by one rmatmat with N columns."""
+    if isinstance(op, DenseOp):
+        return fro2(op.X - Q @ op.rmatmat(Q).conj().T)
+    P = np.eye(Q.shape[0], dtype=Q.dtype) - Q @ Q.conj().T
+    return fro2(np.asarray(op.rmatmat(P)))
 
 
 def krylov_ranked(A, b: int = 32, q: int = 2, p: int = 10, seed=0, max_iter: int = 50, check: bool = False,
-                  fro2_value: float | None = None, **rule_opts) -> tuple[int, np.ndarray, dict]:
+                  fro2_value: float | None = None, sigma2_mode: str = "fro",
+                  **rule_opts) -> tuple[int, np.ndarray, dict]:
     """Rank r_hat and U (N x r_hat, dtype of X) from one block Krylov run (repeated with 2b while saturated).
     A: X or an operator (module docstring). rule_opts: cfg_like, gps_snr_max_db, buffer_db, margin_db
-    (as estimate_rank). check=True adds orth_loss (not timed work)."""
+    (as estimate_rank). check=True adds orth_loss (not timed work). sigma2_mode: "fro" (default) or "residual"
+    (module docstring)."""
+    if sigma2_mode not in ("fro", "residual"):
+        raise ValueError(f"krylov_ranked: sigma2_mode {sigma2_mode!r} not in ('fro', 'residual')")
     bad = set(rule_opts) - _RULE_KEYS
     if bad:
         raise TypeError(f"krylov_ranked: unknown rule options {sorted(bad)}")
@@ -148,7 +173,8 @@ def krylov_ranked(A, b: int = 32, q: int = 2, p: int = 10, seed=0, max_iter: int
     while True:
         t1 = perf_counter()
         theta, Q, Ub = krylov_ritz(op, b, q, seed)
-        k, sigma2, its, conv = noise_fixed_point(theta, f2, N, K, margin, max_iter)
+        res = residual_energy(op, Q) if sigma2_mode == "residual" else None
+        k, sigma2, its, conv = noise_fixed_point(theta, f2, N, K, margin, max_iter, res)
         if not sigma2 > 0:
             raise FloatingPointError(f"krylov_ranked: noise power sigma2 = {sigma2:.3g} <= 0: fro2 - sum theta^2 "
                                      f"cancelled (X dtype {op.dtype}; complex64 at high JNR) or Q lost orthonormality "
@@ -168,7 +194,7 @@ def krylov_ranked(A, b: int = 32, q: int = 2, p: int = 10, seed=0, max_iter: int
     assert U.dtype == op.dtype, f"krylov_ranked upcast {op.dtype} -> {U.dtype}"
     per_run = 2 * q + 2
     info = {"method": "krylov_ranked", "b": b, "q": q, "p": p, "seed": seed, "margin_db": m_db,
-            "sigma2": sigma2, "fro2": f2, "theta": theta, "iterations": its, "converged": conv,
+            "sigma2": sigma2, "sigma2_mode": sigma2_mode, "fro2": f2, "theta": theta, "iterations": its, "converged": conv,
             "orth_loss": runs[-1]["orth_loss"],
             "saturated": saturated, "saturation_resolved": resolved, "n_runs": len(runs), "runs": runs,
             "passes": 1 + per_run * len(runs),
