@@ -4,18 +4,38 @@ from dataclasses import replace
 import numpy as np
 
 from analysis.common import run, svals
-from analysis.part1_rank_rule import (DB_MARGINS, RECOMMENDED_DB, RULE_FN, db_margin, estimate_rank, gps_bound_db,
-                                      grid_scenarios, rule_mp_iter, safe_window)
+from analysis.part1_rank_rule import (DB_MARGINS, MARGIN_M20_DB, RULE_FN, db_margin, estimate_rank, gps_bound_db,
+                                      gps_margin_db, grid_scenarios, rule_mp_iter, safe_window)
 from sim import default_config
 
 
 def test_estimate_rank_default():
-    """Default scenario (r_true = 11, GPS spikes at edge + 0.16 dB): estimate_rank finds 11 on seeds 0..4."""
-    cfg = default_config()
+    """Default scenario (r_true = 11) at GPS -20 and -15 dB: estimate_rank (m = 3.42 dB) finds 11 on seeds 0..4."""
+    for snr in (-20.0, -15.0):
+        cfg = replace(default_config(), gps=[replace(g, snr_db=snr) for g in default_config().gps])
+        for seed in range(5):
+            out = run(cfg, seed)
+            assert out["meta"]["r_true"] == 11
+            assert estimate_rank(out["X"], cfg) == 11, (snr, seed)
+
+
+def test_estimate_rank_gps_only_large_k():
+    """No jammers, GPS at -15 dB, K = 20000 (GPS top 2.28 dB above the edge): estimate_rank returns 0 on 5 seeds,
+    while the old fixed 2 dB margin counts the satellite."""
+    base = default_config()
+    cfg = replace(base, jammers=[], K=20000, gps=[replace(g, snr_db=-15.0) for g in base.gps])
     for seed in range(5):
-        out = run(cfg, seed)
-        assert out["meta"]["r_true"] == 11
-        assert estimate_rank(out["X"]) == 11
+        X = run(cfg, seed)["X"]
+        s = svals(X)
+        assert estimate_rank(X, cfg, s=s) == 0
+        assert estimate_rank(X, cfg, margin_db=2.0, s=s) >= 1
+
+
+def test_gps_margin_db_values():
+    """Default margin 2.92 + 0.5 dB; 2 MHz front end raises it; the SNR assumption, not cfg's GPS SNR, sets it."""
+    assert abs(gps_margin_db() - 3.42) < 0.01
+    assert abs(gps_margin_db(replace(default_config(), frontend_bw_hz=2e6)) - 3.59) < 0.01
+    assert abs(gps_margin_db(gps_snr_max_db=-20.0, buffer_db=0.0) - gps_bound_db(default_config())) < 1e-9
 
 
 def test_rules_on_clear_spikes():
@@ -54,7 +74,7 @@ def test_gps_top_below_margin():
     for fe in (None, 2e6):
         cfg = replace(default_config(), frontend_bw_hz=fe)
         bound = gps_bound_db(cfg)
-        assert 1.1 < bound < 1.3 and bound < RECOMMENDED_DB
+        assert 1.1 < bound < 1.3 and bound < MARGIN_M20_DB
         for K in (4000, 20000, 100000):
             top = safe_window(replace(cfg, K=K))["gps_top_db"]
-            assert top < RECOMMENDED_DB and top <= bound
+            assert top < MARGIN_M20_DB and top <= bound

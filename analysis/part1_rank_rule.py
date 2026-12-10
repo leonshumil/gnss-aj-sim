@@ -2,7 +2,7 @@
 
 Run from the repo root: python -m analysis.part1_rank_rule [gps15] [--seeds 20 | --quick] [--replot]
 (gps15: GPS SNR -20 vs -15 dB margin check, merged into rank_rule_summary.json)
-Part 2 imports estimate_rank(X).
+Part 2 imports estimate_rank(X, cfg_like) (margin from the assumed strongest GPS: gps_margin_db).
 
 Singular values and the left basis U come from one QR-SVD per run (sim.truth.qr_svd: never forms X X^H; equals
 svdvals to ~1e-16 and is ~8x faster at K = 20000). estimate_rank uses svdvals.
@@ -30,7 +30,9 @@ from sim.truth import qr_svd  # noqa: E402
 
 RULES = ("mp_median", "mp_iter", "oracle_mp", "mdl", "max_gap")
 DB_MARGINS = (0.0, 0.25, 0.5, 1.0, 2.0, 3.0, 5.0)
-RECOMMENDED_DB = 2.0           # estimate_rank: m = GPS bound (1.15 dB, default cfg) + ~0.85 dB buffer; see gps_bound_db
+MARGIN_M20_DB = 2.0            # m for GPS SNR_max = -20 dB: bound 1.15 dB + ~0.85 dB buffer (highlighted in fig2)
+GPS_SNR_MAX_DB = -15.0         # estimate_rank default: strongest GPS satellite assumed
+BUFFER_DB = 0.5                # estimate_rank default: buffer over gps_bound_db at GPS_SNR_MAX_DB
 K_GRID = (4000, 20000)
 K_GPS = (4000, 100000)
 D_RANGE = np.arange(-4, 13)
@@ -104,20 +106,35 @@ def gps_bound_db(cfg) -> float:
     return float(10 * np.log10(1 + max(gps_spikes(cfg), default=0.0)))
 
 
-def estimate_rank(X: np.ndarray, s: np.ndarray | None = None, m_db: float = RECOMMENDED_DB) -> int:
-    """Number of jammer directions to remove, from X alone: mp_iter with a threshold m_db above the MP edge.
+def gps_margin_db(cfg_like=None, gps_snr_max_db: float = GPS_SNR_MAX_DB, buffer_db: float = BUFFER_DB) -> float:
+    """Threshold above the MP edge that no GPS satellite up to gps_snr_max_db can cross, at any K:
+    gps_bound_db of cfg_like (M, L, fs, front end, GPS Doppler) with its satellites at gps_snr_max_db, + buffer.
+    Default cfg: 2.92 + 0.5 = 3.42 dB (3.09 + 0.5 = 3.59 dB with a 2 MHz front end)."""
+    cfg = default_config() if cfg_like is None else cfg_like
+    sats = cfg.gps or default_config().gps
+    return gps_bound_db(replace(cfg, gps=[replace(g, snr_db=gps_snr_max_db) for g in sats])) + buffer_db
 
-    Why 2 dB: a GPS satellite is a weak spike, ell_max = M SNR eig_max(R_gps) = 0.30 at SNR -20 dB (0.33 with a
-    2 MHz front end), and it sits at most 10 log10(1 + ell_max) = 1.15 dB (1.23 dB) above the edge at any K
-    (gps_bound_db; predicted 0.16 / 0.57 / 0.86 dB at K = 4000 / 20000 / 1e5). m = bound + ~0.8 dB buffer for
-    the spread of the top singular value. Jammer components that matter (r_true: ell > 1) sit >= ~1.7 dB above
-    the edge at K = 4000, so a few weak ones near that floor can be missed (P1-03: 0.5% under).
-    Limit: the bound scales with the GPS SNR. At -15 dB, ell_max = 0.96 and the bound is 2.9 dB (predicted
-    2.3 dB above the edge at K = 20000), so 2 dB would count the satellite; raise m_db to gps_bound_db + buffer
-    for strong satellites.
+
+def estimate_rank(X: np.ndarray, cfg_like=None, gps_snr_max_db: float = GPS_SNR_MAX_DB, buffer_db: float = BUFFER_DB,
+                  margin_db: float | None = None, s: np.ndarray | None = None) -> int:
+    """Number of jammer directions to remove, from X alone: mp_iter with a threshold m dB above the MP edge.
+
+    m = gps_margin_db(cfg_like, gps_snr_max_db, buffer_db) unless margin_db is given. cfg_like supplies the array
+    and receiver (M, L, fs, frontend_bw_hz, GPS Doppler); None means default_config(). Its GPS SNR is ignored:
+    the margin assumes the strongest satellite at gps_snr_max_db. Default -> m = 3.42 dB.
+
+    Why: a GPS satellite is a weak spike, ell_max = M SNR eig_max(R_gps), and it sits at most 10 log10(1 + ell_max)
+    above the edge at any K (gps_bound_db): 1.15 dB at -20 dB, 2.92 dB at -15 dB (3.09 dB with a 2 MHz front
+    end). A margin below that bound counts the satellite as a jammer once K is large (P1-03 gps15: m = 2 at
+    -15 dB, K = 20000 counts it in 100% of jammer-off runs). The price of a higher margin is more undercounts of
+    weak jammer components near the r_true floor (ell ~ 1, ~1.7 dB above the edge at K = 4000): P1-03 grid at
+    m = 3 dB: 7% under, detection 0.948 vs 0.950 with r_true. For GPS known to be <= -20 dB, margin_db = 2.
     """
     N, K = X.shape
-    return rule_mp_iter(svals(X) if s is None else s, N, K, db_margin(m_db))
+    if cfg_like is not None:
+        assert cfg_like.M * cfg_like.L == N, f"cfg_like has N = {cfg_like.M * cfg_like.L}, X has {N} rows"
+    m = gps_margin_db(cfg_like, gps_snr_max_db, buffer_db) if margin_db is None else margin_db
+    return rule_mp_iter(svals(X) if s is None else s, N, K, db_margin(m))
 
 
 # ---------- scenarios ----------
@@ -399,20 +416,20 @@ def rule_stats(grid: dict, r: np.ndarray, mask: np.ndarray) -> dict:
 
 
 def margin_derivation() -> dict:
-    """Physics behind RECOMMENDED_DB: GPS bound per GPS SNR / front end, and predicted GPS top above the edge."""
+    """Physics behind MARGIN_M20_DB: GPS bound per GPS SNR / front end, and predicted GPS top above the edge."""
     base = default_config()
     out = {"rule": "m_db = gps_bound_db + buffer; gps_bound_db = 10 log10(1 + ell_gps_max), ell_gps_max from gps_spikes",
-           "m_db": RECOMMENDED_DB, "cases": []}
+           "m_db": MARGIN_M20_DB, "cases": []}
     for snr in (-20.0, -15.0):
         for fe in (None, 2e6):
             cfg = replace(base, gps=[replace(g, snr_db=snr) for g in base.gps], frontend_bw_hz=fe)
             bound = gps_bound_db(cfg)
             out["cases"].append({
                 "gps_snr_db": snr, "frontend_bw_hz": fe, "ell_gps_max": round(float(max(gps_spikes(cfg))), 3),
-                "gps_bound_db": round(bound, 3), "buffer_db": round(RECOMMENDED_DB - bound, 3),
+                "gps_bound_db": round(bound, 3), "buffer_db": round(MARGIN_M20_DB - bound, 3),
                 "gps_top_db_over_edge": {f"K{K}": round(safe_window(replace(cfg, K=K))["gps_top_db"], 3)
                                          for K in (4000, 20000, 100000)},
-                "m_db_suffices": bool(bound < RECOMMENDED_DB)})
+                "m_db_suffices": bool(bound < MARGIN_M20_DB)})
     return out
 
 
@@ -487,7 +504,12 @@ def summarize(cal: dict, gpsc: dict, grid: dict) -> dict:
         "safe_windows_closed": [k for k, v in windows.items() if v["closed"]],
         "safe_windows_closed_ell_ge_1": [k for k, v in windows.items() if v["closed_ell_ge_1"]],
         "scenarios": {name: {"K": cfg.K, "jammers": [vars(j) for j in cfg.jammers]} for name, cfg in scen},
-        "recommended": {"rule": "mp_db_margin", "m_db": RECOMMENDED_DB},
+        "recommended": {"rule": "mp_db_margin via estimate_rank",
+                        "margin": "gps_margin_db = gps_bound_db(cfg at GPS SNR_max) + buffer",
+                        "gps_snr_max_db": GPS_SNR_MAX_DB, "buffer_db": BUFFER_DB,
+                        "m_db_default": round(gps_margin_db(), 3),
+                        "m_db_default_frontend_2mhz": round(gps_margin_db(replace(default_config(), frontend_bw_hz=2e6)), 3),
+                        "m_db_if_gps_max_minus20": MARGIN_M20_DB},
         "margin_derivation": margin_derivation(),
         "notes": [
             "Exact vs r_true is partly by construction: r_true counts jammer components with ell > 1 (singular "
@@ -519,7 +541,7 @@ def _per_scenario_band(values: np.ndarray, scen: np.ndarray) -> tuple[float, flo
 def plot_rules(grid: dict, summary: dict) -> list[Path]:
     margins = {int(k[1:]): v for k, v in summary["margins"].items()}
     rh = r_hats(grid, margins)
-    best = f"mp_db_margin_{RECOMMENDED_DB:g}"
+    best = f"mp_db_margin_{MARGIN_M20_DB:g}"
     names = [*RULES, best]
     fig = plt.figure(figsize=(14, 6.4))
     gs = fig.add_gridspec(2, 5, width_ratios=[1, 1, 1, 0.15, 1.6], hspace=0.55, wspace=0.35)
@@ -532,7 +554,7 @@ def plot_rules(grid: dict, summary: dict) -> list[Path]:
             ax.hist(err[m], bins=bins, histtype="step", lw=1.6, color=col, density=True, label=f"K = {K}")
         ax.axvline(0, color="black", lw=0.8)
         st = summary["rules"][name]["all"]
-        ax.set_title(f"{name.replace('_' + f'{RECOMMENDED_DB:g}', f' {RECOMMENDED_DB:g} dB')}\n"
+        ax.set_title(f"{name.replace('_' + f'{MARGIN_M20_DB:g}', f' {MARGIN_M20_DB:g} dB')}\n"
                      f"under {st['p_under']:.0%}  exact {st['p_exact']:.0%}  over {st['p_over']:.0%}", fontsize=9)
         ax.set_xlim(-6.5, 13.5)
         ax.set_xlabel("r_hat - r_true (clipped)", fontsize=8)
