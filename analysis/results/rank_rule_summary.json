@@ -2196,11 +2196,73 @@
     "rule": "mp_db_margin",
     "m_db": 2.0
   },
+  "margin_derivation": {
+    "rule": "m_db = gps_bound_db + buffer; gps_bound_db = 10 log10(1 + ell_gps_max), ell_gps_max from gps_spikes",
+    "m_db": 2.0,
+    "cases": [
+      {
+        "gps_snr_db": -20.0,
+        "frontend_bw_hz": null,
+        "ell_gps_max": 0.303,
+        "gps_bound_db": 1.149,
+        "buffer_db": 0.851,
+        "gps_top_db_over_edge": {
+          "K4000": 0.156,
+          "K20000": 0.571,
+          "K100000": 0.862
+        },
+        "m_db_suffices": true
+      },
+      {
+        "gps_snr_db": -20.0,
+        "frontend_bw_hz": 2000000.0,
+        "ell_gps_max": 0.328,
+        "gps_bound_db": 1.23,
+        "buffer_db": 0.77,
+        "gps_top_db_over_edge": {
+          "K4000": 0.206,
+          "K20000": 0.646,
+          "K100000": 0.942
+        },
+        "m_db_suffices": true
+      },
+      {
+        "gps_snr_db": -15.0,
+        "frontend_bw_hz": null,
+        "ell_gps_max": 0.957,
+        "gps_bound_db": 2.917,
+        "buffer_db": -0.917,
+        "gps_top_db_over_edge": {
+          "K4000": 1.63,
+          "K20000": 2.277,
+          "K100000": 2.617
+        },
+        "m_db_suffices": false
+      },
+      {
+        "gps_snr_db": -15.0,
+        "frontend_bw_hz": 2000000.0,
+        "ell_gps_max": 1.036,
+        "gps_bound_db": 3.087,
+        "buffer_db": -1.087,
+        "gps_top_db_over_edge": {
+          "K4000": 1.79,
+          "K20000": 2.445,
+          "K100000": 2.787
+        },
+        "m_db_suffices": false
+      }
+    ]
+  },
+  "notes": [
+    "Exact vs r_true is partly by construction: r_true counts jammer components with ell > 1 (singular value of XJ above one noise direction, floor_db = 0), i.e. at >= ~1.7 dB above the MP edge at K = 4000 (~2.4 dB at K = 20000). A rule thresholding near that level agrees with r_true almost by definition, and the MP rules' 'over' counts are mostly jammer components with sqrt(beta) < ell < 1 that cost nothing. The primary metric is the detection rate (then residual JNR and GPS loss).",
+    "Singular values and U for the experiments come from sim.truth.qr_svd (no X X^H; equal to svdvals to ~1e-16); estimate_rank uses svdvals."
+  ],
   "n_seeds_grid": 20,
   "provenance": {
-    "git_commit": "fd2326c09d71bd73a1f13ecfd264ca71c0e90929",
+    "git_commit": "0473986f6dbca4ec5fbac1675438cfd9352f72c4",
     "git_dirty": false,
-    "created_utc": "2026-12-10T13:44:47Z",
+    "created_utc": "2026-12-10T13:50:49Z",
     "sim_version": "0.2.0"
   }
 }
