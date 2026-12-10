@@ -2565,9 +2565,9 @@
       "K20000": 0.8916666666666667
     },
     "provenance": {
-      "git_commit": "1012187501f0efab74c9d2e8e53e92ce5f54e9b2",
-      "git_dirty": true,
-      "created_utc": "2026-12-10T14:10:11Z",
+      "git_commit": "a8198ed8e7f53e5750b16c45bcff5bc39e4b70e6",
+      "git_dirty": false,
+      "created_utc": "2026-12-10T14:11:40Z",
       "sim_version": "0.2.0"
     }
   }
