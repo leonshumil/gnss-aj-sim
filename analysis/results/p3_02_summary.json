@@ -1,0 +1,2936 @@
+{
+  "layout": {
+    "rule": "X[m*L + l, k] = S[m, k + L - 1 - l]; antenna block Toeplitz as stored (row-reversed: Hankel H_m[j, k] = s_m[k + j])",
+    "max_rel_error_vs_rebuild": {
+      "default": 0.0,
+      "wideband": 0.0,
+      "narrowband": 0.0
+    },
+    "max_rel_toeplitz_deviation": {
+      "default": 0.0,
+      "wideband": 0.0,
+      "narrowband": 0.0
+    }
+  },
+  "b5_noise_level": {
+    "median": 0.11721472915172929,
+    "min": 0.07276255818809416,
+    "max": 0.1759714718337022,
+    "theory_2_sqrt_L_over_K": 0.12649110640673517
+  },
+  "taus_db": [
+    -20.0,
+    -10.0,
+    -3.0,
+    0.0,
+    3.0,
+    10.0
+  ],
+  "blocks": {
+    "B1": {
+      "shape": [
+        16,
+        4000
+      ],
+      "full_rank": 16,
+      "level": 67.24555320336759,
+      "by_scenario": {
+        "default": {
+          "X": {
+            "machine": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-20": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-10": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-3": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "+0": {
+              "median": 10.0,
+              "min": 10,
+              "max": 11
+            },
+            "+3": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+10": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            }
+          },
+          "XJ": {
+            "machine": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-20": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "-10": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "-3": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+0": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+3": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+10": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            }
+          },
+          "storage_ratio_X_0dB": 0.6275,
+          "matvec_gain_X_0dB": 1.5936254980079683,
+          "storage_ratio_X_+3dB": 0.56475,
+          "matvec_gain_X_+3dB": 1.7706949977866313
+        },
+        "wideband": {
+          "X": {
+            "machine": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-20": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-10": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-3": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "+0": {
+              "median": 10.0,
+              "min": 10,
+              "max": 11
+            },
+            "+3": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+10": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            }
+          },
+          "XJ": {
+            "machine": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-20": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "-10": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "-3": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+0": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+3": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+10": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            }
+          },
+          "storage_ratio_X_0dB": 0.6275,
+          "matvec_gain_X_0dB": 1.5936254980079683,
+          "storage_ratio_X_+3dB": 0.56475,
+          "matvec_gain_X_+3dB": 1.7706949977866313
+        },
+        "narrowband": {
+          "X": {
+            "machine": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-20": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-10": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-3": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "+0": {
+              "median": 1.0,
+              "min": 1,
+              "max": 3
+            },
+            "+3": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+10": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            }
+          },
+          "XJ": {
+            "machine": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "-20": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "-10": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "-3": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+0": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+3": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+10": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            }
+          },
+          "storage_ratio_X_0dB": 0.06275,
+          "matvec_gain_X_0dB": 15.936254980079681,
+          "storage_ratio_X_+3dB": 0.06275,
+          "matvec_gain_X_+3dB": 15.936254980079681
+        }
+      }
+    },
+    "B2_256": {
+      "shape": [
+        16,
+        256
+      ],
+      "full_rank": 16,
+      "level": 20.0,
+      "by_scenario": {
+        "default": {
+          "X": {
+            "machine": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-20": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-10": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-3": {
+              "median": 15.0,
+              "min": 11,
+              "max": 16
+            },
+            "+0": {
+              "median": 9.0,
+              "min": 9,
+              "max": 11
+            },
+            "+3": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+10": {
+              "median": 8.0,
+              "min": 8,
+              "max": 9
+            }
+          },
+          "XJ": {
+            "machine": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-20": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "-10": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "-3": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+0": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+3": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+10": {
+              "median": 8.0,
+              "min": 8,
+              "max": 9
+            }
+          },
+          "storage_ratio_X_0dB": 0.59765625,
+          "matvec_gain_X_0dB": 1.673202614379085,
+          "storage_ratio_X_+3dB": 0.59765625,
+          "matvec_gain_X_+3dB": 1.673202614379085
+        },
+        "wideband": {
+          "X": {
+            "machine": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-20": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-10": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-3": {
+              "median": 15.0,
+              "min": 11,
+              "max": 16
+            },
+            "+0": {
+              "median": 9.0,
+              "min": 9,
+              "max": 11
+            },
+            "+3": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+10": {
+              "median": 8.0,
+              "min": 8,
+              "max": 9
+            }
+          },
+          "XJ": {
+            "machine": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-20": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "-10": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "-3": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+0": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+3": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+10": {
+              "median": 8.0,
+              "min": 8,
+              "max": 9
+            }
+          },
+          "storage_ratio_X_0dB": 0.59765625,
+          "matvec_gain_X_0dB": 1.673202614379085,
+          "storage_ratio_X_+3dB": 0.59765625,
+          "matvec_gain_X_+3dB": 1.673202614379085
+        },
+        "narrowband": {
+          "X": {
+            "machine": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-20": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-10": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-3": {
+              "median": 13.0,
+              "min": 7,
+              "max": 16
+            },
+            "+0": {
+              "median": 1.0,
+              "min": 1,
+              "max": 5
+            },
+            "+3": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+10": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            }
+          },
+          "XJ": {
+            "machine": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "-20": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "-10": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "-3": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+0": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+3": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+10": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            }
+          },
+          "storage_ratio_X_0dB": 0.06640625,
+          "matvec_gain_X_0dB": 15.058823529411764,
+          "storage_ratio_X_+3dB": 0.06640625,
+          "matvec_gain_X_+3dB": 15.058823529411764
+        }
+      }
+    },
+    "B2_1024": {
+      "shape": [
+        16,
+        1024
+      ],
+      "full_rank": 16,
+      "level": 36.0,
+      "by_scenario": {
+        "default": {
+          "X": {
+            "machine": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-20": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-10": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-3": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "+0": {
+              "median": 10.0,
+              "min": 9,
+              "max": 11
+            },
+            "+3": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+10": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            }
+          },
+          "XJ": {
+            "machine": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-20": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "-10": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "-3": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+0": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+3": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+10": {
+              "median": 9.0,
+              "min": 8,
+              "max": 9
+            }
+          },
+          "storage_ratio_X_0dB": 0.634765625,
+          "matvec_gain_X_0dB": 1.5753846153846154,
+          "storage_ratio_X_+3dB": 0.5712890625,
+          "matvec_gain_X_+3dB": 1.7504273504273504
+        },
+        "wideband": {
+          "X": {
+            "machine": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-20": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-10": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-3": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "+0": {
+              "median": 10.0,
+              "min": 9,
+              "max": 11
+            },
+            "+3": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+10": {
+              "median": 9.0,
+              "min": 8,
+              "max": 9
+            }
+          },
+          "XJ": {
+            "machine": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-20": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "-10": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "-3": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+0": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+3": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+10": {
+              "median": 9.0,
+              "min": 8,
+              "max": 9
+            }
+          },
+          "storage_ratio_X_0dB": 0.634765625,
+          "matvec_gain_X_0dB": 1.5753846153846154,
+          "storage_ratio_X_+3dB": 0.5712890625,
+          "matvec_gain_X_+3dB": 1.7504273504273504
+        },
+        "narrowband": {
+          "X": {
+            "machine": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-20": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-10": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-3": {
+              "median": 16.0,
+              "min": 15,
+              "max": 16
+            },
+            "+0": {
+              "median": 1.0,
+              "min": 1,
+              "max": 4
+            },
+            "+3": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+10": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            }
+          },
+          "XJ": {
+            "machine": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "-20": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "-10": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "-3": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+0": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+3": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+10": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            }
+          },
+          "storage_ratio_X_0dB": 0.0634765625,
+          "matvec_gain_X_0dB": 15.753846153846155,
+          "storage_ratio_X_+3dB": 0.0634765625,
+          "matvec_gain_X_+3dB": 15.753846153846155
+        }
+      }
+    },
+    "B3": {
+      "shape": [
+        8,
+        4000
+      ],
+      "full_rank": 8,
+      "level": 66.07398032811378,
+      "by_scenario": {
+        "default": {
+          "X": {
+            "machine": {
+              "median": 8.0,
+              "min": 8,
+              "max": 8
+            },
+            "-20": {
+              "median": 8.0,
+              "min": 8,
+              "max": 8
+            },
+            "-10": {
+              "median": 8.0,
+              "min": 8,
+              "max": 8
+            },
+            "-3": {
+              "median": 8.0,
+              "min": 8,
+              "max": 8
+            },
+            "+0": {
+              "median": 3.0,
+              "min": 3,
+              "max": 4
+            },
+            "+3": {
+              "median": 3.0,
+              "min": 3,
+              "max": 3
+            },
+            "+10": {
+              "median": 2.0,
+              "min": 2,
+              "max": 2
+            }
+          },
+          "XJ": {
+            "machine": {
+              "median": 5.0,
+              "min": 5,
+              "max": 5
+            },
+            "-20": {
+              "median": 3.0,
+              "min": 3,
+              "max": 3
+            },
+            "-10": {
+              "median": 3.0,
+              "min": 3,
+              "max": 3
+            },
+            "-3": {
+              "median": 3.0,
+              "min": 3,
+              "max": 3
+            },
+            "+0": {
+              "median": 3.0,
+              "min": 3,
+              "max": 3
+            },
+            "+3": {
+              "median": 3.0,
+              "min": 3,
+              "max": 3
+            },
+            "+10": {
+              "median": 2.0,
+              "min": 2,
+              "max": 2
+            }
+          },
+          "storage_ratio_X_0dB": 0.37575,
+          "matvec_gain_X_0dB": 2.6613439787092483,
+          "storage_ratio_X_+3dB": 0.37575,
+          "matvec_gain_X_+3dB": 2.6613439787092483
+        },
+        "wideband": {
+          "X": {
+            "machine": {
+              "median": 8.0,
+              "min": 8,
+              "max": 8
+            },
+            "-20": {
+              "median": 8.0,
+              "min": 8,
+              "max": 8
+            },
+            "-10": {
+              "median": 8.0,
+              "min": 8,
+              "max": 8
+            },
+            "-3": {
+              "median": 8.0,
+              "min": 8,
+              "max": 8
+            },
+            "+0": {
+              "median": 3.0,
+              "min": 2,
+              "max": 3
+            },
+            "+3": {
+              "median": 2.0,
+              "min": 2,
+              "max": 2
+            },
+            "+10": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            }
+          },
+          "XJ": {
+            "machine": {
+              "median": 4.0,
+              "min": 4,
+              "max": 4
+            },
+            "-20": {
+              "median": 2.0,
+              "min": 2,
+              "max": 2
+            },
+            "-10": {
+              "median": 2.0,
+              "min": 2,
+              "max": 2
+            },
+            "-3": {
+              "median": 2.0,
+              "min": 2,
+              "max": 2
+            },
+            "+0": {
+              "median": 2.0,
+              "min": 2,
+              "max": 2
+            },
+            "+3": {
+              "median": 2.0,
+              "min": 2,
+              "max": 2
+            },
+            "+10": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            }
+          },
+          "storage_ratio_X_0dB": 0.37575,
+          "matvec_gain_X_0dB": 2.6613439787092483,
+          "storage_ratio_X_+3dB": 0.2505,
+          "matvec_gain_X_+3dB": 3.992015968063872
+        },
+        "narrowband": {
+          "X": {
+            "machine": {
+              "median": 8.0,
+              "min": 8,
+              "max": 8
+            },
+            "-20": {
+              "median": 8.0,
+              "min": 8,
+              "max": 8
+            },
+            "-10": {
+              "median": 8.0,
+              "min": 8,
+              "max": 8
+            },
+            "-3": {
+              "median": 8.0,
+              "min": 8,
+              "max": 8
+            },
+            "+0": {
+              "median": 2.0,
+              "min": 1,
+              "max": 2
+            },
+            "+3": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+10": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            }
+          },
+          "XJ": {
+            "machine": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "-20": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "-10": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "-3": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+0": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+3": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+10": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            }
+          },
+          "storage_ratio_X_0dB": 0.2505,
+          "matvec_gain_X_0dB": 3.992015968063872,
+          "storage_ratio_X_+3dB": 0.12525,
+          "matvec_gain_X_+3dB": 7.984031936127744
+        }
+      }
+    },
+    "B4_256": {
+      "shape": [
+        128,
+        256
+      ],
+      "full_rank": 128,
+      "level": 27.31370849898476,
+      "by_scenario": {
+        "default": {
+          "X": {
+            "machine": {
+              "median": 128.0,
+              "min": 128,
+              "max": 128
+            },
+            "-20": {
+              "median": 128.0,
+              "min": 128,
+              "max": 128
+            },
+            "-10": {
+              "median": 108.0,
+              "min": 104,
+              "max": 112
+            },
+            "-3": {
+              "median": 39.0,
+              "min": 35,
+              "max": 43
+            },
+            "+0": {
+              "median": 11.0,
+              "min": 10,
+              "max": 13
+            },
+            "+3": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "+10": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            }
+          },
+          "XJ": {
+            "machine": {
+              "median": 19.0,
+              "min": 19,
+              "max": 19
+            },
+            "-20": {
+              "median": 12.0,
+              "min": 11,
+              "max": 12
+            },
+            "-10": {
+              "median": 11.0,
+              "min": 11,
+              "max": 11
+            },
+            "-3": {
+              "median": 11.0,
+              "min": 10,
+              "max": 11
+            },
+            "+0": {
+              "median": 10.0,
+              "min": 10,
+              "max": 11
+            },
+            "+3": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "+10": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            }
+          },
+          "storage_ratio_X_0dB": 0.12890625,
+          "matvec_gain_X_0dB": 7.757575757575758,
+          "storage_ratio_X_+3dB": 0.1171875,
+          "matvec_gain_X_+3dB": 8.533333333333333
+        },
+        "wideband": {
+          "X": {
+            "machine": {
+              "median": 128.0,
+              "min": 128,
+              "max": 128
+            },
+            "-20": {
+              "median": 128.0,
+              "min": 128,
+              "max": 128
+            },
+            "-10": {
+              "median": 108.0,
+              "min": 104,
+              "max": 111
+            },
+            "-3": {
+              "median": 38.0,
+              "min": 35,
+              "max": 43
+            },
+            "+0": {
+              "median": 10.0,
+              "min": 10,
+              "max": 12
+            },
+            "+3": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+10": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            }
+          },
+          "XJ": {
+            "machine": {
+              "median": 18.0,
+              "min": 18,
+              "max": 18
+            },
+            "-20": {
+              "median": 11.0,
+              "min": 10,
+              "max": 11
+            },
+            "-10": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "-3": {
+              "median": 10.0,
+              "min": 9,
+              "max": 10
+            },
+            "+0": {
+              "median": 9.0,
+              "min": 9,
+              "max": 10
+            },
+            "+3": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+10": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            }
+          },
+          "storage_ratio_X_0dB": 0.1171875,
+          "matvec_gain_X_0dB": 8.533333333333333,
+          "storage_ratio_X_+3dB": 0.10546875,
+          "matvec_gain_X_+3dB": 9.481481481481481
+        },
+        "narrowband": {
+          "X": {
+            "machine": {
+              "median": 128.0,
+              "min": 128,
+              "max": 128
+            },
+            "-20": {
+              "median": 128.0,
+              "min": 128,
+              "max": 128
+            },
+            "-10": {
+              "median": 107.0,
+              "min": 102,
+              "max": 110
+            },
+            "-3": {
+              "median": 34.0,
+              "min": 30,
+              "max": 38
+            },
+            "+0": {
+              "median": 1.0,
+              "min": 1,
+              "max": 4
+            },
+            "+3": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+10": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            }
+          },
+          "XJ": {
+            "machine": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "-20": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "-10": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "-3": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+0": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+3": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+10": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            }
+          },
+          "storage_ratio_X_0dB": 0.01171875,
+          "matvec_gain_X_0dB": 85.33333333333333,
+          "storage_ratio_X_+3dB": 0.01171875,
+          "matvec_gain_X_+3dB": 85.33333333333333
+        }
+      }
+    },
+    "B4_1024": {
+      "shape": [
+        128,
+        1024
+      ],
+      "full_rank": 128,
+      "level": 43.31370849898476,
+      "by_scenario": {
+        "default": {
+          "X": {
+            "machine": {
+              "median": 128.0,
+              "min": 128,
+              "max": 128
+            },
+            "-20": {
+              "median": 128.0,
+              "min": 128,
+              "max": 128
+            },
+            "-10": {
+              "median": 128.0,
+              "min": 128,
+              "max": 128
+            },
+            "-3": {
+              "median": 74.0,
+              "min": 71,
+              "max": 78
+            },
+            "+0": {
+              "median": 11.0,
+              "min": 11,
+              "max": 13
+            },
+            "+3": {
+              "median": 10.0,
+              "min": 10,
+              "max": 11
+            },
+            "+10": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            }
+          },
+          "XJ": {
+            "machine": {
+              "median": 19.0,
+              "min": 19,
+              "max": 19
+            },
+            "-20": {
+              "median": 12.0,
+              "min": 12,
+              "max": 12
+            },
+            "-10": {
+              "median": 11.0,
+              "min": 11,
+              "max": 11
+            },
+            "-3": {
+              "median": 11.0,
+              "min": 11,
+              "max": 11
+            },
+            "+0": {
+              "median": 11.0,
+              "min": 11,
+              "max": 11
+            },
+            "+3": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "+10": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            }
+          },
+          "storage_ratio_X_0dB": 0.0966796875,
+          "matvec_gain_X_0dB": 10.343434343434344,
+          "storage_ratio_X_+3dB": 0.087890625,
+          "matvec_gain_X_+3dB": 11.377777777777778
+        },
+        "wideband": {
+          "X": {
+            "machine": {
+              "median": 128.0,
+              "min": 128,
+              "max": 128
+            },
+            "-20": {
+              "median": 128.0,
+              "min": 128,
+              "max": 128
+            },
+            "-10": {
+              "median": 128.0,
+              "min": 128,
+              "max": 128
+            },
+            "-3": {
+              "median": 74.0,
+              "min": 69,
+              "max": 77
+            },
+            "+0": {
+              "median": 10.0,
+              "min": 10,
+              "max": 12
+            },
+            "+3": {
+              "median": 10.0,
+              "min": 9,
+              "max": 10
+            },
+            "+10": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            }
+          },
+          "XJ": {
+            "machine": {
+              "median": 18.0,
+              "min": 18,
+              "max": 18
+            },
+            "-20": {
+              "median": 11.0,
+              "min": 11,
+              "max": 11
+            },
+            "-10": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "-3": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "+0": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "+3": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            },
+            "+10": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            }
+          },
+          "storage_ratio_X_0dB": 0.087890625,
+          "matvec_gain_X_0dB": 11.377777777777778,
+          "storage_ratio_X_+3dB": 0.087890625,
+          "matvec_gain_X_+3dB": 11.377777777777778
+        },
+        "narrowband": {
+          "X": {
+            "machine": {
+              "median": 128.0,
+              "min": 128,
+              "max": 128
+            },
+            "-20": {
+              "median": 128.0,
+              "min": 128,
+              "max": 128
+            },
+            "-10": {
+              "median": 128.0,
+              "min": 128,
+              "max": 128
+            },
+            "-3": {
+              "median": 70.0,
+              "min": 66,
+              "max": 73
+            },
+            "+0": {
+              "median": 2.0,
+              "min": 1,
+              "max": 4
+            },
+            "+3": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+10": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            }
+          },
+          "XJ": {
+            "machine": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "-20": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "-10": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "-3": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+0": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+3": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+10": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            }
+          },
+          "storage_ratio_X_0dB": 0.017578125,
+          "matvec_gain_X_0dB": 56.888888888888886,
+          "storage_ratio_X_+3dB": 0.0087890625,
+          "matvec_gain_X_+3dB": 113.77777777777777
+        }
+      }
+    },
+    "B5": {
+      "shape": [
+        16,
+        16
+      ],
+      "full_rank": 16,
+      "level": 0.11721472915172929,
+      "by_scenario": {
+        "default": {
+          "X": {
+            "machine": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-20": {
+              "median": 16.0,
+              "min": 14,
+              "max": 16
+            },
+            "-10": {
+              "median": 14.0,
+              "min": 11,
+              "max": 16
+            },
+            "-3": {
+              "median": 11.0,
+              "min": 10,
+              "max": 13
+            },
+            "+0": {
+              "median": 10.0,
+              "min": 10,
+              "max": 11
+            },
+            "+3": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "+10": {
+              "median": 10.0,
+              "min": 9,
+              "max": 10
+            }
+          },
+          "XJ": {
+            "machine": {
+              "median": 13.0,
+              "min": 13,
+              "max": 13
+            },
+            "-20": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "-10": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "-3": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "+0": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "+3": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "+10": {
+              "median": 10.0,
+              "min": 9,
+              "max": 10
+            }
+          },
+          "storage_ratio_X_0dB": 1.25,
+          "matvec_gain_X_0dB": 0.8,
+          "storage_ratio_X_+3dB": 1.25,
+          "matvec_gain_X_+3dB": 0.8
+        },
+        "wideband": {
+          "X": {
+            "machine": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-20": {
+              "median": 16.0,
+              "min": 14,
+              "max": 16
+            },
+            "-10": {
+              "median": 14.0,
+              "min": 11,
+              "max": 16
+            },
+            "-3": {
+              "median": 11.0,
+              "min": 10,
+              "max": 13
+            },
+            "+0": {
+              "median": 10.0,
+              "min": 10,
+              "max": 11
+            },
+            "+3": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "+10": {
+              "median": 9.0,
+              "min": 9,
+              "max": 10
+            }
+          },
+          "XJ": {
+            "machine": {
+              "median": 13.0,
+              "min": 13,
+              "max": 13
+            },
+            "-20": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "-10": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "-3": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "+0": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "+3": {
+              "median": 10.0,
+              "min": 10,
+              "max": 10
+            },
+            "+10": {
+              "median": 9.0,
+              "min": 9,
+              "max": 9
+            }
+          },
+          "storage_ratio_X_0dB": 1.25,
+          "matvec_gain_X_0dB": 0.8,
+          "storage_ratio_X_+3dB": 1.25,
+          "matvec_gain_X_+3dB": 0.8
+        },
+        "narrowband": {
+          "X": {
+            "machine": {
+              "median": 16.0,
+              "min": 16,
+              "max": 16
+            },
+            "-20": {
+              "median": 15.0,
+              "min": 13,
+              "max": 16
+            },
+            "-10": {
+              "median": 11.0,
+              "min": 8,
+              "max": 15
+            },
+            "-3": {
+              "median": 4.0,
+              "min": 1,
+              "max": 8
+            },
+            "+0": {
+              "median": 1.0,
+              "min": 1,
+              "max": 5
+            },
+            "+3": {
+              "median": 1.0,
+              "min": 1,
+              "max": 2
+            },
+            "+10": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            }
+          },
+          "XJ": {
+            "machine": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "-20": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "-10": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "-3": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+0": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+3": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            },
+            "+10": {
+              "median": 1.0,
+              "min": 1,
+              "max": 1
+            }
+          },
+          "storage_ratio_X_0dB": 0.125,
+          "matvec_gain_X_0dB": 8.0,
+          "storage_ratio_X_+3dB": 0.125,
+          "matvec_gain_X_+3dB": 8.0
+        }
+      }
+    }
+  },
+  "table": [
+    {
+      "block": "B1",
+      "scenario": "default",
+      "tau": "0dB",
+      "rank_X_median": 10.0,
+      "rank_XJ_median": 9.0,
+      "full": 16,
+      "storage_ratio": 0.6275,
+      "matvec_gain": 1.5936254980079683
+    },
+    {
+      "block": "B1",
+      "scenario": "default",
+      "tau": "+3dB",
+      "rank_X_median": 9.0,
+      "rank_XJ_median": 9.0,
+      "full": 16,
+      "storage_ratio": 0.56475,
+      "matvec_gain": 1.7706949977866313
+    },
+    {
+      "block": "B1",
+      "scenario": "wideband",
+      "tau": "0dB",
+      "rank_X_median": 10.0,
+      "rank_XJ_median": 9.0,
+      "full": 16,
+      "storage_ratio": 0.6275,
+      "matvec_gain": 1.5936254980079683
+    },
+    {
+      "block": "B1",
+      "scenario": "wideband",
+      "tau": "+3dB",
+      "rank_X_median": 9.0,
+      "rank_XJ_median": 9.0,
+      "full": 16,
+      "storage_ratio": 0.56475,
+      "matvec_gain": 1.7706949977866313
+    },
+    {
+      "block": "B1",
+      "scenario": "narrowband",
+      "tau": "0dB",
+      "rank_X_median": 1.0,
+      "rank_XJ_median": 1.0,
+      "full": 16,
+      "storage_ratio": 0.06275,
+      "matvec_gain": 15.936254980079681
+    },
+    {
+      "block": "B1",
+      "scenario": "narrowband",
+      "tau": "+3dB",
+      "rank_X_median": 1.0,
+      "rank_XJ_median": 1.0,
+      "full": 16,
+      "storage_ratio": 0.06275,
+      "matvec_gain": 15.936254980079681
+    },
+    {
+      "block": "B2_256",
+      "scenario": "default",
+      "tau": "0dB",
+      "rank_X_median": 9.0,
+      "rank_XJ_median": 9.0,
+      "full": 16,
+      "storage_ratio": 0.59765625,
+      "matvec_gain": 1.673202614379085
+    },
+    {
+      "block": "B2_256",
+      "scenario": "default",
+      "tau": "+3dB",
+      "rank_X_median": 9.0,
+      "rank_XJ_median": 9.0,
+      "full": 16,
+      "storage_ratio": 0.59765625,
+      "matvec_gain": 1.673202614379085
+    },
+    {
+      "block": "B2_256",
+      "scenario": "wideband",
+      "tau": "0dB",
+      "rank_X_median": 9.0,
+      "rank_XJ_median": 9.0,
+      "full": 16,
+      "storage_ratio": 0.59765625,
+      "matvec_gain": 1.673202614379085
+    },
+    {
+      "block": "B2_256",
+      "scenario": "wideband",
+      "tau": "+3dB",
+      "rank_X_median": 9.0,
+      "rank_XJ_median": 9.0,
+      "full": 16,
+      "storage_ratio": 0.59765625,
+      "matvec_gain": 1.673202614379085
+    },
+    {
+      "block": "B2_256",
+      "scenario": "narrowband",
+      "tau": "0dB",
+      "rank_X_median": 1.0,
+      "rank_XJ_median": 1.0,
+      "full": 16,
+      "storage_ratio": 0.06640625,
+      "matvec_gain": 15.058823529411764
+    },
+    {
+      "block": "B2_256",
+      "scenario": "narrowband",
+      "tau": "+3dB",
+      "rank_X_median": 1.0,
+      "rank_XJ_median": 1.0,
+      "full": 16,
+      "storage_ratio": 0.06640625,
+      "matvec_gain": 15.058823529411764
+    },
+    {
+      "block": "B2_1024",
+      "scenario": "default",
+      "tau": "0dB",
+      "rank_X_median": 10.0,
+      "rank_XJ_median": 9.0,
+      "full": 16,
+      "storage_ratio": 0.634765625,
+      "matvec_gain": 1.5753846153846154
+    },
+    {
+      "block": "B2_1024",
+      "scenario": "default",
+      "tau": "+3dB",
+      "rank_X_median": 9.0,
+      "rank_XJ_median": 9.0,
+      "full": 16,
+      "storage_ratio": 0.5712890625,
+      "matvec_gain": 1.7504273504273504
+    },
+    {
+      "block": "B2_1024",
+      "scenario": "wideband",
+      "tau": "0dB",
+      "rank_X_median": 10.0,
+      "rank_XJ_median": 9.0,
+      "full": 16,
+      "storage_ratio": 0.634765625,
+      "matvec_gain": 1.5753846153846154
+    },
+    {
+      "block": "B2_1024",
+      "scenario": "wideband",
+      "tau": "+3dB",
+      "rank_X_median": 9.0,
+      "rank_XJ_median": 9.0,
+      "full": 16,
+      "storage_ratio": 0.5712890625,
+      "matvec_gain": 1.7504273504273504
+    },
+    {
+      "block": "B2_1024",
+      "scenario": "narrowband",
+      "tau": "0dB",
+      "rank_X_median": 1.0,
+      "rank_XJ_median": 1.0,
+      "full": 16,
+      "storage_ratio": 0.0634765625,
+      "matvec_gain": 15.753846153846155
+    },
+    {
+      "block": "B2_1024",
+      "scenario": "narrowband",
+      "tau": "+3dB",
+      "rank_X_median": 1.0,
+      "rank_XJ_median": 1.0,
+      "full": 16,
+      "storage_ratio": 0.0634765625,
+      "matvec_gain": 15.753846153846155
+    },
+    {
+      "block": "B3",
+      "scenario": "default",
+      "tau": "0dB",
+      "rank_X_median": 3.0,
+      "rank_XJ_median": 3.0,
+      "full": 8,
+      "storage_ratio": 0.37575,
+      "matvec_gain": 2.6613439787092483
+    },
+    {
+      "block": "B3",
+      "scenario": "default",
+      "tau": "+3dB",
+      "rank_X_median": 3.0,
+      "rank_XJ_median": 3.0,
+      "full": 8,
+      "storage_ratio": 0.37575,
+      "matvec_gain": 2.6613439787092483
+    },
+    {
+      "block": "B3",
+      "scenario": "wideband",
+      "tau": "0dB",
+      "rank_X_median": 3.0,
+      "rank_XJ_median": 2.0,
+      "full": 8,
+      "storage_ratio": 0.37575,
+      "matvec_gain": 2.6613439787092483
+    },
+    {
+      "block": "B3",
+      "scenario": "wideband",
+      "tau": "+3dB",
+      "rank_X_median": 2.0,
+      "rank_XJ_median": 2.0,
+      "full": 8,
+      "storage_ratio": 0.2505,
+      "matvec_gain": 3.992015968063872
+    },
+    {
+      "block": "B3",
+      "scenario": "narrowband",
+      "tau": "0dB",
+      "rank_X_median": 2.0,
+      "rank_XJ_median": 1.0,
+      "full": 8,
+      "storage_ratio": 0.2505,
+      "matvec_gain": 3.992015968063872
+    },
+    {
+      "block": "B3",
+      "scenario": "narrowband",
+      "tau": "+3dB",
+      "rank_X_median": 1.0,
+      "rank_XJ_median": 1.0,
+      "full": 8,
+      "storage_ratio": 0.12525,
+      "matvec_gain": 7.984031936127744
+    },
+    {
+      "block": "B4_256",
+      "scenario": "default",
+      "tau": "0dB",
+      "rank_X_median": 11.0,
+      "rank_XJ_median": 10.0,
+      "full": 128,
+      "storage_ratio": 0.12890625,
+      "matvec_gain": 7.757575757575758
+    },
+    {
+      "block": "B4_256",
+      "scenario": "default",
+      "tau": "+3dB",
+      "rank_X_median": 10.0,
+      "rank_XJ_median": 10.0,
+      "full": 128,
+      "storage_ratio": 0.1171875,
+      "matvec_gain": 8.533333333333333
+    },
+    {
+      "block": "B4_256",
+      "scenario": "wideband",
+      "tau": "0dB",
+      "rank_X_median": 10.0,
+      "rank_XJ_median": 9.0,
+      "full": 128,
+      "storage_ratio": 0.1171875,
+      "matvec_gain": 8.533333333333333
+    },
+    {
+      "block": "B4_256",
+      "scenario": "wideband",
+      "tau": "+3dB",
+      "rank_X_median": 9.0,
+      "rank_XJ_median": 9.0,
+      "full": 128,
+      "storage_ratio": 0.10546875,
+      "matvec_gain": 9.481481481481481
+    },
+    {
+      "block": "B4_256",
+      "scenario": "narrowband",
+      "tau": "0dB",
+      "rank_X_median": 1.0,
+      "rank_XJ_median": 1.0,
+      "full": 128,
+      "storage_ratio": 0.01171875,
+      "matvec_gain": 85.33333333333333
+    },
+    {
+      "block": "B4_256",
+      "scenario": "narrowband",
+      "tau": "+3dB",
+      "rank_X_median": 1.0,
+      "rank_XJ_median": 1.0,
+      "full": 128,
+      "storage_ratio": 0.01171875,
+      "matvec_gain": 85.33333333333333
+    },
+    {
+      "block": "B4_1024",
+      "scenario": "default",
+      "tau": "0dB",
+      "rank_X_median": 11.0,
+      "rank_XJ_median": 11.0,
+      "full": 128,
+      "storage_ratio": 0.0966796875,
+      "matvec_gain": 10.343434343434344
+    },
+    {
+      "block": "B4_1024",
+      "scenario": "default",
+      "tau": "+3dB",
+      "rank_X_median": 10.0,
+      "rank_XJ_median": 10.0,
+      "full": 128,
+      "storage_ratio": 0.087890625,
+      "matvec_gain": 11.377777777777778
+    },
+    {
+      "block": "B4_1024",
+      "scenario": "wideband",
+      "tau": "0dB",
+      "rank_X_median": 10.0,
+      "rank_XJ_median": 10.0,
+      "full": 128,
+      "storage_ratio": 0.087890625,
+      "matvec_gain": 11.377777777777778
+    },
+    {
+      "block": "B4_1024",
+      "scenario": "wideband",
+      "tau": "+3dB",
+      "rank_X_median": 10.0,
+      "rank_XJ_median": 9.0,
+      "full": 128,
+      "storage_ratio": 0.087890625,
+      "matvec_gain": 11.377777777777778
+    },
+    {
+      "block": "B4_1024",
+      "scenario": "narrowband",
+      "tau": "0dB",
+      "rank_X_median": 2.0,
+      "rank_XJ_median": 1.0,
+      "full": 128,
+      "storage_ratio": 0.017578125,
+      "matvec_gain": 56.888888888888886
+    },
+    {
+      "block": "B4_1024",
+      "scenario": "narrowband",
+      "tau": "+3dB",
+      "rank_X_median": 1.0,
+      "rank_XJ_median": 1.0,
+      "full": 128,
+      "storage_ratio": 0.0087890625,
+      "matvec_gain": 113.77777777777777
+    },
+    {
+      "block": "B5",
+      "scenario": "default",
+      "tau": "0dB",
+      "rank_X_median": 10.0,
+      "rank_XJ_median": 10.0,
+      "full": 16,
+      "storage_ratio": 1.25,
+      "matvec_gain": 0.8
+    },
+    {
+      "block": "B5",
+      "scenario": "default",
+      "tau": "+3dB",
+      "rank_X_median": 10.0,
+      "rank_XJ_median": 10.0,
+      "full": 16,
+      "storage_ratio": 1.25,
+      "matvec_gain": 0.8
+    },
+    {
+      "block": "B5",
+      "scenario": "wideband",
+      "tau": "0dB",
+      "rank_X_median": 10.0,
+      "rank_XJ_median": 10.0,
+      "full": 16,
+      "storage_ratio": 1.25,
+      "matvec_gain": 0.8
+    },
+    {
+      "block": "B5",
+      "scenario": "wideband",
+      "tau": "+3dB",
+      "rank_X_median": 10.0,
+      "rank_XJ_median": 10.0,
+      "full": 16,
+      "storage_ratio": 1.25,
+      "matvec_gain": 0.8
+    },
+    {
+      "block": "B5",
+      "scenario": "narrowband",
+      "tau": "0dB",
+      "rank_X_median": 1.0,
+      "rank_XJ_median": 1.0,
+      "full": 16,
+      "storage_ratio": 0.125,
+      "matvec_gain": 8.0
+    },
+    {
+      "block": "B5",
+      "scenario": "narrowband",
+      "tau": "+3dB",
+      "rank_X_median": 1.0,
+      "rank_XJ_median": 1.0,
+      "full": 16,
+      "storage_ratio": 0.125,
+      "matvec_gain": 8.0
+    }
+  ],
+  "L_sweep_wideband_B1": {
+    "8": {
+      "X": {
+        "machine": {
+          "median": 8.0,
+          "min": 8,
+          "max": 8
+        },
+        "-20": {
+          "median": 8.0,
+          "min": 8,
+          "max": 8
+        },
+        "-10": {
+          "median": 8.0,
+          "min": 8,
+          "max": 8
+        },
+        "-3": {
+          "median": 8.0,
+          "min": 8,
+          "max": 8
+        },
+        "+0": {
+          "median": 7.0,
+          "min": 7,
+          "max": 8
+        },
+        "+3": {
+          "median": 6.0,
+          "min": 6,
+          "max": 6
+        },
+        "+10": {
+          "median": 6.0,
+          "min": 6,
+          "max": 6
+        }
+      },
+      "XJ": {
+        "machine": {
+          "median": 8.0,
+          "min": 8,
+          "max": 8
+        },
+        "-20": {
+          "median": 7.0,
+          "min": 7,
+          "max": 7
+        },
+        "-10": {
+          "median": 7.0,
+          "min": 7,
+          "max": 7
+        },
+        "-3": {
+          "median": 6.0,
+          "min": 6,
+          "max": 6
+        },
+        "+0": {
+          "median": 6.0,
+          "min": 6,
+          "max": 6
+        },
+        "+3": {
+          "median": 6.0,
+          "min": 6,
+          "max": 6
+        },
+        "+10": {
+          "median": 6.0,
+          "min": 6,
+          "max": 6
+        }
+      }
+    },
+    "16": {
+      "X": {
+        "machine": {
+          "median": 16.0,
+          "min": 16,
+          "max": 16
+        },
+        "-20": {
+          "median": 16.0,
+          "min": 16,
+          "max": 16
+        },
+        "-10": {
+          "median": 16.0,
+          "min": 16,
+          "max": 16
+        },
+        "-3": {
+          "median": 16.0,
+          "min": 16,
+          "max": 16
+        },
+        "+0": {
+          "median": 10.0,
+          "min": 10,
+          "max": 11
+        },
+        "+3": {
+          "median": 9.0,
+          "min": 9,
+          "max": 9
+        },
+        "+10": {
+          "median": 9.0,
+          "min": 9,
+          "max": 9
+        }
+      },
+      "XJ": {
+        "machine": {
+          "median": 16.0,
+          "min": 16,
+          "max": 16
+        },
+        "-20": {
+          "median": 10.0,
+          "min": 10,
+          "max": 10
+        },
+        "-10": {
+          "median": 10.0,
+          "min": 10,
+          "max": 10
+        },
+        "-3": {
+          "median": 9.0,
+          "min": 9,
+          "max": 9
+        },
+        "+0": {
+          "median": 9.0,
+          "min": 9,
+          "max": 9
+        },
+        "+3": {
+          "median": 9.0,
+          "min": 9,
+          "max": 9
+        },
+        "+10": {
+          "median": 9.0,
+          "min": 9,
+          "max": 9
+        }
+      }
+    },
+    "32": {
+      "X": {
+        "machine": {
+          "median": 32.0,
+          "min": 32,
+          "max": 32
+        },
+        "-20": {
+          "median": 32.0,
+          "min": 32,
+          "max": 32
+        },
+        "-10": {
+          "median": 32.0,
+          "min": 32,
+          "max": 32
+        },
+        "-3": {
+          "median": 32.0,
+          "min": 32,
+          "max": 32
+        },
+        "+0": {
+          "median": 15.0,
+          "min": 15,
+          "max": 16
+        },
+        "+3": {
+          "median": 14.0,
+          "min": 14,
+          "max": 14
+        },
+        "+10": {
+          "median": 13.0,
+          "min": 13,
+          "max": 13
+        }
+      },
+      "XJ": {
+        "machine": {
+          "median": 24.0,
+          "min": 24,
+          "max": 24
+        },
+        "-20": {
+          "median": 16.0,
+          "min": 15,
+          "max": 16
+        },
+        "-10": {
+          "median": 15.0,
+          "min": 15,
+          "max": 15
+        },
+        "-3": {
+          "median": 14.0,
+          "min": 14,
+          "max": 14
+        },
+        "+0": {
+          "median": 14.0,
+          "min": 14,
+          "max": 14
+        },
+        "+3": {
+          "median": 14.0,
+          "min": 14,
+          "max": 14
+        },
+        "+10": {
+          "median": 13.0,
+          "min": 13,
+          "max": 13
+        }
+      }
+    }
+  },
+  "predictions_vs_measured": {
+    "P1 B1-B4 from X full rank at machine and tau <= -3 dB": {
+      "B1": {
+        "machine": {
+          "default": 16.0,
+          "wideband": 16.0,
+          "narrowband": 16.0
+        },
+        "-20": {
+          "default": 16.0,
+          "wideband": 16.0,
+          "narrowband": 16.0
+        },
+        "-10": {
+          "default": 16.0,
+          "wideband": 16.0,
+          "narrowband": 16.0
+        },
+        "-3": {
+          "default": 16.0,
+          "wideband": 16.0,
+          "narrowband": 16.0
+        },
+        "full": 16
+      },
+      "B2_256": {
+        "machine": {
+          "default": 16.0,
+          "wideband": 16.0,
+          "narrowband": 16.0
+        },
+        "-20": {
+          "default": 16.0,
+          "wideband": 16.0,
+          "narrowband": 16.0
+        },
+        "-10": {
+          "default": 16.0,
+          "wideband": 16.0,
+          "narrowband": 16.0
+        },
+        "-3": {
+          "default": 15.0,
+          "wideband": 15.0,
+          "narrowband": 13.0
+        },
+        "full": 16
+      },
+      "B2_1024": {
+        "machine": {
+          "default": 16.0,
+          "wideband": 16.0,
+          "narrowband": 16.0
+        },
+        "-20": {
+          "default": 16.0,
+          "wideband": 16.0,
+          "narrowband": 16.0
+        },
+        "-10": {
+          "default": 16.0,
+          "wideband": 16.0,
+          "narrowband": 16.0
+        },
+        "-3": {
+          "default": 16.0,
+          "wideband": 16.0,
+          "narrowband": 16.0
+        },
+        "full": 16
+      },
+      "B3": {
+        "machine": {
+          "default": 8.0,
+          "wideband": 8.0,
+          "narrowband": 8.0
+        },
+        "-20": {
+          "default": 8.0,
+          "wideband": 8.0,
+          "narrowband": 8.0
+        },
+        "-10": {
+          "default": 8.0,
+          "wideband": 8.0,
+          "narrowband": 8.0
+        },
+        "-3": {
+          "default": 8.0,
+          "wideband": 8.0,
+          "narrowband": 8.0
+        },
+        "full": 8
+      },
+      "B4_256": {
+        "machine": {
+          "default": 128.0,
+          "wideband": 128.0,
+          "narrowband": 128.0
+        },
+        "-20": {
+          "default": 128.0,
+          "wideband": 128.0,
+          "narrowband": 128.0
+        },
+        "-10": {
+          "default": 108.0,
+          "wideband": 108.0,
+          "narrowband": 107.0
+        },
+        "-3": {
+          "default": 39.0,
+          "wideband": 38.0,
+          "narrowband": 34.0
+        },
+        "full": 128
+      },
+      "B4_1024": {
+        "machine": {
+          "default": 128.0,
+          "wideband": 128.0,
+          "narrowband": 128.0
+        },
+        "-20": {
+          "default": 128.0,
+          "wideband": 128.0,
+          "narrowband": 128.0
+        },
+        "-10": {
+          "default": 128.0,
+          "wideband": 128.0,
+          "narrowband": 128.0
+        },
+        "-3": {
+          "default": 74.0,
+          "wideband": 74.0,
+          "narrowband": 70.0
+        },
+        "full": 128
+      }
+    },
+    "P2 B1 XJ rank (tau 0 dB) ~ Slepian 6/9/14 for L 8/16/32 + 1 per narrowband": {
+      "L_sweep_wideband": {
+        "8": {
+          "median": 6.0,
+          "min": 6,
+          "max": 6
+        },
+        "16": {
+          "median": 9.0,
+          "min": 9,
+          "max": 9
+        },
+        "32": {
+          "median": 14.0,
+          "min": 14,
+          "max": 14
+        }
+      },
+      "default": {
+        "median": 9.0,
+        "min": 9,
+        "max": 9
+      },
+      "narrowband": {
+        "median": 1.0,
+        "min": 1,
+        "max": 1
+      }
+    },
+    "P3 B1/B2 X rank at +3 dB <= XJ rank, drops more for small K_b": {
+      "B1": {
+        "default": {
+          "X+3": 9.0,
+          "XJ0": 9.0
+        },
+        "wideband": {
+          "X+3": 9.0,
+          "XJ0": 9.0
+        },
+        "narrowband": {
+          "X+3": 1.0,
+          "XJ0": 1.0
+        }
+      },
+      "B2_1024": {
+        "default": {
+          "X+3": 9.0,
+          "XJ0": 9.0
+        },
+        "wideband": {
+          "X+3": 9.0,
+          "XJ0": 9.0
+        },
+        "narrowband": {
+          "X+3": 1.0,
+          "XJ0": 1.0
+        }
+      },
+      "B2_256": {
+        "default": {
+          "X+3": 9.0,
+          "XJ0": 9.0
+        },
+        "wideband": {
+          "X+3": 9.0,
+          "XJ0": 9.0
+        },
+        "narrowband": {
+          "X+3": 1.0,
+          "XJ0": 1.0
+        }
+      }
+    },
+    "P4 B3 ~ number of jammers; B4 ~ r at 1024, below at 256": {
+      "B3": {
+        "default": {
+          "+0": 3.0,
+          "+3": 3.0
+        },
+        "wideband": {
+          "+0": 3.0,
+          "+3": 2.0
+        },
+        "narrowband": {
+          "+0": 2.0,
+          "+3": 1.0
+        }
+      },
+      "B4_1024": {
+        "default": {
+          "+0": 11.0,
+          "+3": 10.0
+        },
+        "wideband": {
+          "+0": 10.0,
+          "+3": 10.0
+        },
+        "narrowband": {
+          "+0": 2.0,
+          "+3": 1.0
+        }
+      },
+      "B4_256": {
+        "default": {
+          "+0": 11.0,
+          "+3": 10.0
+        },
+        "wideband": {
+          "+0": 10.0,
+          "+3": 9.0
+        },
+        "narrowband": {
+          "+0": 1.0,
+          "+3": 1.0
+        }
+      }
+    },
+    "P5 B5 at 0 dB ~ XJ block rank, genuinely low rank": {
+      "default": {
+        "B5_X_0": 10.0,
+        "B5_XJ_0": 10.0,
+        "B1_XJ_0": 9.0
+      },
+      "wideband": {
+        "B5_X_0": 10.0,
+        "B5_XJ_0": 10.0,
+        "B1_XJ_0": 9.0
+      },
+      "narrowband": {
+        "B5_X_0": 1.0,
+        "B5_XJ_0": 1.0,
+        "B1_XJ_0": 1.0
+      }
+    },
+    "P6 best gain at noise tolerance": [
+      {
+        "block": "B1",
+        "scenario": "default",
+        "tau": "0dB",
+        "rank_X_median": 10.0,
+        "rank_XJ_median": 9.0,
+        "full": 16,
+        "storage_ratio": 0.6275,
+        "matvec_gain": 1.5936254980079683
+      },
+      {
+        "block": "B1",
+        "scenario": "wideband",
+        "tau": "0dB",
+        "rank_X_median": 10.0,
+        "rank_XJ_median": 9.0,
+        "full": 16,
+        "storage_ratio": 0.6275,
+        "matvec_gain": 1.5936254980079683
+      },
+      {
+        "block": "B1",
+        "scenario": "narrowband",
+        "tau": "0dB",
+        "rank_X_median": 1.0,
+        "rank_XJ_median": 1.0,
+        "full": 16,
+        "storage_ratio": 0.06275,
+        "matvec_gain": 15.936254980079681
+      },
+      {
+        "block": "B2_256",
+        "scenario": "default",
+        "tau": "0dB",
+        "rank_X_median": 9.0,
+        "rank_XJ_median": 9.0,
+        "full": 16,
+        "storage_ratio": 0.59765625,
+        "matvec_gain": 1.673202614379085
+      },
+      {
+        "block": "B2_256",
+        "scenario": "wideband",
+        "tau": "0dB",
+        "rank_X_median": 9.0,
+        "rank_XJ_median": 9.0,
+        "full": 16,
+        "storage_ratio": 0.59765625,
+        "matvec_gain": 1.673202614379085
+      },
+      {
+        "block": "B2_256",
+        "scenario": "narrowband",
+        "tau": "0dB",
+        "rank_X_median": 1.0,
+        "rank_XJ_median": 1.0,
+        "full": 16,
+        "storage_ratio": 0.06640625,
+        "matvec_gain": 15.058823529411764
+      },
+      {
+        "block": "B2_1024",
+        "scenario": "default",
+        "tau": "0dB",
+        "rank_X_median": 10.0,
+        "rank_XJ_median": 9.0,
+        "full": 16,
+        "storage_ratio": 0.634765625,
+        "matvec_gain": 1.5753846153846154
+      },
+      {
+        "block": "B2_1024",
+        "scenario": "wideband",
+        "tau": "0dB",
+        "rank_X_median": 10.0,
+        "rank_XJ_median": 9.0,
+        "full": 16,
+        "storage_ratio": 0.634765625,
+        "matvec_gain": 1.5753846153846154
+      },
+      {
+        "block": "B2_1024",
+        "scenario": "narrowband",
+        "tau": "0dB",
+        "rank_X_median": 1.0,
+        "rank_XJ_median": 1.0,
+        "full": 16,
+        "storage_ratio": 0.0634765625,
+        "matvec_gain": 15.753846153846155
+      },
+      {
+        "block": "B3",
+        "scenario": "default",
+        "tau": "0dB",
+        "rank_X_median": 3.0,
+        "rank_XJ_median": 3.0,
+        "full": 8,
+        "storage_ratio": 0.37575,
+        "matvec_gain": 2.6613439787092483
+      },
+      {
+        "block": "B3",
+        "scenario": "wideband",
+        "tau": "0dB",
+        "rank_X_median": 3.0,
+        "rank_XJ_median": 2.0,
+        "full": 8,
+        "storage_ratio": 0.37575,
+        "matvec_gain": 2.6613439787092483
+      },
+      {
+        "block": "B3",
+        "scenario": "narrowband",
+        "tau": "0dB",
+        "rank_X_median": 2.0,
+        "rank_XJ_median": 1.0,
+        "full": 8,
+        "storage_ratio": 0.2505,
+        "matvec_gain": 3.992015968063872
+      },
+      {
+        "block": "B4_256",
+        "scenario": "default",
+        "tau": "0dB",
+        "rank_X_median": 11.0,
+        "rank_XJ_median": 10.0,
+        "full": 128,
+        "storage_ratio": 0.12890625,
+        "matvec_gain": 7.757575757575758
+      },
+      {
+        "block": "B4_256",
+        "scenario": "wideband",
+        "tau": "0dB",
+        "rank_X_median": 10.0,
+        "rank_XJ_median": 9.0,
+        "full": 128,
+        "storage_ratio": 0.1171875,
+        "matvec_gain": 8.533333333333333
+      },
+      {
+        "block": "B4_256",
+        "scenario": "narrowband",
+        "tau": "0dB",
+        "rank_X_median": 1.0,
+        "rank_XJ_median": 1.0,
+        "full": 128,
+        "storage_ratio": 0.01171875,
+        "matvec_gain": 85.33333333333333
+      },
+      {
+        "block": "B4_1024",
+        "scenario": "default",
+        "tau": "0dB",
+        "rank_X_median": 11.0,
+        "rank_XJ_median": 11.0,
+        "full": 128,
+        "storage_ratio": 0.0966796875,
+        "matvec_gain": 10.343434343434344
+      },
+      {
+        "block": "B4_1024",
+        "scenario": "wideband",
+        "tau": "0dB",
+        "rank_X_median": 10.0,
+        "rank_XJ_median": 10.0,
+        "full": 128,
+        "storage_ratio": 0.087890625,
+        "matvec_gain": 11.377777777777778
+      },
+      {
+        "block": "B4_1024",
+        "scenario": "narrowband",
+        "tau": "0dB",
+        "rank_X_median": 2.0,
+        "rank_XJ_median": 1.0,
+        "full": 128,
+        "storage_ratio": 0.017578125,
+        "matvec_gain": 56.888888888888886
+      },
+      {
+        "block": "B5",
+        "scenario": "default",
+        "tau": "0dB",
+        "rank_X_median": 10.0,
+        "rank_XJ_median": 10.0,
+        "full": 16,
+        "storage_ratio": 1.25,
+        "matvec_gain": 0.8
+      },
+      {
+        "block": "B5",
+        "scenario": "wideband",
+        "tau": "0dB",
+        "rank_X_median": 10.0,
+        "rank_XJ_median": 10.0,
+        "full": 16,
+        "storage_ratio": 1.25,
+        "matvec_gain": 0.8
+      },
+      {
+        "block": "B5",
+        "scenario": "narrowband",
+        "tau": "0dB",
+        "rank_X_median": 1.0,
+        "rank_XJ_median": 1.0,
+        "full": 16,
+        "storage_ratio": 0.125,
+        "matvec_gain": 8.0
+      }
+    ]
+  },
+  "settings": {
+    "seeds": 20,
+    "K": 4000,
+    "scenarios": [
+      "default",
+      "wideband",
+      "narrowband"
+    ]
+  },
+  "provenance": {
+    "git_commit": "477df85ed8f07c4de5c9f61fe91a1c98a25ab880",
+    "git_dirty": false,
+    "created_utc": "2026-12-10T19:03:59Z",
+    "sim_version": "0.2.0"
+  }
+}
