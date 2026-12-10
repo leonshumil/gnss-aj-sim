@@ -314,6 +314,20 @@ def summarize_gps15(d: dict) -> dict:
     out["criterion"] = ("margin works if, for every GPS SNR and K: detection rate >= r_true's - 0.02 and "
                         "<= 1% false counts with jammers off")
     out["margins_that_work_for_all"] = works
+    b15 = out["by_snr"][f"{GPS15_SNRS[1]:g}"]
+    m2 = b15[f"K{K_GRID[1]}"]["m2"]
+    cost = {f"m{m:g}": round(b15[f"K{K_GRID[0]}"][f"m{m:g}"]["mean_residual_db"]
+                             - b15[f"K{K_GRID[0]}"]["r_true"]["mean_residual_db"], 2) for m in GPS15_MARGINS}
+    bound15 = b15["gps_bound_db"]
+    out["answer"] = (
+        f"No margin below the GPS bound works: at GPS {GPS15_SNRS[1]:g} dB the bound is {bound15:.2f} dB, and m = 2 "
+        f"counts the satellite in {m2['jammer_off_false_count_rate']:.0%} of jammer-off runs at K = {K_GRID[1]} "
+        f"(GPS loss {m2['mean_gps_loss_db']:.2f} dB with jammers). Margins {works} work for both SNRs here, "
+        f"because they exceed that bound. So the margin is set by the strongest GPS assumed: "
+        f"m = gps_bound_db(SNR_max) + buffer. The price is more undercounts of weak jammer components "
+        f"(residual vs r_true at K = {K_GRID[0]}: {cost} dB) with no detection change in these scenarios. "
+        f"m = 3 dB sits only {3 - bound15:.2f} dB above the -15 dB bound (the K -> inf limit), and below it with a "
+        f"2 MHz front end (3.09 dB), so ~3.5 dB is the safer single choice if SNR_max = -15 dB.")
     out["r_true_detection_reference_snr_minus20"] = {f"K{K}": v for K, v in ref.items()}
     return out
 
