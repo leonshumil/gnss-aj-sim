@@ -14,6 +14,7 @@ from scipy.optimize import brentq
 from scipy.signal.windows import dpss
 
 from sim import Config, simulate
+from sim.metrics import detect
 from sim.signals import CHIP_RATE, db2amp
 from sim.provenance import footer, png_metadata, stamp
 
@@ -178,3 +179,37 @@ def parse_args(argv: list[str] | None = None, description: str = "") -> argparse
     if args.quick:
         args.seeds = SEEDS_QUICK
     return args
+
+
+# ---------- grading every rank at once ----------
+
+def grade_all_r(out: dict, U: np.ndarray) -> dict:
+    """Grades of projecting out U[:, :r] for every r = 0..N, from one full left basis U (N x N, descending).
+
+    Same numbers as sim.metrics residual_jnr_db / gps_loss_db / detect on project(X, U[:, :r]), computed at once:
+    U is a full orthonormal basis, so the energy left after removing r directions is the tail sum of the row
+    energies of U^H A, and row 0 of the projected X is X[0] minus a cumulative sum.
+    Returns residual_db, gps_loss_db (NaN without jammers / GPS), detected, peak_ratio: arrays of length N + 1.
+    """
+    X, XJ, XG, cfg = out["X"], out["XJ"], out["XG"], out["meta"]["cfg"]
+    N = X.shape[0]
+    assert U.shape == (N, N), "grade_all_r needs the full N x N basis"
+
+    def left_db(A: np.ndarray, norm: float) -> np.ndarray:
+        e = np.sum(np.abs(U.conj().T @ A) ** 2, axis=1)
+        with np.errstate(divide="ignore"):
+            return 10 * np.log10(np.r_[np.cumsum(e[::-1])[::-1], 0.0] / norm)
+
+    nan = np.full(N + 1, np.nan)
+    residual = left_db(XJ, XJ.size) if np.any(XJ) else nan
+    gps_loss = left_db(XG, np.linalg.norm(XG) ** 2) if np.any(XG) else nan
+    detected, peak = np.zeros(N + 1, bool), nan.copy()
+    if cfg.gps:
+        g = cfg.gps[0]
+        n1 = int(round(cfg.fs * 1e-3))
+        P = U.conj().T @ X[:, :n1]
+        Y = X[0, :n1] - np.vstack([np.zeros(n1), np.cumsum(U[0, :, None] * P, axis=0)])
+        for r, y in enumerate(Y):
+            d = detect(y, g.prn, cfg.fs, g.doppler_hz, out["meta"]["code_delay"][g.prn])
+            detected[r], peak[r] = d["detected"], d["peak_ratio"]
+    return {"residual_db": residual, "gps_loss_db": gps_loss, "detected": detected, "peak_ratio": peak}

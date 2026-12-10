@@ -80,3 +80,23 @@ def test_gps_spikes_match_xg(frontend_bw_hz):
     cfg = replace(default_config(), jammers=[], frontend_bw_hz=frontend_bw_hz)
     meas = np.mean([svals(run(cfg, seed)["XG"])[:3] ** 2 / cfg.K for seed in range(3)], axis=0)
     np.testing.assert_allclose(gps_spikes(cfg)[:3], meas, rtol=0.05)
+
+
+def test_grade_all_r_matches_sim_metrics():
+    """grade_all_r equals sim.metrics on project(X, U_r) for several r (default scenario, seed 0)."""
+    from sim import metrics
+    from sim.truth import qr_svd
+    from analysis.common import grade_all_r
+    cfg = default_config()
+    out = run(cfg, 0)
+    U, _ = qr_svd(out["X"])
+    gr = grade_all_r(out, U)
+    g = cfg.gps[0]
+    for r in (1, 5, 11, 12, 20):
+        Ur = U[:, :r]
+        assert gr["residual_db"][r] == pytest.approx(metrics.residual_jnr_db(out["XJ"], Ur), abs=1e-8)
+        assert gr["gps_loss_db"][r] == pytest.approx(metrics.gps_loss_db(out["XG"], Ur), abs=1e-8)
+        d = metrics.detect(metrics.project(out["X"], Ur)[0], g.prn, cfg.fs, g.doppler_hz,
+                           out["meta"]["code_delay"][g.prn])
+        assert gr["detected"][r] == d["detected"]
+        assert gr["peak_ratio"][r] == pytest.approx(d["peak_ratio"], rel=1e-9)
