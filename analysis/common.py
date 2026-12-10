@@ -169,9 +169,12 @@ def cache(name: str, fn: Callable[[], dict], replot: bool) -> dict:
     return data
 
 
-def parse_args(argv: list[str] | None = None, description: str = "") -> argparse.Namespace:
-    """--seeds N (default 20), --quick (3 seeds), --replot (redraw from cache); .seeds is the count to use."""
+def parse_args(argv: list[str] | None = None, description: str = "", commands: tuple[str, ...] = ()) -> argparse.Namespace:
+    """--seeds N (default 20), --quick (3 seeds), --replot (redraw from cache); .seeds is the count to use.
+    With commands, an optional first positional .cmd picks one of them (None if absent)."""
     p = argparse.ArgumentParser(description=description)
+    if commands:
+        p.add_argument("cmd", nargs="?", choices=commands, help="subcommand")
     p.add_argument("--seeds", type=int, default=SEEDS_DEFAULT, help="seeds per scenario (default 20)")
     p.add_argument("--quick", action="store_true", help=f"{SEEDS_QUICK} seeds, for a fast check")
     p.add_argument("--replot", action="store_true", help="redraw figures from analysis/results without simulating")
@@ -213,3 +216,22 @@ def grade_all_r(out: dict, U: np.ndarray) -> dict:
             d = detect(y, g.prn, cfg.fs, g.doppler_hz, out["meta"]["code_delay"][g.prn])
             detected[r], peak[r] = d["detected"], d["peak_ratio"]
     return {"residual_db": residual, "gps_loss_db": gps_loss, "detected": detected, "peak_ratio": peak}
+
+
+# ---------- randomized SVD ----------
+
+def rsvd(X: np.ndarray, k: int, p: int, q: int, rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:
+    """Randomized SVD (Halko-Martinsson-Tropp): top-k left singular vectors (N x k) and values of X.
+
+    Complex Gaussian Omega (K x (k+p)), Y = X Omega, q power iterations with QR re-orthonormalization at every
+    step (Q <- qr(X qr(X^H Q))), then B = Q^H X and svd(B). Error of direction j ~ (s_{k+p+1} / s_j)^(2q+1).
+    """
+    N, K = X.shape
+    ell = min(k + p, N)
+    omega = (rng.standard_normal((K, ell)) + 1j * rng.standard_normal((K, ell))) / np.sqrt(2)
+    Q, _ = np.linalg.qr(X @ omega)
+    for _ in range(q):
+        Z, _ = np.linalg.qr(X.conj().T @ Q)
+        Q, _ = np.linalg.qr(X @ Z)
+    Ub, s, _ = np.linalg.svd(Q.conj().T @ X, full_matrices=False)
+    return (Q @ Ub)[:, :k], s[:k]

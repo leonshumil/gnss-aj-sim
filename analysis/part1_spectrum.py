@@ -1,6 +1,7 @@
 """P1-02 fig1_spectrum: singular-value spectrum of X vs Marchenko-Pastur edge and predicted spikes.
 
-Run from the repo root: python -m analysis.part1_spectrum [--seeds 20 | --quick] [--replot]
+Run from the repo root: python -m analysis.part1_spectrum [gap] [--seeds 20 | --quick] [--replot]
+(`gap` runs P1-04, see analysis/part1_gaps.py)
 """
 import json
 import sys
@@ -166,7 +167,11 @@ def plot(data: dict, summary: dict) -> list[Path]:
 
 
 def main(argv=None) -> None:
-    args = parse_args(argv, description=__doc__)
+    args = parse_args(argv, description=__doc__, commands=("gap",))
+    if args.cmd == "gap":
+        from analysis import part1_gaps
+        part1_gaps.main(args)
+        return
     data = cache("spectrum", lambda: compute(args.seeds), args.replot)
     summary = summarize(data)
     RESULTS.mkdir(parents=True, exist_ok=True)
