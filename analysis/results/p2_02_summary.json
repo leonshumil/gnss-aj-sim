@@ -649,9 +649,9 @@
     "residual_rsvd_db": -24.748014756580766
   },
   "provenance": {
-    "git_commit": "a9dd98edcc8e1f39bb07eb48fa0c25812e4dc97e",
+    "git_commit": "d11577475ee951a6ebde4b19b031004354938284",
     "git_dirty": false,
-    "created_utc": "2026-12-10T17:21:53Z",
+    "created_utc": "2026-12-10T17:51:49Z",
     "sim_version": "0.2.0"
   }
 }
