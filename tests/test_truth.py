@@ -3,8 +3,11 @@ import time
 from dataclasses import replace
 
 import numpy as np
+from scipy.linalg import subspace_angles
 
-from sim import Jammer, default_config, metrics, simulate
+from sim import Jammer, build_X, default_config, metrics, simulate
+from sim.build import streams
+from sim.truth import gram_svd, true_subspace
 
 
 def test_parts_sum_and_reproducible():
@@ -78,3 +81,39 @@ def test_spatial_response_nulls_jammer():
     print(f"\nbeam at 30 deg: {before[i30]:.1f} dB before, {after[i30]:.1f} dB after projection")
     assert abs(angles[np.argmax(before)] - 30) < 1
     assert before[i30] > 55 and after[i30] < 5
+
+
+def jammer_matrix(cfg) -> np.ndarray:
+    """Noise-free XJ of cfg."""
+    return build_X(streams(cfg)[0], cfg.L)
+
+
+def test_true_subspace_qr_matches_full_svd():
+    # Two backward-stable methods agree only to ~eps * sigma_1 / gap (gap at the cutoff); 1e-12 is below that
+    # floor here (~2e-12), so the bound itself is the test. Gram eigh shown for contrast (kappa squared).
+    print(f"\n{'seed':>4} {'r':>3} {'QR vs SVD':>10} {'bound':>8} {'Gram vs SVD':>12}")
+    for seed in range(10):
+        cfg = replace(default_config(), seed=seed)
+        XJ = jammer_matrix(cfg)
+        U0, s0, _ = np.linalg.svd(XJ, full_matrices=False)
+        keep = s0 ** 2 > cfg.K
+        r = int(keep.sum())
+        U = true_subspace(XJ, cfg.K)
+        Ug, sg = gram_svd(XJ)
+        assert U.shape[1] == r == int((sg ** 2 > cfg.K).sum())  # r_true unchanged vs SVD and vs the old Gram route
+        angle = subspace_angles(U0[:, keep], U).max()
+        bound = 10 * np.finfo(float).eps * s0[0] / (s0[r - 1] - s0[r])
+        gram = subspace_angles(U0[:, keep], Ug[:, :r]).max()
+        print(f"{seed:>4} {r:>3} {angle:>10.1e} {bound:>8.1e} {gram:>12.1e}")
+        assert angle <= bound
+
+
+def test_true_subspace_qr_fast_at_large_K():
+    cfg = replace(default_config(), K=100_000)
+    XJ = jammer_matrix(cfg)
+    t = time.perf_counter()
+    U = true_subspace(XJ, cfg.K)
+    dt = time.perf_counter() - t
+    r_gram = int((gram_svd(XJ)[1] ** 2 > cfg.K).sum())
+    print(f"\nK = 100000: true_subspace {dt:.2f} s, r_true = {U.shape[1]} (Gram route {r_gram})")
+    assert dt < 2 and U.shape[1] == r_gram
