@@ -2559,15 +2559,15 @@
       3.5,
       4.0
     ],
-    "answer": "No margin below the GPS bound works: at GPS -15 dB the bound is 2.92 dB, and m = 2 counts the satellite in 100% of jammer-off runs at K = 20000 (GPS loss -1.53 dB with jammers). Margins [3.0, 3.5, 4.0] work for both SNRs here, because they exceed that bound. So the margin is set by the strongest GPS assumed: m = gps_bound_db(SNR_max) + buffer. The price is more undercounts of weak jammer components (residual vs r_true at K = 4000: {'m2': 0.1, 'm3': 1.32, 'm3.5': 1.32, 'm4': 1.83} dB) with no detection change in these scenarios. m = 3 dB sits only 0.08 dB above the -15 dB bound (the K -> inf limit), and below it with a 2 MHz front end (3.09 dB), so ~3.5 dB is the safer single choice if SNR_max = -15 dB.",
+    "answer": "No margin below the GPS bound works: at GPS -15 dB the bound is 2.92 dB, and m = 2 counts the satellite in 100% of jammer-off runs at K = 20000 (GPS loss -1.53 dB with jammers). Margins [3.0, 3.5, 4.0] work for both SNRs here, because they exceed that bound. So the margin is set by the strongest GPS assumed: m = gps_bound_db(SNR_max) + buffer. The price is more undercounts of weak jammer components (residual vs r_true at K = 4000: {'m2': 0.1, 'm3': 1.32, 'm3.5': 1.32, 'm4': 1.83} dB); detection is at most 0.008 below r_true's. m = 3 dB sits only 0.08 dB above the -15 dB bound (the K -> inf limit), and below it with a 2 MHz front end (3.09 dB), so ~3.5 dB is the safer single choice if SNR_max = -15 dB.",
     "r_true_detection_reference_snr_minus20": {
       "K4000": 0.8916666666666667,
       "K20000": 0.8916666666666667
     },
     "provenance": {
-      "git_commit": "222a1d35a7866eafcf151833d649e83187459ed2",
-      "git_dirty": false,
-      "created_utc": "2026-12-10T14:09:40Z",
+      "git_commit": "1012187501f0efab74c9d2e8e53e92ce5f54e9b2",
+      "git_dirty": true,
+      "created_utc": "2026-12-10T14:10:11Z",
       "sim_version": "0.2.0"
     }
   }
