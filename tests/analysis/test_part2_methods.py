@@ -1,9 +1,11 @@
 """p2_01: the five find_U methods and project, on the default scenario, seed 0."""
+from pathlib import Path
+
 import numpy as np
 import pytest
 
 from analysis.common import run
-from analysis.methods import METHODS, find_U, project
+from analysis.methods import METHODS, find_U, find_U_ranked, project
 from analysis.part1_rank_rule import estimate_rank
 from sim import default_config, metrics
 from sim.truth import qr_svd
@@ -65,3 +67,51 @@ def test_krylov_too_big(case):
     with pytest.raises(ValueError):
         find_U(X, r, "krylov", p=40, q=2)
     find_U(X, r, "krylov", p=10, q=2)          # 21 x 3 = 63 <= 128 is fine
+
+
+# ---------- p2_04b: real single precision, unchanged results, rank and U from one factorization ----------
+
+def test_svd_complex64_is_real_single_precision():
+    """X = U diag(s) V^H, s from 1 to 1e-4. svd on complex64 X must show single-precision error in the weakest kept
+    direction (> 1e-5 rad; measured ~6e-5). The reference is the SVD of the ROUNDED data in complex128, so data
+    rounding is excluded: a hidden upcast to complex128 (old numpy.linalg code) gives ~1e-7."""
+    rng = np.random.default_rng(0)
+    N, K = 64, 1000
+
+    def orth(n, k):
+        return np.linalg.qr(rng.standard_normal((n, k)) + 1j * rng.standard_normal((n, k)))[0]
+
+    X64 = ((orth(N, N) * np.logspace(0, -4, N)) @ orth(K, N).conj().T).astype(np.complex64)
+    r = N - 1
+    U_ref = np.linalg.svd(X64.astype(np.complex128), full_matrices=False)[0][:, :r]
+    U = find_U(X64, r, "svd")[0]
+    assert U.dtype == np.complex64
+    assert metrics.max_angle(U.astype(np.complex128), U_ref) > 1e-5
+
+
+U_SAVED = Path(__file__).parent / "data" / "p2_04b_U_seed0.npz"
+SAVED_CELLS = {"svd": ("svd", {}), "evd": ("evd", {}), "rrqr": ("rrqr", {}),
+               **{f"rsvd_q{q}": ("rsvd", {"p": 10, "q": q, "seed": 0}) for q in range(5)},
+               **{f"krylov_q{q}": ("krylov", {"p": 10, "q": q, "seed": 0}) for q in (1, 2, 3)},
+               "krylov_q2_hqr": ("krylov", {"p": 10, "q": 2, "seed": 0, "half_qr": True})}
+
+
+@pytest.mark.parametrize("label", list(SAVED_CELLS))
+def test_same_U_as_before_p2_04b(case, label):
+    """The p2_04b edits change no math: angle to U saved from the old code (default seed 0, complex128) < 1e-10."""
+    X, r = case
+    with np.load(U_SAVED) as f:
+        assert int(f["r"]) == r
+        U_old = f[label]
+    method, opts = SAVED_CELLS[label]
+    assert metrics.max_angle(find_U(X, r, method, **opts)[0], U_old) < 1e-10
+
+
+@pytest.mark.parametrize("method", ["svd", "evd"])
+def test_find_U_ranked_matches_estimate_rank(method):
+    cfg = default_config()
+    for seed in range(5):
+        X = run(cfg, seed)["X"]
+        r, U, info = find_U_ranked(X, method, cfg_like=cfg)
+        assert r == estimate_rank(X, cfg), (method, seed)
+        assert U.shape == (X.shape[0], r) and info["method"] == method
