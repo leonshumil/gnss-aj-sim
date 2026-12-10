@@ -104,146 +104,146 @@
         "rsvd_q0": {
           "detection_rate": 0.05,
           "residual_db": {
-            "median": -1.130524931972616,
-            "min": -2.306660661558364,
-            "max": 0.0783838034900442
+            "median": -1.130524931972677,
+            "min": -2.3066606615582868,
+            "max": 0.07838380349006596
           },
-          "dres_db_median": 24.302542819393736,
-          "dres_db_max": 25.766291381256373,
-          "dres_db_min": 23.19343136215521,
+          "dres_db_median": 24.302542819393764,
+          "dres_db_max": 25.766291381256394,
+          "dres_db_min": 23.19343136215508,
           "n_dres_gt_0p5": 20,
-          "gps_loss_db_median": -0.10927443826292671,
-          "angle_rad_median": 0.9980625701281896,
-          "angle_rad_max": 1.1972361587751628,
+          "gps_loss_db_median": -0.10927443826292746,
+          "angle_rad_median": 0.9980625701281898,
+          "angle_rad_max": 1.1972361587751625,
           "passes": 2,
           "matvecs_median": 42.0,
-          "peak_median": 10.58831017044088
+          "peak_median": 10.588310170437312
         },
         "rsvd_q1": {
           "detection_rate": 1.0,
           "residual_db": {
-            "median": -22.009513855502043,
-            "min": -23.566411477922216,
-            "max": -20.377308392936108
+            "median": -22.00951385550168,
+            "min": -23.566411477922596,
+            "max": -20.37730839293626
           },
-          "dres_db_median": 3.403829132450003,
-          "dres_db_max": 5.337059348458723,
-          "dres_db_min": 2.036625142278506,
+          "dres_db_median": 3.4038291324507792,
+          "dres_db_max": 5.337059348458919,
+          "dres_db_min": 2.036625142278126,
           "n_dres_gt_0p5": 20,
-          "gps_loss_db_median": -0.08309252609645826,
-          "angle_rad_median": 0.41577769157827627,
-          "angle_rad_max": 0.6133762762660825,
+          "gps_loss_db_median": -0.08309252609645851,
+          "angle_rad_median": 0.41577769157827227,
+          "angle_rad_max": 0.6133762762660755,
           "passes": 4,
           "matvecs_median": 84.0,
-          "peak_median": 28.858637085304522
+          "peak_median": 28.85863708529782
         },
         "rsvd_q2": {
           "detection_rate": 0.95,
           "residual_db": {
-            "median": -24.968582469764314,
-            "min": -25.79673852919551,
-            "max": -24.278199173724207
+            "median": -24.96858246976457,
+            "min": -25.796738529194997,
+            "max": -24.278199173723625
           },
-          "dres_db_median": 0.5275037212906213,
-          "dres_db_max": 1.069757076386093,
-          "dres_db_min": 0.22048429097086242,
+          "dres_db_median": 0.5275037212896194,
+          "dres_db_max": 1.0697570763862103,
+          "dres_db_min": 0.2204842909705782,
           "n_dres_gt_0p5": 12,
           "gps_loss_db_median": -0.07611136829014664,
-          "angle_rad_median": 0.13194829406538608,
-          "angle_rad_max": 0.2058183920474289,
+          "angle_rad_median": 0.13194829406538366,
+          "angle_rad_max": 0.20581839204742167,
           "passes": 6,
           "matvecs_median": 126.0,
-          "peak_median": 28.464735235345486
+          "peak_median": 28.464735235350325
         },
         "rsvd_q3": {
           "detection_rate": 0.95,
           "residual_db": {
-            "median": -25.5220646732103,
-            "min": -26.248183108566984,
-            "max": -24.676745518181086
+            "median": -25.522064673211453,
+            "min": -26.24818310856682,
+            "max": -24.676745518180784
           },
-          "dres_db_median": 0.06240035603276084,
-          "dres_db_max": 0.11243428447186687,
-          "dres_db_min": 0.019308955014437856,
+          "dres_db_median": 0.06240035603266314,
+          "dres_db_max": 0.11243428447194859,
+          "dres_db_min": 0.01930895501609342,
           "n_dres_gt_0p5": 0,
-          "gps_loss_db_median": -0.07527102111028036,
-          "angle_rad_median": 0.042294236560315016,
-          "angle_rad_max": 0.06470819026087242,
+          "gps_loss_db_median": -0.07527102111027864,
+          "angle_rad_median": 0.042294236560321385,
+          "angle_rad_max": 0.06470819026086394,
           "passes": 8,
           "matvecs_median": 168.0,
-          "peak_median": 28.36196821977299
+          "peak_median": 28.361968219755205
         },
         "rsvd_q4": {
           "detection_rate": 0.95,
           "residual_db": {
-            "median": -25.593543758458868,
-            "min": -26.291858590803297,
-            "max": -24.70969120262341
+            "median": -25.593543758459937,
+            "min": -26.2918585908036,
+            "max": -24.709691202624953
           },
-          "dres_db_median": 0.00692020616829403,
-          "dres_db_max": 0.02561402869987006,
-          "dres_db_min": -0.002520591502499059,
+          "dres_db_median": 0.006920206168295806,
+          "dres_db_max": 0.025614028699745717,
+          "dres_db_min": -0.002520591503611058,
           "n_dres_gt_0p5": 0,
-          "gps_loss_db_median": -0.07523387736772491,
-          "angle_rad_median": 0.013741321324877086,
-          "angle_rad_max": 0.020859999579616064,
+          "gps_loss_db_median": -0.0752338773677276,
+          "angle_rad_median": 0.013741321324888872,
+          "angle_rad_max": 0.020859999579622646,
           "passes": 10,
           "matvecs_median": 210.0,
-          "peak_median": 28.33216787453732
+          "peak_median": 28.332167874569976
         },
         "krylov_q1": {
           "detection_rate": 0.95,
           "residual_db": {
-            "median": -25.27797195741151,
-            "min": -26.001594929765552,
-            "max": -24.468039578992236
+            "median": -25.27797195718684,
+            "min": -26.00159492967345,
+            "max": -24.46803957825164
           },
-          "dres_db_median": 0.2554491381295563,
-          "dres_db_max": 0.6185696618183272,
-          "dres_db_min": 0.11315911004959744,
+          "dres_db_median": 0.25544913811559766,
+          "dres_db_max": 0.6185696617241803,
+          "dres_db_min": 0.11315910992665223,
           "n_dres_gt_0p5": 2,
-          "gps_loss_db_median": -0.07577853964268913,
-          "angle_rad_median": 0.09258728601405931,
-          "angle_rad_max": 0.15403955183191945,
+          "gps_loss_db_median": -0.07577853964272052,
+          "angle_rad_median": 0.09258728601341397,
+          "angle_rad_max": 0.1540395518292318,
           "passes": 4,
           "matvecs_median": 105.0,
-          "peak_median": 28.31716820006234
+          "peak_median": 28.317168198303676
         },
         "krylov_q2": {
           "detection_rate": 0.95,
           "residual_db": {
-            "median": -25.5995577497819,
-            "min": -26.29499584311519,
-            "max": -24.708716809645104
+            "median": -25.599557749792513,
+            "min": -26.29499584301703,
+            "max": -24.708716808869692
           },
-          "dres_db_median": 0.0013764561143272402,
-          "dres_db_max": 0.007929417059518329,
-          "dres_db_min": -0.0014333377379465162,
+          "dres_db_median": 0.0013764560280673521,
+          "dres_db_max": 0.007929416980161363,
+          "dres_db_min": -0.0014333378562021437,
           "n_dres_gt_0p5": 0,
-          "gps_loss_db_median": -0.07523404035962081,
-          "angle_rad_median": 0.004607320070636668,
-          "angle_rad_max": 0.008537313624930295,
+          "gps_loss_db_median": -0.07523404035959896,
+          "angle_rad_median": 0.0046073200708836495,
+          "angle_rad_max": 0.008537313624242841,
           "passes": 6,
           "matvecs_median": 168.0,
-          "peak_median": 28.316324999839836
+          "peak_median": 28.316324998117807
         },
         "krylov_q3": {
           "detection_rate": 0.95,
           "residual_db": {
-            "median": -25.59821562644632,
-            "min": -26.295634955028948,
-            "max": -24.708178893627277
+            "median": -25.598215626457183,
+            "min": -26.29563495492669,
+            "max": -24.708178892853155
           },
-          "dres_db_median": -4.2850922827852855e-06,
-          "dres_db_max": 0.00021195839327958765,
-          "dres_db_min": -0.00018582499839325806,
+          "dres_db_median": -4.2853146595689395e-06,
+          "dres_db_max": 0.00021195831549647437,
+          "dres_db_min": -0.00018582499791719442,
           "n_dres_gt_0p5": 0,
-          "gps_loss_db_median": -0.07522810902912139,
-          "angle_rad_median": 0.00017613605370897685,
-          "angle_rad_max": 0.0003556178562812783,
+          "gps_loss_db_median": -0.07522810902913929,
+          "angle_rad_median": 0.00017613605467926673,
+          "angle_rad_max": 0.00035561785616464446,
           "passes": 8,
           "matvecs_median": 231.0,
-          "peak_median": 28.31768522289174
+          "peak_median": 28.317685221150768
         },
         "U_true": {
           "detection_rate": 0.95,
@@ -371,146 +371,146 @@
         "rsvd_q0": {
           "detection_rate": 0.05,
           "residual_db": {
-            "median": -1.5368665754003978,
-            "min": -2.9124830485203472,
-            "max": -0.39673511568634745
+            "median": -1.5368665754004531,
+            "min": -2.9124830485203907,
+            "max": -0.39673511568636066
           },
-          "dres_db_median": 24.178854552631034,
-          "dres_db_max": 25.784158004196893,
-          "dres_db_min": 23.17636111364798,
+          "dres_db_median": 24.178854552631016,
+          "dres_db_max": 25.784158004196872,
+          "dres_db_min": 23.17636111364794,
           "n_dres_gt_0p5": 20,
           "gps_loss_db_median": -0.07151207724856139,
           "angle_rad_median": 1.015915327734429,
-          "angle_rad_max": 1.1570431035771773,
+          "angle_rad_max": 1.1570431035771782,
           "passes": 2,
           "matvecs_median": 40.0,
-          "peak_median": 11.3234500495161
+          "peak_median": 11.323450049515715
         },
         "rsvd_q1": {
           "detection_rate": 1.0,
           "residual_db": {
-            "median": -22.01909275991733,
-            "min": -23.113557725039332,
-            "max": -20.689872642652105
+            "median": -22.01909275991698,
+            "min": -23.113557725038966,
+            "max": -20.68987264265193
           },
-          "dres_db_median": 3.533310265317912,
-          "dres_db_max": 5.4171312154189835,
-          "dres_db_min": 2.4127700835366106,
+          "dres_db_median": 3.53331026531756,
+          "dres_db_max": 5.417131215419129,
+          "dres_db_min": 2.412770083537218,
           "n_dres_gt_0p5": 20,
-          "gps_loss_db_median": -0.047631463855789105,
-          "angle_rad_median": 0.43114714249819897,
-          "angle_rad_max": 0.5597131369947285,
+          "gps_loss_db_median": -0.047631463855787634,
+          "angle_rad_median": 0.4311471424982069,
+          "angle_rad_max": 0.5597131369947195,
           "passes": 4,
           "matvecs_median": 80.0,
-          "peak_median": 29.74615910650052
+          "peak_median": 29.74615910648545
         },
         "rsvd_q2": {
           "detection_rate": 1.0,
           "residual_db": {
-            "median": -25.10189064759262,
-            "min": -25.88460268344668,
-            "max": -24.399110515995794
+            "median": -25.101890647593038,
+            "min": -25.88460268344445,
+            "max": -24.39911051599625
           },
-          "dres_db_median": 0.5212771394745754,
-          "dres_db_max": 1.1912697989815726,
-          "dres_db_min": 0.2956332332438869,
+          "dres_db_median": 0.5212771394750622,
+          "dres_db_max": 1.1912697989812742,
+          "dres_db_min": 0.29563323324481416,
           "n_dres_gt_0p5": 10,
-          "gps_loss_db_median": -0.041162131706584844,
-          "angle_rad_median": 0.13709688091572292,
-          "angle_rad_max": 0.19415996209581907,
+          "gps_loss_db_median": -0.04116213170658387,
+          "angle_rad_median": 0.13709688091572655,
+          "angle_rad_max": 0.19415996209582184,
           "passes": 6,
           "matvecs_median": 120.0,
-          "peak_median": 30.10385202463376
+          "peak_median": 30.103852024641057
         },
         "rsvd_q3": {
           "detection_rate": 1.0,
           "residual_db": {
-            "median": -25.673721006328137,
-            "min": -26.342995336626597,
-            "max": -24.791073791313273
+            "median": -25.67372100632813,
+            "min": -26.342995336626505,
+            "max": -24.79107379131254
           },
-          "dres_db_median": 0.05079378464010631,
-          "dres_db_max": 0.15177240128049263,
-          "dres_db_min": 0.01533050024871585,
+          "dres_db_median": 0.050793784640982054,
+          "dres_db_max": 0.15177240127983893,
+          "dres_db_min": 0.01533050024944771,
           "n_dres_gt_0p5": 0,
-          "gps_loss_db_median": -0.03999574947630495,
-          "angle_rad_median": 0.043968401762210355,
-          "angle_rad_max": 0.06504738364330838,
+          "gps_loss_db_median": -0.039995749476304215,
+          "angle_rad_median": 0.04396840176221414,
+          "angle_rad_max": 0.06504738364330617,
           "passes": 8,
           "matvecs_median": 160.0,
-          "peak_median": 30.475932695635883
+          "peak_median": 30.475932695636104
         },
         "rsvd_q4": {
           "detection_rate": 1.0,
           "residual_db": {
-            "median": -25.713641573630476,
-            "min": -26.376702680162566,
-            "max": -24.81429651191826
+            "median": -25.713641573631108,
+            "min": -26.376702680162246,
+            "max": -24.81429651191775
           },
-          "dres_db_median": 0.00312150206127626,
-          "dres_db_max": 0.021508392332375337,
-          "dres_db_min": -0.007892220356271906,
+          "dres_db_median": 0.00312150206032058,
+          "dres_db_max": 0.021508392331007542,
+          "dres_db_min": -0.007892220355760315,
           "n_dres_gt_0p5": 0,
-          "gps_loss_db_median": -0.04000893428778121,
-          "angle_rad_median": 0.013927457725284939,
-          "angle_rad_max": 0.022172275441532677,
+          "gps_loss_db_median": -0.04000893428777878,
+          "angle_rad_median": 0.013927457725281556,
+          "angle_rad_max": 0.02217227544152278,
           "passes": 10,
           "matvecs_median": 200.0,
-          "peak_median": 30.542214871469504
+          "peak_median": 30.542214871456196
         },
         "krylov_q1": {
           "detection_rate": 1.0,
           "residual_db": {
-            "median": -25.44605639760138,
-            "min": -26.160354775104704,
-            "max": -24.622649858103802
+            "median": -25.446056397811816,
+            "min": -26.16035477452233,
+            "max": -24.622649858292846
           },
-          "dres_db_median": 0.23811879410111736,
-          "dres_db_max": 0.6060750406148614,
-          "dres_db_min": 0.13017142684989125,
+          "dres_db_median": 0.23811879461319485,
+          "dres_db_max": 0.6060750406538169,
+          "dres_db_min": 0.13017142612910604,
           "n_dres_gt_0p5": 3,
-          "gps_loss_db_median": -0.04075002154783518,
-          "angle_rad_median": 0.09483701752886432,
-          "angle_rad_max": 0.1347514821803101,
+          "gps_loss_db_median": -0.0407500215477208,
+          "angle_rad_median": 0.09483701752879622,
+          "angle_rad_max": 0.13475148217880953,
           "passes": 4,
           "matvecs_median": 100.0,
-          "peak_median": 30.452463285492843
+          "peak_median": 30.45246328643698
         },
         "krylov_q2": {
           "detection_rate": 1.0,
           "residual_db": {
-            "median": -25.714488066808876,
-            "min": -26.3741562194948,
-            "max": -24.80889161924281
+            "median": -25.714488067034004,
+            "min": -26.374156218881517,
+            "max": -24.808891619435492
           },
-          "dres_db_median": 0.0006763946586509917,
-          "dres_db_max": 0.004203651810247067,
-          "dres_db_min": -0.003870896885718622,
+          "dres_db_median": 0.0006763942874137285,
+          "dres_db_max": 0.004203652013501369,
+          "dres_db_min": -0.0038708958124935577,
           "n_dres_gt_0p5": 0,
-          "gps_loss_db_median": -0.040034399478826956,
-          "angle_rad_median": 0.005021740138256667,
-          "angle_rad_max": 0.00695536544285771,
+          "gps_loss_db_median": -0.040034399478842526,
+          "angle_rad_median": 0.005021740137699308,
+          "angle_rad_max": 0.006955365442641249,
           "passes": 6,
           "matvecs_median": 160.0,
-          "peak_median": 30.576050440044185
+          "peak_median": 30.576050441009873
         },
         "krylov_q3": {
           "detection_rate": 1.0,
           "residual_db": {
-            "median": -25.714922891664415,
-            "min": -26.372298717059493,
-            "max": -24.806402292859786
+            "median": -25.714922891891362,
+            "min": -26.372298716448654,
+            "max": -24.806402293044393
           },
-          "dres_db_median": -4.631830295309669e-06,
-          "dres_db_max": 0.00020285067112268962,
-          "dres_db_min": -0.00013566929799679883,
+          "dres_db_median": -4.632089678935358e-06,
+          "dres_db_max": 0.00020285082655036035,
+          "dres_db_min": -0.00013566943838938528,
           "n_dres_gt_0p5": 0,
-          "gps_loss_db_median": -0.04005335428648463,
-          "angle_rad_median": 0.0002163164831492193,
-          "angle_rad_max": 0.00035659508976838253,
+          "gps_loss_db_median": -0.04005335428648512,
+          "angle_rad_median": 0.00021631648319962954,
+          "angle_rad_max": 0.00035659508961172215,
           "passes": 8,
           "matvecs_median": 220.0,
-          "peak_median": 30.56904216653994
+          "peak_median": 30.569042167519264
         },
         "U_true": {
           "detection_rate": 0.95,
@@ -633,25 +633,25 @@
       6.606
     ],
     "leak_db_per_entry": [
-      -242.98,
-      -242.88,
-      -245.68,
-      -244.31,
-      -243.88,
-      -250.61,
-      -251.61,
+      -243.55,
+      -242.22,
+      -241.52,
+      -245.23,
+      -247.17,
+      -251.13,
+      -251.97,
       -207.68,
       -152.99,
       -91.91,
       -34.21
     ],
     "residual_svd_db": -25.062850275438258,
-    "residual_rsvd_db": -24.748014756579167
+    "residual_rsvd_db": -24.748014756580766
   },
   "provenance": {
-    "git_commit": "f400b2f8e359a06e74a2c704cd9f5ca48a501e00",
+    "git_commit": "91c9250cb09fa83a64251aa65ee66c236c629e04",
     "git_dirty": false,
-    "created_utc": "2026-12-10T15:21:51Z",
+    "created_utc": "2026-12-10T16:14:48Z",
     "sim_version": "0.2.0"
   }
 }
