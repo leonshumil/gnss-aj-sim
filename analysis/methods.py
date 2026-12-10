@@ -55,10 +55,12 @@ def _rsvd(X, r, p=10, q=2, seed=0):
     return Q @ Ub[:, :r], {"passes": 2 * q + 2, "matvecs": b * (2 * q + 2)}
 
 
-def _krylov(X, r, p=10, q=2, seed=0):
+def _krylov(X, r, p=10, q=2, seed=0, half_qr=False):
     """Block Krylov (Musco & Musco 2015): span[Y0, (XX^H) Y0, ..., (XX^H)^q Y0], Y0 = X Omega, block b = r + p.
     XX^H is applied as X (X^H Y). Each new block is orthogonalized against all earlier blocks by block
-    Gram-Schmidt, twice, then QR'd. Then B = Q^H X, svd(B)."""
+    Gram-Schmidt, twice, then QR'd. Then B = Q^H X, svd(B).
+    half_qr=True QR-orthonormalizes X^H Y before multiplying by X (same span in exact arithmetic): the product
+    then rounds at eps s_1 instead of eps s_1^2 (p2_03). Default False keeps p2_02 results unchanged."""
     N, K = X.shape
     b = r + p
     if b * (q + 1) > N:
@@ -66,7 +68,10 @@ def _krylov(X, r, p=10, q=2, seed=0):
     Qb, _ = np.linalg.qr(X @ _gaussian(K, b, X.dtype, seed))
     blocks = [Qb]
     for _ in range(q):
-        W = X @ (X.conj().T @ blocks[-1])
+        Z = X.conj().T @ blocks[-1]
+        if half_qr:
+            Z, _ = np.linalg.qr(Z)
+        W = X @ Z
         for _ in range(2):
             for B in blocks:
                 W = W - B @ (B.conj().T @ W)
