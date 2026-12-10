@@ -16,7 +16,7 @@ Report detection rates with Wilson 95% CIs.
 ## B. Runs
 | set | variants | sizes | seeds |
 |---|---|---|---|
-| B1 | P1 evd, P4 krylov_ranked HankelOp, P6 column sampling K_s in {250, 500, 1000, 2000} + evd | default size; default, wideband, narrowband | 100 |
+| B1 | P1 evd, P3 krylov_ranked dense, P4 krylov_ranked HankelOp, P6 column sampling K_s in {250, 500, 1000, 1250, 1500, 2000} + evd | default size; default, wideband, narrowband | 100 |
 | B2 | P1, P4 | L = 128 (M = 8, K = 4000), wideband | 100 |
 | B3 | P1, P6 at the smallest K_s that passed B1 in all 3 scenarios | K = 1e5 (N = 128), wideband | 50 (state why if < 100: runtime) |
 Name the selected K_s from B1 by the rule, then use it in B3. If no K_s passes, say so: P6 is then reported only with its
@@ -38,7 +38,7 @@ Part 1 notes say sigma_hat is within 0.6% of the truth; p3_01 says Part 1 sigma_
 | # | Prediction |
 |---|---|
 | P1 | P1 evd and P4 pass the rule everywhere (identical to svd up to rounding; dRes ~0) |
-| P2 | P6 fails the residual-margin condition at K_s = 250 (Part 3 measured -12 dB) and passes from K_s ~ 1000-2000; wideband sets the K_s |
+| P2 | P6: the residual cliff between K_s = 1000 and 2000 (p3_04) is the rank rule dropping the weakest wideband spike. Predict K_s* BEFORE running: smallest K_s with (1 + l_r)(1 + beta/l_r) >= (1 + sqrt(beta))^2 * 10^(m/10), beta = N/K_s, l_r = weakest kept spike (Part 1: 2.72 for the 60 dB wideband jammer), m = estimate_rank's margin (3.42 dB). Hand estimate: beta* ~ 0.106, K_s* ~ 1200. Expected: rank intact and the rule passes from K_s >= 1250 in default and wideband; narrowband has no cliff and passes everywhere. Compute K_s* per scenario from Part 1's predicted spikes and print it next to the measured cliff |
 | P3 | In B3, P6's dRes grows with K (its U accuracy is fixed by K_s while svd improves with K, BBP beta = N/K) |
 | P4 | C as stated above |
 | P5 | D: both claims are right in their own scenarios; the Part 1 bias grows with K (GPS spikes inside the bulk) |
