@@ -370,37 +370,43 @@ def plot_colsample(data: dict, s: dict) -> list[Path]:
 
 
 def plot_tradeoff(s: dict) -> list[Path]:
-    fig, axes = plt.subplots(1, 3, figsize=(15, 4.8), sharey=True)
+    """Detection vs time per scenario; one legend entry per variant (no per-point labels: the points overlap)."""
+    fig, axes = plt.subplots(1, 3, figsize=(15, 5.4), sharey=True)
+    style = {}
     for ax, name in zip(axes, SCENARIOS):
         T, A, Bd = s["timing_ms"][name], s["A_column_sampling"][name], s["B_aca"][name]
         base = s["baseline"][name]
-        pts = [("svd pipeline", T["pipe_svd"], base["svd_det"], "#222222", "D"),
-               ("evd pipeline", T["pipe_evd"], base["svd_det"], "#888780", "D"),
-               ("krylov_ranked HankelOp", T["kr_hankel"], base["svd_det"], "#1D9E75", "D")]
-        for K in (250, 1000):
-            pts.append((f"A cols {K} + krylov", T[f"A_kr_{K}"], A[f"{K}_uniform"]["det_kr"], "#378ADD", "o"))
-            pts.append((f"A cols {K} + evd", T[f"A_evd_{K}"], A[f"{K}_uniform"]["det_evd"], "#7F77DD", "o"))
-        for Kb in KBS:
-            for tau in (3, 10):
+        pts = [("svd pipeline", T["pipe_svd"], base["svd_det"], "#222222", "D", True),
+               ("evd pipeline", T["pipe_evd"], base["svd_det"], "#888780", "D", True),
+               ("krylov_ranked HankelOp", T["kr_hankel"], base["svd_det"], "#1D9E75", "D", True)]
+        for K, fill in ((250, False), (1000, True)):
+            pts.append((f"A: {K} cols + krylov_ranked", T[f"A_kr_{K}"], A[f"{K}_uniform"]["det_kr"], "#378ADD", "o", fill))
+            pts.append((f"A: {K} cols + evd", T[f"A_evd_{K}"], A[f"{K}_uniform"]["det_evd"], "#7F77DD", "o", fill))
+        for Kb, fill in ((1024, False), (4000, True)):
+            for tau, c2, c1 in ((3, "#D85A30", "#D4537E"), (10, "#993C1D", "#72243E")):
                 b = Bd[f"{Kb}_{tau}"]
-                pts.append((f"B2 K_b {Kb} tau {tau:+d}", T[f"B2_total_{Kb}_{tau}"], b["B2"]["det"], "#D85A30", "s"))
+                pts.append((f"B2 (exact rank): K_b {Kb}, tau {tau:+d} dB", T[f"B2_total_{Kb}_{tau}"], b["B2"]["det"], c2, "s", fill))
                 if b["B1"]["det"] is not None:
-                    pts.append((f"B1 K_b {Kb} tau {tau:+d}", T[f"B1_total_{Kb}_{tau}"], b["B1"]["det"], "#D4537E", "^"))
-        for lab, t, d, c, mk in pts:
-            ax.plot(t, d, marker=mk, ms=7, color=c, ls="none")
-            ax.annotate(lab, (t, d), textcoords="offset points", xytext=(4, -3), fontsize=6.5, color="#5f5e5a",
-                        rotation=-35)
+                    pts.append((f"B1 (rank from X_tilde): K_b {Kb}, tau {tau:+d} dB", T[f"B1_total_{Kb}_{tau}"],
+                                b["B1"]["det"], c1, "^", fill))
+        for lab, t, d, c, mk, fill in pts:
+            ax.plot(t, d, marker=mk, ms=8, color=c, mfc=c if fill else "white", mew=1.6, ls="none")
+            style.setdefault(lab, (c, mk, fill))
+        ax.axhline(base["svd_det"], color="#b4b2a9", lw=0.8, zorder=0)
         ax.set_xscale("log")
         ax.set_xlabel("time per call (seed 0), ms")
-        ax.set_title(name, fontsize=9.5, loc="left")
+        ax.set_title(f"{name} (grey line: svd pipeline detection)", fontsize=9.5, loc="left")
         ax.grid(alpha=0.25, lw=0.6)
         for side in ("top", "right"):
             ax.spines[side].set_visible(False)
     axes[0].set_ylabel("detection rate (20 seeds)")
     axes[0].set_ylim(-0.05, 1.08)
-    fig.suptitle("p3_04: detection rate vs time; diamonds = exact baselines, circles = column sampling, squares = ACA "
-                 "B2 (exact rank), triangles = ACA B1 (rank from X_tilde)", fontsize=10, x=0.01, ha="left")
-    fig.tight_layout(rect=(0, 0.02, 1, 0.95))
+    handles = [plt.Line2D([], [], marker=mk, ms=7, color=c, mfc=c if fill else "white", mew=1.6, ls="none", label=lab)
+               for lab, (c, mk, fill) in style.items()]
+    fig.legend(handles=handles, loc="lower center", ncol=4, fontsize=7.5, frameon=False)
+    fig.suptitle("p3_04: detection rate vs time per variant (diamonds: exact baselines; circles: column sampling; "
+                 "squares / triangles: ACA tiles)", fontsize=10, x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0.17, 1, 0.95))
     paths = savefig(fig, "p3_04_aca_tradeoff")
     plt.close(fig)
     return paths
