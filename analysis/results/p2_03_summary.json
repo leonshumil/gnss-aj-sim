@@ -2323,9 +2323,9 @@
     }
   ],
   "provenance": {
-    "git_commit": "ec0740d622e816e441ecafea993a2495d818b719",
+    "git_commit": "0587f6a04fc3ecdb5f82c88beb6b3a1635138b1a",
     "git_dirty": false,
-    "created_utc": "2026-12-10T17:26:01Z",
+    "created_utc": "2026-12-10T17:52:08Z",
     "sim_version": "0.2.0"
   }
 }
