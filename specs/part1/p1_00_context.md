@@ -24,7 +24,8 @@ X is N x K, N = M*L = 128, beta = N/K.
 - Grade with residual_jnr_db, gps_loss_db, detection rate. max_angle only if r == r_true. Never jammer_capture.
 - Cache per-seed results in `analysis/results/<name>.npz`; `--replot` redraws without simulating.
 - Every figure: provenance stamp in a footer, saved as PNG and PDF.
-- Singular values via `scipy.linalg.svdvals(X)` (course rule: avoid X X^H when not needed).
+- Singular values via `scipy.linalg.svdvals(X)` (course rule: avoid X X^H when not needed). For experiments that also
+  need U, `sim.truth.qr_svd(X)` is allowed (TSQR + SVD of R, no X X^H; matches svdvals to ~1e-16).
 
 ## Units and theory (implemented in P1-01)
 - sigma^2 = noise power per sample. dB of s_k = 20 log10(s_k / (sigma sqrt K)).

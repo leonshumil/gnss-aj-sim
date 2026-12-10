@@ -29,7 +29,7 @@ from sim.truth import qr_svd  # noqa: E402
 
 RULES = ("mp_median", "mp_iter", "oracle_mp", "mdl", "max_gap")
 DB_MARGINS = (0.0, 0.25, 0.5, 1.0, 2.0, 3.0, 5.0)
-RECOMMENDED_DB = 2.0           # estimate_rank: mp_db_margin at this m (chosen from the P1-03 results)
+RECOMMENDED_DB = 2.0           # estimate_rank: m = GPS bound (1.15 dB, default cfg) + ~0.85 dB buffer; see gps_bound_db
 K_GRID = (4000, 20000)
 K_GPS = (4000, 100000)
 D_RANGE = np.arange(-4, 13)
@@ -91,8 +91,27 @@ RULE_FN = {"mp_median": rule_mp_median, "mp_iter": rule_mp_iter, "oracle_mp": ru
            "mdl": rule_mdl, "max_gap": rule_max_gap}
 
 
+def gps_bound_db(cfg) -> float:
+    """Upper bound, at any K, on how far the strongest GPS spike sits above the MP edge: 10 log10(1 + ell_max).
+
+    The expected spike is (1 + ell)(1 + beta/ell) against the edge (1 + sqrt(beta))^2, and for a visible spike
+    (ell > sqrt(beta)) beta/ell <= sqrt(beta), so the ratio is <= 1 + ell; it tends to 1 + ell as K -> inf.
+    """
+    return float(10 * np.log10(1 + max(gps_spikes(cfg), default=0.0)))
+
+
 def estimate_rank(X: np.ndarray, s: np.ndarray | None = None, m_db: float = RECOMMENDED_DB) -> int:
-    """Number of jammer directions to remove, from X alone: mp_iter with a threshold m_db above the MP edge."""
+    """Number of jammer directions to remove, from X alone: mp_iter with a threshold m_db above the MP edge.
+
+    Why 2 dB: a GPS satellite is a weak spike, ell_max = M SNR eig_max(R_gps) = 0.30 at SNR -20 dB (0.33 with a
+    2 MHz front end), and it sits at most 10 log10(1 + ell_max) = 1.15 dB (1.23 dB) above the edge at any K
+    (gps_bound_db; predicted 0.16 / 0.57 / 0.86 dB at K = 4000 / 20000 / 1e5). m = bound + ~0.8 dB buffer for
+    the spread of the top singular value. Jammer components that matter (r_true: ell > 1) sit >= ~1.7 dB above
+    the edge at K = 4000, so a few weak ones near that floor can be missed (P1-03: 0.5% under).
+    Limit: the bound scales with the GPS SNR. At -15 dB, ell_max = 0.96 and the bound is 2.9 dB (predicted
+    2.3 dB above the edge at K = 20000), so 2 dB would count the satellite; raise m_db to gps_bound_db + buffer
+    for strong satellites.
+    """
     N, K = X.shape
     return rule_mp_iter(svals(X) if s is None else s, N, K, db_margin(m_db))
 
@@ -272,6 +291,24 @@ def rule_stats(grid: dict, r: np.ndarray, mask: np.ndarray) -> dict:
             "n_runs": int(mask.sum())}
 
 
+def margin_derivation() -> dict:
+    """Physics behind RECOMMENDED_DB: GPS bound per GPS SNR / front end, and predicted GPS top above the edge."""
+    base = default_config()
+    out = {"rule": "m_db = gps_bound_db + buffer; gps_bound_db = 10 log10(1 + ell_gps_max), ell_gps_max from gps_spikes",
+           "m_db": RECOMMENDED_DB, "cases": []}
+    for snr in (-20.0, -15.0):
+        for fe in (None, 2e6):
+            cfg = replace(base, gps=[replace(g, snr_db=snr) for g in base.gps], frontend_bw_hz=fe)
+            bound = gps_bound_db(cfg)
+            out["cases"].append({
+                "gps_snr_db": snr, "frontend_bw_hz": fe, "ell_gps_max": round(float(max(gps_spikes(cfg))), 3),
+                "gps_bound_db": round(bound, 3), "buffer_db": round(RECOMMENDED_DB - bound, 3),
+                "gps_top_db_over_edge": {f"K{K}": round(safe_window(replace(cfg, K=K))["gps_top_db"], 3)
+                                         for K in (4000, 20000, 100000)},
+                "m_db_suffices": bool(bound < RECOMMENDED_DB)})
+    return out
+
+
 def summarize(cal: dict, gpsc: dict, grid: dict) -> dict:
     margins = calibrate(cal)
     scen = grid_scenarios()
@@ -344,6 +381,16 @@ def summarize(cal: dict, gpsc: dict, grid: dict) -> dict:
         "safe_windows_closed_ell_ge_1": [k for k, v in windows.items() if v["closed_ell_ge_1"]],
         "scenarios": {name: {"K": cfg.K, "jammers": [vars(j) for j in cfg.jammers]} for name, cfg in scen},
         "recommended": {"rule": "mp_db_margin", "m_db": RECOMMENDED_DB},
+        "margin_derivation": margin_derivation(),
+        "notes": [
+            "Exact vs r_true is partly by construction: r_true counts jammer components with ell > 1 (singular "
+            "value of XJ above one noise direction, floor_db = 0), i.e. at >= ~1.7 dB above the MP edge at K = 4000 "
+            "(~2.4 dB at K = 20000). A rule thresholding near that level agrees with r_true almost by definition, "
+            "and the MP rules' 'over' counts are mostly jammer components with sqrt(beta) < ell < 1 that cost "
+            "nothing. The primary metric is the detection rate (then residual JNR and GPS loss).",
+            "Singular values and U for the experiments come from sim.truth.qr_svd (no X X^H; equal to svdvals to "
+            "~1e-16); estimate_rank uses svdvals.",
+        ],
         "n_seeds_grid": int(np.max(grid["seed"]) + 1),
     }
 

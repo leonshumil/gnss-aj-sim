@@ -4,8 +4,8 @@ from dataclasses import replace
 import numpy as np
 
 from analysis.common import run, svals
-from analysis.part1_rank_rule import (DB_MARGINS, RULE_FN, db_margin, estimate_rank, grid_scenarios, rule_mp_iter,
-                                      safe_window)
+from analysis.part1_rank_rule import (DB_MARGINS, RECOMMENDED_DB, RULE_FN, db_margin, estimate_rank, gps_bound_db,
+                                      grid_scenarios, rule_mp_iter, safe_window)
 from sim import default_config
 
 
@@ -46,3 +46,15 @@ def test_grid_and_windows():
     assert DB_MARGINS == (0.0, 0.25, 0.5, 1.0, 2.0, 3.0, 5.0)
     w = safe_window(default_config())
     assert not w["closed"] and abs(w["gps_top_db"] - 0.16) < 0.01 and abs(w["jammer_low_db"] - 4.33) < 0.05
+
+
+def test_gps_top_below_margin():
+    """Default GPS (-20 dB), with and without a 2 MHz front end: predicted top GPS spike above the edge is
+    < 2 dB for K in {4000, 20000, 1e5} and never exceeds the K-free bound 10 log10(1 + ell_max) < 2 dB."""
+    for fe in (None, 2e6):
+        cfg = replace(default_config(), frontend_bw_hz=fe)
+        bound = gps_bound_db(cfg)
+        assert 1.1 < bound < 1.3 and bound < RECOMMENDED_DB
+        for K in (4000, 20000, 100000):
+            top = safe_window(replace(cfg, K=K))["gps_top_db"]
+            assert top < RECOMMENDED_DB and top <= bound
