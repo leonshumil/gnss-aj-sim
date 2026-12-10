@@ -6,3 +6,4 @@ figs/
 *.npz
 *.mat
 !analysis/results/*_summary.json
+!tests/analysis/data/*.npz
