@@ -25,7 +25,8 @@ import numpy as np  # noqa: E402
 
 from analysis.common import RESULTS, cache, mp_edge, parse_args, predicted_spikes, run, savefig, svals  # noqa: E402
 from analysis.extra_coherent import (array_gain, c1_jammers, c4_jammers, config, height_db, kept_count,  # noqa: E402
-                                     measured_corr, narrow_jammers, partial_jammers, tone_corr, wide)
+                                     measured_corr, narrow_jammers, orth_fraction, partial_jammers, tone_corr,
+                                     wide)
 from analysis.methods import find_U_ranked, project  # noqa: E402
 from analysis.part3_paired import wilson_ci  # noqa: E402
 from analysis.part3_rank import rule_margin  # noqa: E402
@@ -90,6 +91,10 @@ def predictions() -> dict:
     ell = np.array(predicted_spikes(base, include_gps=False))
     c2 = {f"{x:g}": {"rank": 10 + kept_count(ell * x, beta, m_db), "r_true": 10 + int(np.sum(ell * x > 1)),
                      "Bi_heights_db": [float(h) for h in height_db(ell[:10] * x, beta)]} for x in C2_X}
+    for x in C2_X:      # post-hoc (after the run): only the part of a(-40) orthogonal to the A + B_c source spikes
+        f = orth_fraction(base, -40.0, [(30.0, 1.0), (-40.0, np.sqrt(1 - x))])
+        c2[f"{x:g}"].update({"posthoc_orth_fraction": f, "posthoc_rank": 10 + kept_count(ell * x * f, beta, m_db),
+                             "posthoc_r_true": 10 + int(np.sum(ell * x * f > 1))})
     c = abs(np.vdot(*[np.exp(-2j * np.pi * base.fc * delays(base.M, base.fc, a)) for a in (30.0, -40.0)])) / base.M
     c3 = {}
     for df in C3_DF:
@@ -164,8 +169,10 @@ def plot_partial(s) -> list[Path]:
     _rank_det(ax_r, ax_d, s, names, xs, "1 - rho^2 (uncorrelated fraction of jammer B's power)")
     p = s["predictions"]["C2"]
     ax_r.plot(xs, [p[f"{x:g}"]["rank"] for x in C2_X], color=COL["pred"], lw=2, drawstyle="steps-mid",
-              label="predicted (Part 1 spikes, margin)")
-    ax_r.legend(fontsize=8, frameon=False, loc="lower left")
+              label="predicted before the run (Part 1 spikes, margin)")
+    ax_r.plot(xs, [p[f"{x:g}"]["posthoc_rank"] for x in C2_X], color="black", lw=1.2, ls="--", drawstyle="steps-mid",
+              label="post-hoc: B_i spikes x orthogonal fraction (~0.44)")
+    ax_r.legend(fontsize=8, frameon=False, loc="upper left")
     ax_d.legend(fontsize=8, frameon=False, loc="lower left")
     hts = np.array([p[f"{x:g}"]["Bi_heights_db"] for x in C2_X])
     for k in range(hts.shape[1]):

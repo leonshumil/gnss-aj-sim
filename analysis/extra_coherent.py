@@ -99,3 +99,13 @@ def tone_corr(df: float, K: int, fs: float) -> float:
     """|Dirichlet| correlation of two unit tones df apart over K samples."""
     x = math.pi * df * K / fs
     return 1.0 if x == 0 else abs(math.sin(x) / (K * math.sin(x / K)))
+
+
+def orth_fraction(cfg: Config, angle: float, others: list[tuple[float, float]]) -> float:
+    """Fraction of a(angle)'s power orthogonal to v = sum of amp * a(angle_j) over others (carrier steering vectors).
+    Post-hoc (x_02): the uncorrelated part B_i at -40 deg shares its direction with the coherent A + B_c source, so
+    only this fraction of each B_i spike forms a separate spike."""
+    a = lambda ang: np.exp(-2j * np.pi * cfg.fc * delays(cfg.M, cfg.fc, ang))       # noqa: E731
+    v = sum(amp * a(ang) for ang, amp in others)
+    b = a(angle)
+    return float(1 - abs(np.vdot(v, b)) ** 2 / (np.linalg.norm(v) ** 2 * np.linalg.norm(b) ** 2))
