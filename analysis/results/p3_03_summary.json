@@ -1,0 +1,671 @@
+{
+  "exactness": {
+    "default": {
+      "seed0_rel_errors": {
+        "mat_err": 7.857217872273403e-16,
+        "rmat_err": 7.334392055820089e-16,
+        "fro2_err": 8.881784197001252e-16,
+        "gram_err": 1.683546979471631e-15
+      },
+      "kr_r_equal": 20,
+      "n_seeds": 20,
+      "kr_max_angle_rad": 1.0966975025439499e-12,
+      "detection_rate": {
+        "kr_dense": 0.95,
+        "kr_hankel": 0.95
+      },
+      "detection_same_per_seed": 20,
+      "evd_r_equal": 20,
+      "evd_max_angle_rad": 1.0810948478053466e-08
+    },
+    "wideband": {
+      "seed0_rel_errors": {
+        "mat_err": 8.355282574007562e-16,
+        "rmat_err": 7.133585233980836e-16,
+        "fro2_err": 2.6645352591003757e-15,
+        "gram_err": 1.6267098769558345e-15
+      },
+      "kr_r_equal": 20,
+      "n_seeds": 20,
+      "kr_max_angle_rad": 7.821275595638044e-13,
+      "detection_rate": {
+        "kr_dense": 1.0,
+        "kr_hankel": 1.0
+      },
+      "detection_same_per_seed": 20,
+      "evd_r_equal": 20,
+      "evd_max_angle_rad": 4.558651252915337e-09
+    }
+  },
+  "sweeps": {
+    "L": [
+      {
+        "N": 64,
+        "K": 4000,
+        "L": 8,
+        "ranks": {
+          "r_kr_dense": 8,
+          "r_kr_hankel": 8,
+          "r_evd": 8,
+          "r_evd_gram": 8
+        },
+        "kr_b": 21,
+        "kr_saturated": false,
+        "load": {
+          "load1_first": 0.76,
+          "load1": 0.76,
+          "load_waits": 0.0,
+          "load_flagged": 0.0
+        },
+        "t_median_ms": {
+          "dense_mat": 1.378714106976986,
+          "dense_rmat": 1.7987941391766071,
+          "fft_mat": 14.415820827707648,
+          "fft_rmat": 12.490647146478295,
+          "herk": 1.7028860747814178,
+          "hankel_gram": 22.775896824896336,
+          "pipe_svd": 8.495640940964222,
+          "pipe_evd": 2.837561070919037,
+          "evd_gram": 18.830018118023872,
+          "kr_dense": 21.51157078333199,
+          "kr_hankel": 78.49984592758119
+        },
+        "ratios": {
+          "dense_mat / fft_mat": 0.09563895968567085,
+          "dense_rmat / fft_rmat": 0.14401128445004327,
+          "herk / hankel_gram": 0.07476702620640575,
+          "kr_hankel / kr_dense": 3.6491917172504182,
+          "kr_hankel / pipe_evd": 27.664548520943885,
+          "kr_hankel / pipe_svd": 9.24001455253025,
+          "evd_gram / pipe_evd": 6.635986908265962
+        }
+      },
+      {
+        "N": 128,
+        "K": 4000,
+        "L": 16,
+        "ranks": {
+          "r_kr_dense": 11,
+          "r_kr_hankel": 11,
+          "r_evd": 11,
+          "r_evd_gram": 11
+        },
+        "kr_b": 32,
+        "kr_saturated": false,
+        "load": {
+          "load1_first": 0.76,
+          "load1": 0.76,
+          "load_waits": 0.0,
+          "load_flagged": 0.0
+        },
+        "t_median_ms": {
+          "dense_mat": 2.585100941359997,
+          "dense_rmat": 3.0848179012537003,
+          "fft_mat": 11.180808069184422,
+          "fft_rmat": 11.407865211367607,
+          "herk": 5.436273058876395,
+          "hankel_gram": 31.192502938210964,
+          "pipe_svd": 29.021709924563766,
+          "pipe_evd": 8.067431161180139,
+          "evd_gram": 34.36145395971835,
+          "kr_dense": 46.77354218438268,
+          "kr_hankel": 132.9445440787822
+        },
+        "ratios": {
+          "dense_mat / fft_mat": 0.23120877537329604,
+          "dense_rmat / fft_rmat": 0.2704114962876462,
+          "herk / hankel_gram": 0.17428139927228908,
+          "kr_hankel / kr_dense": 2.842302247597817,
+          "kr_hankel / pipe_evd": 16.479166840431336,
+          "kr_hankel / pipe_svd": 4.580865304778575,
+          "evd_gram / pipe_evd": 4.259280714419112
+        }
+      },
+      {
+        "N": 256,
+        "K": 4000,
+        "L": 32,
+        "ranks": {
+          "r_kr_dense": 16,
+          "r_kr_hankel": 16,
+          "r_evd": 16,
+          "r_evd_gram": 16
+        },
+        "kr_b": 32,
+        "kr_saturated": false,
+        "load": {
+          "load1_first": 0.76,
+          "load1": 0.76,
+          "load_waits": 0.0,
+          "load_flagged": 0.0
+        },
+        "t_median_ms": {
+          "dense_mat": 5.076061002910137,
+          "dense_rmat": 5.601413082331419,
+          "fft_mat": 10.724322171881795,
+          "fft_rmat": 11.801422107964754,
+          "herk": 21.151504013687372,
+          "hankel_gram": 70.70541800931096,
+          "pipe_svd": 86.25947288237512,
+          "pipe_evd": 35.660546040162444,
+          "evd_gram": 96.50729596614838,
+          "kr_dense": 73.0748048517853,
+          "kr_hankel": 132.76971597224474
+        },
+        "ratios": {
+          "dense_mat / fft_mat": 0.47332231553236165,
+          "dense_rmat / fft_rmat": 0.47463882158329357,
+          "herk / hankel_gram": 0.2991496919076555,
+          "kr_hankel / kr_dense": 1.816901410021364,
+          "kr_hankel / pipe_evd": 3.723154318016156,
+          "kr_hankel / pipe_svd": 1.539189975729295,
+          "evd_gram / pipe_evd": 2.7062764506594403
+        }
+      },
+      {
+        "N": 512,
+        "K": 4000,
+        "L": 64,
+        "ranks": {
+          "r_kr_dense": 25,
+          "r_kr_hankel": 25,
+          "r_evd": 25,
+          "r_evd_gram": 25
+        },
+        "kr_b": 32,
+        "kr_saturated": true,
+        "load": {
+          "load1_first": 0.78,
+          "load1": 0.78,
+          "load_waits": 0.0,
+          "load_flagged": 0.0
+        },
+        "t_median_ms": {
+          "dense_mat": 10.271579958498478,
+          "dense_rmat": 10.706018190830946,
+          "fft_mat": 13.110538013279438,
+          "fft_rmat": 12.874715030193329,
+          "herk": 76.59048098139465,
+          "hankel_gram": 152.68474793992937,
+          "pipe_svd": 335.52945614792407,
+          "pipe_evd": 175.9034290444106,
+          "evd_gram": 250.98757119849324,
+          "kr_dense": 350.153227802366,
+          "kr_hankel": 496.61333207041025
+        },
+        "ratios": {
+          "dense_mat / fft_mat": 0.7834598357515589,
+          "dense_rmat / fft_rmat": 0.831553798722812,
+          "herk / hankel_gram": 0.5016249626421597,
+          "kr_hankel / kr_dense": 1.4182743228936032,
+          "kr_hankel / pipe_evd": 2.8232157540546274,
+          "kr_hankel / pipe_svd": 1.4800886270070712,
+          "evd_gram / pipe_evd": 1.4268486553216997
+        }
+      },
+      {
+        "N": 1024,
+        "K": 4000,
+        "L": 128,
+        "ranks": {
+          "r_kr_dense": 42,
+          "r_kr_hankel": 42,
+          "r_evd": 42,
+          "r_evd_gram": 42
+        },
+        "kr_b": 32,
+        "kr_saturated": true,
+        "load": {
+          "load1_first": 0.85,
+          "load1": 0.85,
+          "load_waits": 0.0,
+          "load_flagged": 0.0
+        },
+        "t_median_ms": {
+          "dense_mat": 20.523490151390433,
+          "dense_rmat": 21.066101035103202,
+          "fft_mat": 13.948435196653008,
+          "fft_rmat": 13.424566015601158,
+          "herk": 297.90741205215454,
+          "hankel_gram": 335.6553849298507,
+          "pipe_svd": 1808.621692005545,
+          "pipe_evd": 1691.5334810037166,
+          "evd_gram": 1711.8470298592001,
+          "kr_dense": 594.8046280536801,
+          "kr_hankel": 529.9713409040123
+        },
+        "ratios": {
+          "dense_mat / fft_mat": 1.471382980387301,
+          "dense_rmat / fft_rmat": 1.5692202645971236,
+          "herk / hankel_gram": 0.8875394986271852,
+          "kr_hankel / kr_dense": 0.8910007015886624,
+          "kr_hankel / pipe_evd": 0.3133082181675409,
+          "kr_hankel / pipe_svd": 0.2930249831938804,
+          "evd_gram / pipe_evd": 1.0120089546459523
+        }
+      }
+    ],
+    "K": [
+      {
+        "N": 128,
+        "K": 2000,
+        "L": 16,
+        "ranks": {
+          "r_kr_dense": 11,
+          "r_kr_hankel": 11,
+          "r_evd": 11,
+          "r_evd_gram": 11
+        },
+        "kr_b": 32,
+        "kr_saturated": false,
+        "load": {
+          "load1_first": 0.98,
+          "load1": 0.98,
+          "load_waits": 0.0,
+          "load_flagged": 0.0
+        },
+        "t_median_ms": {
+          "dense_mat": 1.305342884734273,
+          "dense_rmat": 1.5016230754554272,
+          "fft_mat": 5.036960123106837,
+          "fft_rmat": 5.278154043480754,
+          "herk": 2.7466430328786373,
+          "hankel_gram": 17.618183977901936,
+          "pipe_svd": 16.227914951741695,
+          "pipe_evd": 5.353998858481646,
+          "evd_gram": 20.930903032422066,
+          "kr_dense": 25.470907101407647,
+          "kr_hankel": 60.62497501261532
+        },
+        "ratios": {
+          "dense_mat / fft_mat": 0.25915291223888565,
+          "dense_rmat / fft_rmat": 0.2844977738590518,
+          "herk / hankel_gram": 0.15589819224976226,
+          "kr_hankel / kr_dense": 2.3801655265455737,
+          "kr_hankel / pipe_evd": 11.323307422185016,
+          "kr_hankel / pipe_svd": 3.735845004912884,
+          "evd_gram / pipe_evd": 3.9093962448766595
+        }
+      },
+      {
+        "N": 128,
+        "K": 4000,
+        "L": 16,
+        "ranks": {
+          "r_kr_dense": 11,
+          "r_kr_hankel": 11,
+          "r_evd": 11,
+          "r_evd_gram": 11
+        },
+        "kr_b": 32,
+        "kr_saturated": false,
+        "load": {
+          "load1_first": 0.98,
+          "load1": 0.98,
+          "load_waits": 0.0,
+          "load_flagged": 0.0
+        },
+        "t_median_ms": {
+          "dense_mat": 2.5386279448866844,
+          "dense_rmat": 3.082157112658024,
+          "fft_mat": 11.291985865682364,
+          "fft_rmat": 12.473339913412929,
+          "herk": 5.572377005591989,
+          "hankel_gram": 33.45012618228793,
+          "pipe_svd": 30.643888050690293,
+          "pipe_evd": 8.01205006428063,
+          "evd_gram": 35.47366987913847,
+          "kr_dense": 48.44631883315742,
+          "kr_hankel": 135.5063479859382
+        },
+        "ratios": {
+          "dense_mat / fft_mat": 0.22481678378662032,
+          "dense_rmat / fft_rmat": 0.24709958471858004,
+          "herk / hankel_gram": 0.16658762287547363,
+          "kr_hankel / kr_dense": 2.79704116328433,
+          "kr_hankel / pipe_evd": 16.91281842958688,
+          "kr_hankel / pipe_svd": 4.421969815376797,
+          "evd_gram / pipe_evd": 4.427539717617019
+        }
+      },
+      {
+        "N": 128,
+        "K": 10000,
+        "L": 16,
+        "ranks": {
+          "r_kr_dense": 11,
+          "r_kr_hankel": 11,
+          "r_evd": 11,
+          "r_evd_gram": 11
+        },
+        "kr_b": 32,
+        "kr_saturated": false,
+        "load": {
+          "load1_first": 0.98,
+          "load1": 0.98,
+          "load_waits": 0.0,
+          "load_flagged": 0.0
+        },
+        "t_median_ms": {
+          "dense_mat": 6.4663689117878675,
+          "dense_rmat": 8.213924942538142,
+          "fft_mat": 44.13217608816922,
+          "fft_rmat": 37.63029398396611,
+          "herk": 14.101963955909014,
+          "hankel_gram": 112.26711887866259,
+          "pipe_svd": 143.51912215352058,
+          "pipe_evd": 16.37591910548508,
+          "evd_gram": 115.96002499572933,
+          "kr_dense": 149.78462783619761,
+          "kr_hankel": 443.2108788751066
+        },
+        "ratios": {
+          "dense_mat / fft_mat": 0.14652277510334114,
+          "dense_rmat / fft_rmat": 0.21827958468881514,
+          "herk / hankel_gram": 0.12561081193461734,
+          "kr_hankel / kr_dense": 2.9589877497962997,
+          "kr_hankel / pipe_evd": 27.06479410530637,
+          "kr_hankel / pipe_svd": 3.0881660382580205,
+          "evd_gram / pipe_evd": 7.081130790203327
+        }
+      },
+      {
+        "N": 128,
+        "K": 40000,
+        "L": 16,
+        "ranks": {
+          "r_kr_dense": 11,
+          "r_kr_hankel": 11,
+          "r_evd": 11,
+          "r_evd_gram": 11
+        },
+        "kr_b": 32,
+        "kr_saturated": false,
+        "load": {
+          "load1_first": 1.14,
+          "load1": 0.45,
+          "load_waits": 1.0,
+          "load_flagged": 0.0
+        },
+        "t_median_ms": {
+          "dense_mat": 26.31942299194634,
+          "dense_rmat": 32.60060306638479,
+          "fft_mat": 276.7691700719297,
+          "fft_rmat": 314.1001299954951,
+          "herk": 56.25034193508327,
+          "hankel_gram": 502.0256058778614,
+          "pipe_svd": 912.3718398623168,
+          "pipe_evd": 59.29457792080939,
+          "evd_gram": 505.182616179809,
+          "kr_dense": 906.464580912143,
+          "kr_hankel": 3289.2322239931673
+        },
+        "ratios": {
+          "dense_mat / fft_mat": 0.09509521232117786,
+          "dense_rmat / fft_rmat": 0.10379047938264897,
+          "herk / hankel_gram": 0.11204675872403311,
+          "kr_hankel / kr_dense": 3.628638441320377,
+          "kr_hankel / pipe_evd": 55.472731897781394,
+          "kr_hankel / pipe_svd": 3.605144394296009,
+          "evd_gram / pipe_evd": 8.519878779717487
+        }
+      },
+      {
+        "N": 128,
+        "K": 100000,
+        "L": 16,
+        "ranks": {
+          "r_kr_dense": 11,
+          "r_kr_hankel": 11,
+          "r_evd": 11,
+          "r_evd_gram": 11
+        },
+        "kr_b": 32,
+        "kr_saturated": false,
+        "load": {
+          "load1_first": 0.78,
+          "load1": 0.78,
+          "load_waits": 0.0,
+          "load_flagged": 0.0
+        },
+        "t_median_ms": {
+          "dense_mat": 63.01613198593259,
+          "dense_rmat": 78.1964948400855,
+          "fft_mat": 825.1468429807574,
+          "fft_rmat": 861.6834869608283,
+          "herk": 134.11420909687877,
+          "hankel_gram": 1159.1470900457352,
+          "pipe_svd": 2248.752332990989,
+          "pipe_evd": 136.16393506526947,
+          "evd_gram": 1161.7628009989858,
+          "kr_dense": 2353.6295269150287,
+          "kr_hankel": 8569.444847060367
+        },
+        "ratios": {
+          "dense_mat / fft_mat": 0.07636959714745238,
+          "dense_rmat / fft_rmat": 0.09074851267706872,
+          "herk / hankel_gram": 0.11570076847761156,
+          "kr_hankel / kr_dense": 3.6409489042621717,
+          "kr_hankel / pipe_evd": 62.934762005465316,
+          "kr_hankel / pipe_svd": 3.8107552892062775,
+          "evd_gram / pipe_evd": 8.532088915042745
+        }
+      }
+    ]
+  },
+  "slopes": {
+    "L": {
+      "dense_mat": 0.978,
+      "dense_rmat": 0.889,
+      "fft_mat": 0.013,
+      "fft_rmat": 0.038,
+      "herk": 1.872,
+      "hankel_gram": 1.005,
+      "pipe_svd": 1.9,
+      "pipe_evd": 2.289,
+      "evd_gram": 1.588,
+      "kr_dense": 1.248,
+      "kr_hankel": 0.741
+    },
+    "K": {
+      "dense_mat": 0.997,
+      "dense_rmat": 1.012,
+      "fft_mat": 1.324,
+      "fft_rmat": 1.331,
+      "herk": 0.996,
+      "hankel_gram": 1.094,
+      "pipe_svd": 1.312,
+      "pipe_evd": 0.843,
+      "evd_gram": 1.058,
+      "kr_dense": 1.188,
+      "kr_hankel": 1.297
+    }
+  },
+  "crossover_L": {
+    "fft_mat_vs_dense_mat": 83.7,
+    "fft_rmat_vs_dense_rmat": 78.3,
+    "hankel_gram_vs_herk": null,
+    "kr_hankel_vs_pipe_evd": 88.8,
+    "kr_hankel_vs_kr_dense": 107.8,
+    "kr_hankel_vs_pipe_svd": 75.7,
+    "evd_gram_vs_pipe_evd": null
+  },
+  "predictions_vs_measured": {
+    "P1 exact; r_hat 20/20; detection identical": {
+      "default": {
+        "max seed-0 rel error": 1.683546979471631e-15,
+        "r equal": 20,
+        "max angle": 1.0966975025439499e-12,
+        "detection same": 20
+      },
+      "wideband": {
+        "max seed-0 rel error": 2.6645352591003757e-15,
+        "r equal": 20,
+        "max angle": 7.821275595638044e-13,
+        "detection same": 20
+      }
+    },
+    "P2 matvec dense/FFT: break-even L 16-32, 2-3x at 64, 5x at 128": {
+      "dense_mat / fft_mat by L": {
+        "8": 0.09563895968567085,
+        "16": 0.23120877537329604,
+        "32": 0.47332231553236165,
+        "64": 0.7834598357515589,
+        "128": 1.471382980387301
+      },
+      "dense_rmat / fft_rmat by L": {
+        "8": 0.14401128445004327,
+        "16": 0.2704114962876462,
+        "32": 0.47463882158329357,
+        "64": 0.831553798722812,
+        "128": 1.5692202645971236
+      },
+      "break-even L (mat, rmat)": [
+        83.7,
+        78.3
+      ],
+      "ratio vs K": {
+        "2000": 0.25915291223888565,
+        "4000": 0.22481678378662032,
+        "10000": 0.14652277510334114,
+        "40000": 0.09509521232117786,
+        "100000": 0.07636959714745238
+      }
+    },
+    "P3 hankel_gram slower at L = 16; break-even L 32-64": {
+      "herk / hankel_gram by L": {
+        "8": 0.07476702620640575,
+        "16": 0.17428139927228908,
+        "32": 0.2991496919076555,
+        "64": 0.5016249626421597,
+        "128": 0.8875394986271852
+      },
+      "break-even L": null
+    },
+    "P4 kr_hankel beats evd only at L >= 64": {
+      "kr_hankel / pipe_evd by L": {
+        "8": 27.664548520943885,
+        "16": 16.479166840431336,
+        "32": 3.723154318016156,
+        "64": 2.8232157540546274,
+        "128": 0.3133082181675409
+      },
+      "crossover L": 88.8
+    },
+    "P5 slopes in L (dense 1, FFT ~0, herk 2, hankel_gram 1)": {
+      "dense_mat": 0.978,
+      "dense_rmat": 0.889,
+      "fft_mat": 0.013,
+      "fft_rmat": 0.038,
+      "herk": 1.872,
+      "hankel_gram": 1.005,
+      "pipe_svd": 1.9,
+      "pipe_evd": 2.289,
+      "evd_gram": 1.588,
+      "kr_dense": 1.248,
+      "kr_hankel": 0.741
+    }
+  },
+  "environment": {
+    "cpu": "Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz",
+    "blas": {
+      "name": "scipy-openblas",
+      "version": "0.3.31.188.0",
+      "openblas configuration": "OpenBLAS 0.3.31.188.0  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64"
+    },
+    "numpy": "2.4.6",
+    "threadpools": [
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "version": "0.3.31.188.0",
+        "filepath": "/home/leon/.local/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-32a4b2a6.so"
+      },
+      {
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "version": null,
+        "filepath": "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0"
+      },
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "version": "0.3.30",
+        "filepath": "/home/leon/.local/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so"
+      }
+    ],
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "provenance": {
+    "git_commit": "5dc3035e07b4144fa1ded13beef3db9e8e791af4",
+    "git_dirty": false,
+    "created_utc": "2026-12-10T19:14:10Z",
+    "sim_version": "0.2.0",
+    "timing_load1": {
+      "L L=8 K=4000": {
+        "load1_first": 0.76,
+        "load1": 0.76,
+        "load_waits": 0.0,
+        "load_flagged": 0.0
+      },
+      "L L=16 K=4000": {
+        "load1_first": 0.76,
+        "load1": 0.76,
+        "load_waits": 0.0,
+        "load_flagged": 0.0
+      },
+      "L L=32 K=4000": {
+        "load1_first": 0.76,
+        "load1": 0.76,
+        "load_waits": 0.0,
+        "load_flagged": 0.0
+      },
+      "L L=64 K=4000": {
+        "load1_first": 0.78,
+        "load1": 0.78,
+        "load_waits": 0.0,
+        "load_flagged": 0.0
+      },
+      "L L=128 K=4000": {
+        "load1_first": 0.85,
+        "load1": 0.85,
+        "load_waits": 0.0,
+        "load_flagged": 0.0
+      },
+      "K L=16 K=2000": {
+        "load1_first": 0.98,
+        "load1": 0.98,
+        "load_waits": 0.0,
+        "load_flagged": 0.0
+      },
+      "K L=16 K=4000": {
+        "load1_first": 0.98,
+        "load1": 0.98,
+        "load_waits": 0.0,
+        "load_flagged": 0.0
+      },
+      "K L=16 K=10000": {
+        "load1_first": 0.98,
+        "load1": 0.98,
+        "load_waits": 0.0,
+        "load_flagged": 0.0
+      },
+      "K L=16 K=40000": {
+        "load1_first": 1.14,
+        "load1": 0.45,
+        "load_waits": 1.0,
+        "load_flagged": 0.0
+      },
+      "K L=16 K=100000": {
+        "load1_first": 0.78,
+        "load1": 0.78,
+        "load_waits": 0.0,
+        "load_flagged": 0.0
+      }
+    }
+  }
+}

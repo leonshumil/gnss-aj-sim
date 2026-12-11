@@ -1,0 +1,102 @@
+{
+  "scenario": "default",
+  "seed": 0,
+  "N": 128,
+  "K": 4000,
+  "r": 11,
+  "r_true": 11,
+  "threads": 1,
+  "rows": {
+    "U_true": {
+      "angle_rad": 0.12814251000101523,
+      "angle_deg": 7.342024999271115,
+      "residual_db": -34.84547203200727,
+      "gps_loss_db": -0.07334866776706644,
+      "detected": true,
+      "peak_ratio": 34.501955912290605,
+      "passes": null,
+      "matvecs": null,
+      "time_s": null,
+      "rank": 11
+    },
+    "svd": {
+      "angle_rad": 1.0239634150855937e-15,
+      "angle_deg": 5.866878206020697e-14,
+      "residual_db": -25.062850275438258,
+      "gps_loss_db": -0.07556530065311914,
+      "detected": true,
+      "peak_ratio": 34.19776831778851,
+      "passes": 1,
+      "matvecs": null,
+      "time_s": 0.04266836610622704,
+      "rank": 11
+    },
+    "evd": {
+      "angle_rad": 4.18088141865029e-09,
+      "angle_deg": 2.395468599333298e-07,
+      "residual_db": -25.062850274882887,
+      "gps_loss_db": -0.07556530066638373,
+      "detected": true,
+      "peak_ratio": 34.197768315660376,
+      "passes": 1,
+      "matvecs": null,
+      "time_s": 0.009086159989237785,
+      "rank": 11
+    },
+    "rsvd": {
+      "angle_rad": 0.11529812954842826,
+      "angle_deg": 6.606096208877547,
+      "residual_db": -24.748014756580766,
+      "gps_loss_db": -0.07615276424403247,
+      "detected": true,
+      "peak_ratio": 34.02187945615708,
+      "passes": 6,
+      "matvecs": 126,
+      "time_s": 0.02141837403178215,
+      "rank": 11
+    },
+    "krylov": {
+      "angle_rad": 0.0037879156453140828,
+      "angle_deg": 0.21703157962807063,
+      "residual_db": -25.060789402043323,
+      "gps_loss_db": -0.07557142380349617,
+      "detected": true,
+      "peak_ratio": 34.196808687562005,
+      "passes": 6,
+      "matvecs": 168,
+      "time_s": 0.028389933053404093,
+      "rank": 11
+    },
+    "rrqr": {
+      "angle_rad": 1.1999662596032743,
+      "angle_deg": 68.75300223336731,
+      "residual_db": -1.0945451697092288,
+      "gps_loss_db": -0.10801091818824575,
+      "detected": false,
+      "peak_ratio": 13.943380756371479,
+      "passes": 1,
+      "matvecs": null,
+      "time_s": 0.12386763002723455,
+      "rank": 11
+    }
+  },
+  "predictions": {
+    "kappa": 13503.015620547185,
+    "evd_angle_rad_spec": 4.048571052822442e-08,
+    "evd_angle_rad_gap": 1.2662430265011217e-08,
+    "rsvd_err_factor_q2_p10": 0.06982574269564541,
+    "table": {
+      "svd": "angle 0; residual ~ -25.1 dB",
+      "evd": "angle ~1e-8 rad; residual = svd to 0.01 dB",
+      "rsvd": "angle ~0.1 rad (a few deg); residual 0.5-1.5 dB worse than svd",
+      "krylov": "angle well below rsvd; residual within 0.3 dB of svd",
+      "rrqr": "angle > 10 deg; residual many dB worse, maybe above 0"
+    }
+  },
+  "provenance": {
+    "git_commit": "9497ece0ba873adf892affc8c21a5e604360f6ae",
+    "git_dirty": false,
+    "created_utc": "2026-12-10T17:57:44Z",
+    "sim_version": "0.2.0"
+  }
+}

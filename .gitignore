@@ -1,7 +1,10 @@
 __pycache__/
 .pytest_cache/
-figs/
+**/figs/*
+!**/figs/labeled/
 *.npy
 .venv/
 *.npz
 *.mat
+!analysis/results/*_summary.json
+!tests/analysis/data/*.npz

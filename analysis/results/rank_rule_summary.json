@@ -1,0 +1,2579 @@
+{
+  "margins": {
+    "K4000": {
+      "noise": {
+        "margin": 0.015361822850196827,
+        "margin_db": 0.13241660195094362,
+        "n_runs": 200,
+        "false_rate_at_margin": 0.01,
+        "false_rate_margin0": 0.305
+      },
+      "gps": {
+        "margin": 0.06066099976801853,
+        "margin_db": 0.5115320049785279,
+        "n_runs": 200,
+        "false_rate_at_margin": 0.01,
+        "false_rate_margin0": 0.935
+      }
+    },
+    "K20000": {
+      "noise": {
+        "margin": 0.008976571958985602,
+        "margin_db": 0.07762164412256413,
+        "n_runs": 200,
+        "false_rate_at_margin": 0.01,
+        "false_rate_margin0": 0.3
+      },
+      "gps": {
+        "margin": 0.09228427261111616,
+        "margin_db": 0.7667136091266817,
+        "n_runs": 200,
+        "false_rate_at_margin": 0.01,
+        "false_rate_margin0": 1.0
+      }
+    }
+  },
+  "rules": {
+    "mp_median": {
+      "all": {
+        "p_under": 0.0,
+        "p_exact": 0.7966666666666666,
+        "p_over": 0.20333333333333334,
+        "detection_rate": 0.9533333333333334,
+        "mean_gps_loss_db": -0.17083140644473416,
+        "median_residual_db": -26.517462900359014,
+        "n_runs": 600
+      },
+      "K4000": {
+        "p_under": 0.0,
+        "p_exact": 0.8,
+        "p_over": 0.2,
+        "detection_rate": 0.9533333333333334,
+        "mean_gps_loss_db": -0.16786839026405317,
+        "median_residual_db": -23.99990381970811,
+        "n_runs": 300
+      },
+      "K20000": {
+        "p_under": 0.0,
+        "p_exact": 0.7933333333333333,
+        "p_over": 0.20666666666666667,
+        "detection_rate": 0.9533333333333334,
+        "mean_gps_loss_db": -0.17379442262541517,
+        "median_residual_db": -28.412728393051708,
+        "n_runs": 300
+      }
+    },
+    "mp_iter": {
+      "all": {
+        "p_under": 0.0,
+        "p_exact": 0.7966666666666666,
+        "p_over": 0.20333333333333334,
+        "detection_rate": 0.9533333333333334,
+        "mean_gps_loss_db": -0.17083140644473416,
+        "median_residual_db": -26.517462900359014,
+        "n_runs": 600
+      },
+      "K4000": {
+        "p_under": 0.0,
+        "p_exact": 0.8,
+        "p_over": 0.2,
+        "detection_rate": 0.9533333333333334,
+        "mean_gps_loss_db": -0.16786839026405317,
+        "median_residual_db": -23.99990381970811,
+        "n_runs": 300
+      },
+      "K20000": {
+        "p_under": 0.0,
+        "p_exact": 0.7933333333333333,
+        "p_over": 0.20666666666666667,
+        "detection_rate": 0.9533333333333334,
+        "mean_gps_loss_db": -0.17379442262541517,
+        "median_residual_db": -28.412728393051708,
+        "n_runs": 300
+      }
+    },
+    "oracle_mp": {
+      "all": {
+        "p_under": 0.0,
+        "p_exact": 0.785,
+        "p_over": 0.215,
+        "detection_rate": 0.9533333333333334,
+        "mean_gps_loss_db": -0.1876112279880416,
+        "median_residual_db": -26.517462900359014,
+        "n_runs": 600
+      },
+      "K4000": {
+        "p_under": 0.0,
+        "p_exact": 0.8,
+        "p_over": 0.2,
+        "detection_rate": 0.9533333333333334,
+        "mean_gps_loss_db": -0.16786839026405317,
+        "median_residual_db": -23.99990381970811,
+        "n_runs": 300
+      },
+      "K20000": {
+        "p_under": 0.0,
+        "p_exact": 0.77,
+        "p_over": 0.23,
+        "detection_rate": 0.9533333333333334,
+        "mean_gps_loss_db": -0.20735406571203008,
+        "median_residual_db": -28.426778453186387,
+        "n_runs": 300
+      }
+    },
+    "mdl": {
+      "all": {
+        "p_under": 0.0,
+        "p_exact": 0.86,
+        "p_over": 0.14,
+        "detection_rate": 0.9516666666666667,
+        "mean_gps_loss_db": -0.18135877408462842,
+        "median_residual_db": -26.504097824984548,
+        "n_runs": 600
+      },
+      "K4000": {
+        "p_under": 0.0,
+        "p_exact": 0.9366666666666666,
+        "p_over": 0.06333333333333334,
+        "detection_rate": 0.95,
+        "mean_gps_loss_db": -0.16566944810632098,
+        "median_residual_db": -23.36787929813994,
+        "n_runs": 300
+      },
+      "K20000": {
+        "p_under": 0.0,
+        "p_exact": 0.7833333333333333,
+        "p_over": 0.21666666666666667,
+        "detection_rate": 0.9533333333333334,
+        "mean_gps_loss_db": -0.19704810006293583,
+        "median_residual_db": -28.426778453186387,
+        "n_runs": 300
+      }
+    },
+    "max_gap": {
+      "all": {
+        "p_under": 0.7333333333333333,
+        "p_exact": 0.2,
+        "p_over": 0.06666666666666667,
+        "detection_rate": 0.5116666666666667,
+        "mean_gps_loss_db": -0.22170325237984126,
+        "median_residual_db": -6.968426543043632,
+        "n_runs": 600
+      },
+      "K4000": {
+        "p_under": 0.7333333333333333,
+        "p_exact": 0.2,
+        "p_over": 0.06666666666666667,
+        "detection_rate": 0.53,
+        "mean_gps_loss_db": -0.16617518951445306,
+        "median_residual_db": -6.968426543043632,
+        "n_runs": 300
+      },
+      "K20000": {
+        "p_under": 0.7333333333333333,
+        "p_exact": 0.2,
+        "p_over": 0.06666666666666667,
+        "detection_rate": 0.49333333333333335,
+        "mean_gps_loss_db": -0.27723131524522937,
+        "median_residual_db": -6.937337521494451,
+        "n_runs": 300
+      }
+    },
+    "mp_db_margin_0": {
+      "all": {
+        "p_under": 0.0,
+        "p_exact": 0.17666666666666667,
+        "p_over": 0.8233333333333334,
+        "detection_rate": 0.5616666666666666,
+        "mean_gps_loss_db": -2.568183383255951,
+        "median_residual_db": -28.48725502835479,
+        "n_runs": 600
+      },
+      "K4000": {
+        "p_under": 0.0,
+        "p_exact": 0.35333333333333333,
+        "p_over": 0.6466666666666666,
+        "detection_rate": 0.8866666666666667,
+        "mean_gps_loss_db": -0.6606953281321734,
+        "median_residual_db": -24.064732896133698,
+        "n_runs": 300
+      },
+      "K20000": {
+        "p_under": 0.0,
+        "p_exact": 0.0,
+        "p_over": 1.0,
+        "detection_rate": 0.23666666666666666,
+        "mean_gps_loss_db": -4.475671438379728,
+        "median_residual_db": -29.299334942689715,
+        "n_runs": 300
+      }
+    },
+    "mp_db_margin_0.25": {
+      "all": {
+        "p_under": 0.0,
+        "p_exact": 0.37166666666666665,
+        "p_over": 0.6283333333333333,
+        "detection_rate": 0.8133333333333334,
+        "mean_gps_loss_db": -1.4350600544925347,
+        "median_residual_db": -27.86432419310202,
+        "n_runs": 600
+      },
+      "K4000": {
+        "p_under": 0.0,
+        "p_exact": 0.7266666666666667,
+        "p_over": 0.2733333333333333,
+        "detection_rate": 0.9533333333333334,
+        "mean_gps_loss_db": -0.22288419662351658,
+        "median_residual_db": -23.99990381970811,
+        "n_runs": 300
+      },
+      "K20000": {
+        "p_under": 0.0,
+        "p_exact": 0.016666666666666666,
+        "p_over": 0.9833333333333333,
+        "detection_rate": 0.6733333333333333,
+        "mean_gps_loss_db": -2.647235912361553,
+        "median_residual_db": -28.902908366121814,
+        "n_runs": 300
+      }
+    },
+    "mp_db_margin_0.5": {
+      "all": {
+        "p_under": 0.0,
+        "p_exact": 0.5633333333333334,
+        "p_over": 0.43666666666666665,
+        "detection_rate": 0.9266666666666666,
+        "mean_gps_loss_db": -0.5063261138931081,
+        "median_residual_db": -26.645716058225315,
+        "n_runs": 600
+      },
+      "K4000": {
+        "p_under": 0.0,
+        "p_exact": 0.8,
+        "p_over": 0.2,
+        "detection_rate": 0.9533333333333334,
+        "mean_gps_loss_db": -0.16786839026405317,
+        "median_residual_db": -23.99990381970811,
+        "n_runs": 300
+      },
+      "K20000": {
+        "p_under": 0.0,
+        "p_exact": 0.32666666666666666,
+        "p_over": 0.6733333333333333,
+        "detection_rate": 0.9,
+        "mean_gps_loss_db": -0.8447838375221632,
+        "median_residual_db": -28.487602422736483,
+        "n_runs": 300
+      }
+    },
+    "mp_db_margin_1": {
+      "all": {
+        "p_under": 0.0,
+        "p_exact": 0.8666666666666667,
+        "p_over": 0.13333333333333333,
+        "detection_rate": 0.9516666666666667,
+        "mean_gps_loss_db": -0.1660762307324871,
+        "median_residual_db": -26.504097824984548,
+        "n_runs": 600
+      },
+      "K4000": {
+        "p_under": 0.0,
+        "p_exact": 0.9333333333333333,
+        "p_over": 0.06666666666666667,
+        "detection_rate": 0.95,
+        "mean_gps_loss_db": -0.16569678303713464,
+        "median_residual_db": -23.464630862298613,
+        "n_runs": 300
+      },
+      "K20000": {
+        "p_under": 0.0,
+        "p_exact": 0.8,
+        "p_over": 0.2,
+        "detection_rate": 0.9533333333333334,
+        "mean_gps_loss_db": -0.16645567842783948,
+        "median_residual_db": -28.412728393051708,
+        "n_runs": 300
+      }
+    },
+    "mp_db_margin_2": {
+      "all": {
+        "p_under": 0.005,
+        "p_exact": 0.9933333333333333,
+        "p_over": 0.0016666666666666668,
+        "detection_rate": 0.95,
+        "mean_gps_loss_db": -0.16512967988543314,
+        "median_residual_db": -25.168915525809076,
+        "n_runs": 600
+      },
+      "K4000": {
+        "p_under": 0.01,
+        "p_exact": 0.99,
+        "p_over": 0.0,
+        "detection_rate": 0.95,
+        "mean_gps_loss_db": -0.16526876398299947,
+        "median_residual_db": -23.31550036121301,
+        "n_runs": 300
+      },
+      "K20000": {
+        "p_under": 0.0,
+        "p_exact": 0.9966666666666667,
+        "p_over": 0.0033333333333333335,
+        "detection_rate": 0.95,
+        "mean_gps_loss_db": -0.16499059578786682,
+        "median_residual_db": -26.730624957978726,
+        "n_runs": 300
+      }
+    },
+    "mp_db_margin_3": {
+      "all": {
+        "p_under": 0.07,
+        "p_exact": 0.93,
+        "p_over": 0.0,
+        "detection_rate": 0.9483333333333334,
+        "mean_gps_loss_db": -0.1647559898843285,
+        "median_residual_db": -25.14308963461498,
+        "n_runs": 600
+      },
+      "K4000": {
+        "p_under": 0.13333333333333333,
+        "p_exact": 0.8666666666666667,
+        "p_over": 0.0,
+        "detection_rate": 0.9466666666666667,
+        "mean_gps_loss_db": -0.16455868001512083,
+        "median_residual_db": -22.883324907997604,
+        "n_runs": 300
+      },
+      "K20000": {
+        "p_under": 0.006666666666666667,
+        "p_exact": 0.9933333333333333,
+        "p_over": 0.0,
+        "detection_rate": 0.95,
+        "mean_gps_loss_db": -0.16495329975353612,
+        "median_residual_db": -26.726034522976626,
+        "n_runs": 300
+      }
+    },
+    "mp_db_margin_5": {
+      "all": {
+        "p_under": 0.145,
+        "p_exact": 0.855,
+        "p_over": 0.0,
+        "detection_rate": 0.945,
+        "mean_gps_loss_db": -0.16388077841680185,
+        "median_residual_db": -24.77687218733095,
+        "n_runs": 600
+      },
+      "K4000": {
+        "p_under": 0.15666666666666668,
+        "p_exact": 0.8433333333333334,
+        "p_over": 0.0,
+        "detection_rate": 0.94,
+        "mean_gps_loss_db": -0.1632751635666615,
+        "median_residual_db": -22.86335346259579,
+        "n_runs": 300
+      },
+      "K20000": {
+        "p_under": 0.13333333333333333,
+        "p_exact": 0.8666666666666667,
+        "p_over": 0.0,
+        "detection_rate": 0.95,
+        "mean_gps_loss_db": -0.1644863932669422,
+        "median_residual_db": -26.05253142438766,
+        "n_runs": 300
+      }
+    },
+    "r_true (reference)": {
+      "all": {
+        "p_under": 0.0,
+        "p_exact": 1.0,
+        "p_over": 0.0,
+        "detection_rate": 0.95,
+        "mean_gps_loss_db": -0.16514891066282028,
+        "median_residual_db": -25.15520605486642,
+        "n_runs": 600
+      },
+      "K4000": {
+        "p_under": 0.0,
+        "p_exact": 1.0,
+        "p_over": 0.0,
+        "detection_rate": 0.95,
+        "mean_gps_loss_db": -0.16531632334144505,
+        "median_residual_db": -23.36787929813994,
+        "n_runs": 300
+      },
+      "K20000": {
+        "p_under": 0.0,
+        "p_exact": 1.0,
+        "p_over": 0.0,
+        "detection_rate": 0.95,
+        "mean_gps_loss_db": -0.1649814979841955,
+        "median_residual_db": -26.728835042055962,
+        "n_runs": 300
+      }
+    }
+  },
+  "gps_check": {
+    "K4000": {
+      "count_rule1_margin0": [
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        0,
+        1,
+        3,
+        2,
+        1,
+        3,
+        4,
+        1,
+        1,
+        1,
+        2
+      ],
+      "count_rule1_calibrated": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "calibrated_margin_from_K": 4000,
+      "count_mp_db_margin": {
+        "0": 1.85,
+        "0.25": 0.35,
+        "0.5": 0.0,
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "5": 0.0
+      },
+      "predicted_gps_db_over_edge": [
+        0.156,
+        0.095,
+        0.025,
+        NaN,
+        NaN
+      ],
+      "gps_loss_db_mean_r0_3": [
+        1.928654933106571e-15,
+        -0.6148977924642474,
+        -1.0895180036908394,
+        -1.4154713861784727
+      ],
+      "detection_rate_r0_3": [
+        1.0,
+        0.95,
+        0.9,
+        0.75
+      ],
+      "n_seeds": 20
+    },
+    "K100000": {
+      "count_rule1_margin0": [
+        5,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        5,
+        6,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "count_rule1_calibrated": [
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        0,
+        1,
+        2,
+        1
+      ],
+      "calibrated_margin_from_K": 20000,
+      "count_mp_db_margin": {
+        "0": 5.95,
+        "0.25": 4.0,
+        "0.5": 2.95,
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "5": 0.0
+      },
+      "predicted_gps_db_over_edge": [
+        0.862,
+        0.753,
+        0.588,
+        0.394,
+        0.203
+      ],
+      "gps_loss_db_mean_r0_3": [
+        -2.8664633943297246e-14,
+        -1.1375160946014353,
+        -2.500098689170353,
+        -4.042352039272201
+      ],
+      "detection_rate_r0_3": [
+        0.95,
+        0.95,
+        0.8,
+        0.3
+      ],
+      "n_seeds": 20
+    }
+  },
+  "cost": {
+    "all": {
+      "d": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "residual_db_mean": [
+        17.493917595870755,
+        13.110114907213896,
+        3.860527284502787,
+        -3.7764462154283884,
+        -27.087839015612072,
+        -28.48658956781706,
+        -28.735189034608766,
+        -28.989848113035293,
+        -29.198352837125768,
+        -29.328091688565955,
+        -29.42652001563183,
+        -29.503127827690857,
+        -29.56886922405829,
+        -29.629046240421108,
+        -29.68849503526746,
+        -29.748184215830523,
+        -29.804839433642428
+      ],
+      "gps_loss_db_mean": [
+        -0.17352579525204176,
+        -0.16296697425973722,
+        -0.16509536017516466,
+        -0.1601737828537269,
+        -0.16514891066282028,
+        -0.8125472726209194,
+        -1.5907543443263985,
+        -2.324094282878196,
+        -3.0121477178930878,
+        -3.4886587847423636,
+        -3.7501323330786485,
+        -3.926921843974895,
+        -4.083048798811576,
+        -4.227942029800929,
+        -4.358359443438409,
+        -4.476883039511533,
+        -4.5908037351863955
+      ],
+      "detection_rate": [
+        0.0,
+        0.10625,
+        0.4403846153846154,
+        0.6803571428571429,
+        0.95,
+        0.905,
+        0.83,
+        0.6633333333333333,
+        0.4816666666666667,
+        0.37833333333333335,
+        0.305,
+        0.265,
+        0.22,
+        0.21333333333333335,
+        0.19166666666666668,
+        0.16666666666666666,
+        0.14666666666666667
+      ],
+      "gps_overlap_k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "gps_overlap_mean": [
+        0.5634654762426411,
+        0.6075856034597305,
+        0.5088625428917887,
+        0.4402023694955864,
+        0.29630795627851725,
+        0.14477207858235006,
+        0.08095667723948019,
+        0.05838536834323867,
+        0.05159890068388146,
+        0.041743157625898045,
+        0.034560190042443505,
+        0.03221820866297744
+      ]
+    },
+    "K4000": {
+      "d": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "residual_db_mean": [
+        17.46696226243781,
+        13.075311862882389,
+        3.8558309319565365,
+        -3.6994862693436965,
+        -25.203734351877262,
+        -26.08905631765101,
+        -26.199508587050236,
+        -26.28490503500726,
+        -26.34768899487785,
+        -26.400144279182605,
+        -26.458696530403337,
+        -26.510603170255727,
+        -26.560664735416857,
+        -26.614127792770425,
+        -26.667774453002306,
+        -26.72007776504043,
+        -26.76944246508983
+      ],
+      "gps_loss_db_mean": [
+        -0.17352811319620676,
+        -0.16297050326533954,
+        -0.16511711473567672,
+        -0.16032476603800883,
+        -0.16531632334144505,
+        -0.6429291853249824,
+        -1.115521974544028,
+        -1.4703314363026925,
+        -1.7382382266846996,
+        -1.9561297636720587,
+        -2.1574601585248634,
+        -2.3383515232244685,
+        -2.4987674944421188,
+        -2.6431477369786434,
+        -2.7721488332119226,
+        -2.898543601102008,
+        -3.01734323204231
+      ],
+      "detection_rate": [
+        0.0,
+        0.1125,
+        0.4346153846153846,
+        0.6642857142857143,
+        0.95,
+        0.9066666666666666,
+        0.8366666666666667,
+        0.76,
+        0.68,
+        0.64,
+        0.5566666666666666,
+        0.49666666666666665,
+        0.4166666666666667,
+        0.4033333333333333,
+        0.36,
+        0.31333333333333335,
+        0.2733333333333333
+      ],
+      "gps_overlap_k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "gps_overlap_mean": [
+        0.4147587623527175,
+        0.3850048945841876,
+        0.2478556631474475,
+        0.1656463515729984,
+        0.11794045039140261,
+        0.09749599618598997,
+        0.0831407632897941,
+        0.06533612745259007,
+        0.054087915886002105,
+        0.044720495169421164,
+        0.04127663251475642,
+        0.037455920451770035
+      ]
+    },
+    "K20000": {
+      "d": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "residual_db_mean": [
+        17.520872929303703,
+        13.144917951545398,
+        3.8652236370490387,
+        -3.853406161513078,
+        -28.971943679346882,
+        -30.884122817983112,
+        -31.270869482167292,
+        -31.694791191063334,
+        -32.049016679373686,
+        -32.2560390979493,
+        -32.39434350086033,
+        -32.495652485125994,
+        -32.57707371269972,
+        -32.64396468807178,
+        -32.70921561753262,
+        -32.776290666620625,
+        -32.84023640219503
+      ],
+      "gps_loss_db_mean": [
+        -0.17352347730787687,
+        -0.1629634452541349,
+        -0.1650736056146526,
+        -0.16002279966944497,
+        -0.1649814979841955,
+        -0.9821653599168565,
+        -2.065986714108769,
+        -3.1778571294536997,
+        -4.286057209101477,
+        -5.0211878058126675,
+        -5.342804507632433,
+        -5.5154921647253214,
+        -5.667330103181033,
+        -5.812736322623215,
+        -5.944570053664893,
+        -6.055222477921056,
+        -6.164264238330483
+      ],
+      "detection_rate": [
+        0.0,
+        0.1,
+        0.4461538461538462,
+        0.6964285714285714,
+        0.95,
+        0.9033333333333333,
+        0.8233333333333334,
+        0.5666666666666667,
+        0.2833333333333333,
+        0.11666666666666667,
+        0.05333333333333334,
+        0.03333333333333333,
+        0.023333333333333334,
+        0.023333333333333334,
+        0.023333333333333334,
+        0.02,
+        0.02
+      ],
+      "gps_overlap_k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "gps_overlap_mean": [
+        0.7121721901325647,
+        0.8301663123352724,
+        0.7698694226361292,
+        0.7147583874181742,
+        0.4746754621656317,
+        0.19204816097870991,
+        0.07877259118916616,
+        0.05143460923388739,
+        0.049109885481760845,
+        0.03876582008237487,
+        0.027843747570130563,
+        0.026980496874184693
+      ]
+    }
+  },
+  "gps_overlap_noise_reference": {
+    "K4000": 0.0234375,
+    "K20000": 0.0390625
+  },
+  "bbp_gps": {
+    "K4000": {
+      "ell": [
+        0.303,
+        0.27,
+        0.221
+      ],
+      "cos2_predicted": [
+        0.589,
+        0.501,
+        0.303
+      ],
+      "cos2_measured_mean": [
+        0.325,
+        0.154,
+        0.067
+      ],
+      "capture_by_gps_top3_mean": [
+        0.594,
+        0.388,
+        0.2
+      ]
+    },
+    "K20000": {
+      "ell": [
+        0.303,
+        0.27,
+        0.221
+      ],
+      "cos2_predicted": [
+        0.911,
+        0.891,
+        0.845
+      ],
+      "cos2_measured_mean": [
+        0.698,
+        0.593,
+        0.644
+      ],
+      "capture_by_gps_top3_mean": [
+        0.918,
+        0.885,
+        0.775
+      ]
+    }
+  },
+  "safe_windows": {
+    "s00_n0w0_K4000": {
+      "gps_top_db": 0.15560314267988318,
+      "jammer_low_db": null,
+      "closed": false,
+      "jammer_low_ell_ge_1_db": null,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 0,
+      "predicted_jammer_count_ell_ge_1": 0,
+      "predicted_gps_count": 3
+    },
+    "s00_n0w0_K20000": {
+      "gps_top_db": 0.5710796199305778,
+      "jammer_low_db": null,
+      "closed": false,
+      "jammer_low_ell_ge_1_db": null,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 0,
+      "predicted_jammer_count_ell_ge_1": 0,
+      "predicted_gps_count": 5
+    },
+    "s01_n0w1_K4000": {
+      "gps_top_db": 0.15560314267988318,
+      "jammer_low_db": 6.034933316002263,
+      "closed": false,
+      "jammer_low_ell_ge_1_db": 6.034933316002263,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 13,
+      "predicted_jammer_count_ell_ge_1": 13,
+      "predicted_gps_count": 3
+    },
+    "s01_n0w1_K20000": {
+      "gps_top_db": 0.5710796199305778,
+      "jammer_low_db": 0.026017411871912866,
+      "closed": true,
+      "jammer_low_ell_ge_1_db": 6.771495977068243,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 14,
+      "predicted_jammer_count_ell_ge_1": 13,
+      "predicted_gps_count": 5
+    },
+    "s02_n0w2_K4000": {
+      "gps_top_db": 0.15560314267988318,
+      "jammer_low_db": 1.0627197195028848,
+      "closed": false,
+      "jammer_low_ell_ge_1_db": 5.537331220506347,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 16,
+      "predicted_jammer_count_ell_ge_1": 15,
+      "predicted_gps_count": 3
+    },
+    "s02_n0w2_K20000": {
+      "gps_top_db": 0.5710796199305778,
+      "jammer_low_db": 0.0015534711032793025,
+      "closed": true,
+      "jammer_low_ell_ge_1_db": 6.270160819158688,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 17,
+      "predicted_jammer_count_ell_ge_1": 15,
+      "predicted_gps_count": 5
+    },
+    "s03_n1w0_K4000": {
+      "gps_top_db": 0.15560314267988318,
+      "jammer_low_db": 49.64270264633222,
+      "closed": false,
+      "jammer_low_ell_ge_1_db": 49.64270264633222,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 1,
+      "predicted_jammer_count_ell_ge_1": 1,
+      "predicted_gps_count": 3
+    },
+    "s03_n1w0_K20000": {
+      "gps_top_db": 0.5710796199305778,
+      "jammer_low_db": 50.403658733010786,
+      "closed": false,
+      "jammer_low_ell_ge_1_db": 50.403658733010786,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 1,
+      "predicted_jammer_count_ell_ge_1": 1,
+      "predicted_gps_count": 5
+    },
+    "s04_n1w1_K4000": {
+      "gps_top_db": 0.15560314267988318,
+      "jammer_low_db": 0.034291416204202285,
+      "closed": true,
+      "jammer_low_ell_ge_1_db": 12.202900642807329,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 9,
+      "predicted_jammer_count_ell_ge_1": 8,
+      "predicted_gps_count": 3
+    },
+    "s04_n1w1_K20000": {
+      "gps_top_db": 0.5710796199305778,
+      "jammer_low_db": 0.34713875868337796,
+      "closed": true,
+      "jammer_low_ell_ge_1_db": 12.958819016301826,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 9,
+      "predicted_jammer_count_ell_ge_1": 8,
+      "predicted_gps_count": 5
+    },
+    "s05_n1w2_K4000": {
+      "gps_top_db": 0.15560314267988318,
+      "jammer_low_db": 2.5654145378687536,
+      "closed": false,
+      "jammer_low_ell_ge_1_db": 2.5654145378687536,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 16,
+      "predicted_jammer_count_ell_ge_1": 16,
+      "predicted_gps_count": 3
+    },
+    "s05_n1w2_K20000": {
+      "gps_top_db": 0.5710796199305778,
+      "jammer_low_db": 0.0015534711032793025,
+      "closed": true,
+      "jammer_low_ell_ge_1_db": 3.250948392842943,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 17,
+      "predicted_jammer_count_ell_ge_1": 16,
+      "predicted_gps_count": 5
+    },
+    "s06_n2w0_K4000": {
+      "gps_top_db": 0.15560314267988318,
+      "jammer_low_db": 49.64270264633222,
+      "closed": false,
+      "jammer_low_ell_ge_1_db": 49.64270264633222,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 2,
+      "predicted_jammer_count_ell_ge_1": 2,
+      "predicted_gps_count": 3
+    },
+    "s06_n2w0_K20000": {
+      "gps_top_db": 0.5710796199305778,
+      "jammer_low_db": 50.403658733010786,
+      "closed": false,
+      "jammer_low_ell_ge_1_db": 50.403658733010786,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 2,
+      "predicted_jammer_count_ell_ge_1": 2,
+      "predicted_gps_count": 5
+    },
+    "s07_n2w1_K4000": {
+      "gps_top_db": 0.15560314267988318,
+      "jammer_low_db": 7.75195636042784,
+      "closed": false,
+      "jammer_low_ell_ge_1_db": 7.75195636042784,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 10,
+      "predicted_jammer_count_ell_ge_1": 10,
+      "predicted_gps_count": 3
+    },
+    "s07_n2w1_K20000": {
+      "gps_top_db": 0.5710796199305778,
+      "jammer_low_db": 8.497609563546414,
+      "closed": false,
+      "jammer_low_ell_ge_1_db": 8.497609563546414,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 10,
+      "predicted_jammer_count_ell_ge_1": 10,
+      "predicted_gps_count": 5
+    },
+    "s08_n2w2_K4000": {
+      "gps_top_db": 0.15560314267988318,
+      "jammer_low_db": 0.034291416204202285,
+      "closed": true,
+      "jammer_low_ell_ge_1_db": 7.75195636042784,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 18,
+      "predicted_jammer_count_ell_ge_1": 17,
+      "predicted_gps_count": 3
+    },
+    "s08_n2w2_K20000": {
+      "gps_top_db": 0.5710796199305778,
+      "jammer_low_db": 0.34713875868337796,
+      "closed": true,
+      "jammer_low_ell_ge_1_db": 8.497609563546414,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 18,
+      "predicted_jammer_count_ell_ge_1": 17,
+      "predicted_gps_count": 5
+    },
+    "s09_n3w0_K4000": {
+      "gps_top_db": 0.15560314267988318,
+      "jammer_low_db": 49.64270264633222,
+      "closed": false,
+      "jammer_low_ell_ge_1_db": 49.64270264633222,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 3,
+      "predicted_jammer_count_ell_ge_1": 3,
+      "predicted_gps_count": 3
+    },
+    "s09_n3w0_K20000": {
+      "gps_top_db": 0.5710796199305778,
+      "jammer_low_db": 50.403658733010786,
+      "closed": false,
+      "jammer_low_ell_ge_1_db": 50.403658733010786,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 3,
+      "predicted_jammer_count_ell_ge_1": 3,
+      "predicted_gps_count": 5
+    },
+    "s10_n3w1_K4000": {
+      "gps_top_db": 0.15560314267988318,
+      "jammer_low_db": 1.0627197195028848,
+      "closed": false,
+      "jammer_low_ell_ge_1_db": 15.295341523217415,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 10,
+      "predicted_jammer_count_ell_ge_1": 9,
+      "predicted_gps_count": 3
+    },
+    "s10_n3w1_K20000": {
+      "gps_top_db": 0.5710796199305778,
+      "jammer_low_db": 1.6684616260320446,
+      "closed": false,
+      "jammer_low_ell_ge_1_db": 16.05388298412582,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 10,
+      "predicted_jammer_count_ell_ge_1": 9,
+      "predicted_gps_count": 5
+    },
+    "s11_n3w2_K4000": {
+      "gps_top_db": 0.15560314267988318,
+      "jammer_low_db": 2.5654145378687536,
+      "closed": false,
+      "jammer_low_ell_ge_1_db": 2.5654145378687536,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 24,
+      "predicted_jammer_count_ell_ge_1": 24,
+      "predicted_gps_count": 3
+    },
+    "s11_n3w2_K20000": {
+      "gps_top_db": 0.5710796199305778,
+      "jammer_low_db": 3.250948392842943,
+      "closed": false,
+      "jammer_low_ell_ge_1_db": 3.250948392842943,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 24,
+      "predicted_jammer_count_ell_ge_1": 24,
+      "predicted_gps_count": 5
+    },
+    "s12_n3w2_K4000": {
+      "gps_top_db": 0.15560314267988318,
+      "jammer_low_db": 2.5654145378687536,
+      "closed": false,
+      "jammer_low_ell_ge_1_db": 2.5654145378687536,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 17,
+      "predicted_jammer_count_ell_ge_1": 17,
+      "predicted_gps_count": 3
+    },
+    "s12_n3w2_K20000": {
+      "gps_top_db": 0.5710796199305778,
+      "jammer_low_db": 3.250948392842943,
+      "closed": false,
+      "jammer_low_ell_ge_1_db": 3.250948392842943,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 17,
+      "predicted_jammer_count_ell_ge_1": 17,
+      "predicted_gps_count": 5
+    },
+    "s13_n3w2_K4000": {
+      "gps_top_db": 0.15560314267988318,
+      "jammer_low_db": 5.511398122591366,
+      "closed": false,
+      "jammer_low_ell_ge_1_db": 5.511398122591366,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 23,
+      "predicted_jammer_count_ell_ge_1": 23,
+      "predicted_gps_count": 3
+    },
+    "s13_n3w2_K20000": {
+      "gps_top_db": 0.5710796199305778,
+      "jammer_low_db": 0.058583332672374366,
+      "closed": true,
+      "jammer_low_ell_ge_1_db": 6.244014973980303,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 25,
+      "predicted_jammer_count_ell_ge_1": 23,
+      "predicted_gps_count": 5
+    },
+    "s14_n2w2_K4000": {
+      "gps_top_db": 0.15560314267988318,
+      "jammer_low_db": 5.632502756184792,
+      "closed": false,
+      "jammer_low_ell_ge_1_db": 5.632502756184792,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 18,
+      "predicted_jammer_count_ell_ge_1": 18,
+      "predicted_gps_count": 3
+    },
+    "s14_n2w2_K20000": {
+      "gps_top_db": 0.5710796199305778,
+      "jammer_low_db": 0.058583332672374366,
+      "closed": true,
+      "jammer_low_ell_ge_1_db": 6.3660967366409045,
+      "closed_ell_ge_1": false,
+      "predicted_jammer_count": 19,
+      "predicted_jammer_count_ell_ge_1": 18,
+      "predicted_gps_count": 5
+    }
+  },
+  "safe_windows_closed": [
+    "s01_n0w1_K20000",
+    "s02_n0w2_K20000",
+    "s04_n1w1_K4000",
+    "s04_n1w1_K20000",
+    "s05_n1w2_K20000",
+    "s08_n2w2_K4000",
+    "s08_n2w2_K20000",
+    "s13_n3w2_K20000",
+    "s14_n2w2_K20000"
+  ],
+  "safe_windows_closed_ell_ge_1": [],
+  "scenarios": {
+    "s00_n0w0_K4000": {
+      "K": 4000,
+      "jammers": []
+    },
+    "s00_n0w0_K20000": {
+      "K": 20000,
+      "jammers": []
+    },
+    "s01_n0w1_K4000": {
+      "K": 4000,
+      "jammers": [
+        {
+          "angle_deg": 62.1,
+          "jnr_db": 45.0,
+          "kind": "wide",
+          "offset_hz": 512650,
+          "bw_hz": 2000000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s01_n0w1_K20000": {
+      "K": 20000,
+      "jammers": [
+        {
+          "angle_deg": 62.1,
+          "jnr_db": 45.0,
+          "kind": "wide",
+          "offset_hz": 512650,
+          "bw_hz": 2000000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s02_n0w2_K4000": {
+      "K": 4000,
+      "jammers": [
+        {
+          "angle_deg": -47.6,
+          "jnr_db": 45.0,
+          "kind": "wide",
+          "offset_hz": 610168,
+          "bw_hz": 500000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 45.3,
+          "jnr_db": 45.0,
+          "kind": "wide",
+          "offset_hz": 1095801,
+          "bw_hz": 1000000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s02_n0w2_K20000": {
+      "K": 20000,
+      "jammers": [
+        {
+          "angle_deg": -47.6,
+          "jnr_db": 45.0,
+          "kind": "wide",
+          "offset_hz": 610168,
+          "bw_hz": 500000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 45.3,
+          "jnr_db": 45.0,
+          "kind": "wide",
+          "offset_hz": 1095801,
+          "bw_hz": 1000000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s03_n1w0_K4000": {
+      "K": 4000,
+      "jammers": [
+        {
+          "angle_deg": -26.2,
+          "jnr_db": 30.0,
+          "kind": "narrow",
+          "offset_hz": -953971,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s03_n1w0_K20000": {
+      "K": 20000,
+      "jammers": [
+        {
+          "angle_deg": -26.2,
+          "jnr_db": 30.0,
+          "kind": "narrow",
+          "offset_hz": -953971,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s04_n1w1_K4000": {
+      "K": 4000,
+      "jammers": [
+        {
+          "angle_deg": 47.4,
+          "jnr_db": 45.0,
+          "kind": "narrow",
+          "offset_hz": -1123764,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 26.9,
+          "jnr_db": 60.0,
+          "kind": "wide",
+          "offset_hz": 837832,
+          "bw_hz": 500000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s04_n1w1_K20000": {
+      "K": 20000,
+      "jammers": [
+        {
+          "angle_deg": 47.4,
+          "jnr_db": 45.0,
+          "kind": "narrow",
+          "offset_hz": -1123764,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 26.9,
+          "jnr_db": 60.0,
+          "kind": "wide",
+          "offset_hz": 837832,
+          "bw_hz": 500000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s05_n1w2_K4000": {
+      "K": 4000,
+      "jammers": [
+        {
+          "angle_deg": 19.3,
+          "jnr_db": 60.0,
+          "kind": "narrow",
+          "offset_hz": -310683,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 68.8,
+          "jnr_db": 45.0,
+          "kind": "wide",
+          "offset_hz": 1073433,
+          "bw_hz": 1000000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -56.5,
+          "jnr_db": 30.0,
+          "kind": "wide",
+          "offset_hz": 370275,
+          "bw_hz": 500000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s05_n1w2_K20000": {
+      "K": 20000,
+      "jammers": [
+        {
+          "angle_deg": 19.3,
+          "jnr_db": 60.0,
+          "kind": "narrow",
+          "offset_hz": -310683,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 68.8,
+          "jnr_db": 45.0,
+          "kind": "wide",
+          "offset_hz": 1073433,
+          "bw_hz": 1000000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -56.5,
+          "jnr_db": 30.0,
+          "kind": "wide",
+          "offset_hz": 370275,
+          "bw_hz": 500000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s06_n2w0_K4000": {
+      "K": 4000,
+      "jammers": [
+        {
+          "angle_deg": 67.5,
+          "jnr_db": 30.0,
+          "kind": "narrow",
+          "offset_hz": -107204,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -64.3,
+          "jnr_db": 30.0,
+          "kind": "narrow",
+          "offset_hz": 1393327,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s06_n2w0_K20000": {
+      "K": 20000,
+      "jammers": [
+        {
+          "angle_deg": 67.5,
+          "jnr_db": 30.0,
+          "kind": "narrow",
+          "offset_hz": -107204,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -64.3,
+          "jnr_db": 30.0,
+          "kind": "narrow",
+          "offset_hz": 1393327,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s07_n2w1_K4000": {
+      "K": 4000,
+      "jammers": [
+        {
+          "angle_deg": 20.8,
+          "jnr_db": 60.0,
+          "kind": "narrow",
+          "offset_hz": -1270401,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -3.1,
+          "jnr_db": 45.0,
+          "kind": "narrow",
+          "offset_hz": -253190,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 32.9,
+          "jnr_db": 75.0,
+          "kind": "wide",
+          "offset_hz": -1098218,
+          "bw_hz": 500000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s07_n2w1_K20000": {
+      "K": 20000,
+      "jammers": [
+        {
+          "angle_deg": 20.8,
+          "jnr_db": 60.0,
+          "kind": "narrow",
+          "offset_hz": -1270401,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -3.1,
+          "jnr_db": 45.0,
+          "kind": "narrow",
+          "offset_hz": -253190,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 32.9,
+          "jnr_db": 75.0,
+          "kind": "wide",
+          "offset_hz": -1098218,
+          "bw_hz": 500000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s08_n2w2_K4000": {
+      "K": 4000,
+      "jammers": [
+        {
+          "angle_deg": 49.8,
+          "jnr_db": 75.0,
+          "kind": "narrow",
+          "offset_hz": -1272493,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 18.5,
+          "jnr_db": 30.0,
+          "kind": "narrow",
+          "offset_hz": -70581,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -53.5,
+          "jnr_db": 75.0,
+          "kind": "wide",
+          "offset_hz": -193831,
+          "bw_hz": 500000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -20.9,
+          "jnr_db": 60.0,
+          "kind": "wide",
+          "offset_hz": 107962,
+          "bw_hz": 500000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s08_n2w2_K20000": {
+      "K": 20000,
+      "jammers": [
+        {
+          "angle_deg": 49.8,
+          "jnr_db": 75.0,
+          "kind": "narrow",
+          "offset_hz": -1272493,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 18.5,
+          "jnr_db": 30.0,
+          "kind": "narrow",
+          "offset_hz": -70581,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -53.5,
+          "jnr_db": 75.0,
+          "kind": "wide",
+          "offset_hz": -193831,
+          "bw_hz": 500000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -20.9,
+          "jnr_db": 60.0,
+          "kind": "wide",
+          "offset_hz": 107962,
+          "bw_hz": 500000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s09_n3w0_K4000": {
+      "K": 4000,
+      "jammers": [
+        {
+          "angle_deg": 47.8,
+          "jnr_db": 30.0,
+          "kind": "narrow",
+          "offset_hz": -916496,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 35.0,
+          "jnr_db": 60.0,
+          "kind": "narrow",
+          "offset_hz": -1045671,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -23.6,
+          "jnr_db": 45.0,
+          "kind": "narrow",
+          "offset_hz": 127904,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s09_n3w0_K20000": {
+      "K": 20000,
+      "jammers": [
+        {
+          "angle_deg": 47.8,
+          "jnr_db": 30.0,
+          "kind": "narrow",
+          "offset_hz": -916496,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 35.0,
+          "jnr_db": 60.0,
+          "kind": "narrow",
+          "offset_hz": -1045671,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -23.6,
+          "jnr_db": 45.0,
+          "kind": "narrow",
+          "offset_hz": 127904,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s10_n3w1_K4000": {
+      "K": 4000,
+      "jammers": [
+        {
+          "angle_deg": 60.3,
+          "jnr_db": 30.0,
+          "kind": "narrow",
+          "offset_hz": -1293598,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 1.7,
+          "jnr_db": 75.0,
+          "kind": "narrow",
+          "offset_hz": 607879,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 29.8,
+          "jnr_db": 75.0,
+          "kind": "narrow",
+          "offset_hz": -162963,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -36.4,
+          "jnr_db": 45.0,
+          "kind": "wide",
+          "offset_hz": -776290,
+          "bw_hz": 500000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s10_n3w1_K20000": {
+      "K": 20000,
+      "jammers": [
+        {
+          "angle_deg": 60.3,
+          "jnr_db": 30.0,
+          "kind": "narrow",
+          "offset_hz": -1293598,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 1.7,
+          "jnr_db": 75.0,
+          "kind": "narrow",
+          "offset_hz": 607879,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 29.8,
+          "jnr_db": 75.0,
+          "kind": "narrow",
+          "offset_hz": -162963,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -36.4,
+          "jnr_db": 45.0,
+          "kind": "wide",
+          "offset_hz": -776290,
+          "bw_hz": 500000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s11_n3w2_K4000": {
+      "K": 4000,
+      "jammers": [
+        {
+          "angle_deg": -48.5,
+          "jnr_db": 30.0,
+          "kind": "narrow",
+          "offset_hz": 1406238,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 0.8,
+          "jnr_db": 75.0,
+          "kind": "narrow",
+          "offset_hz": -759152,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 22.1,
+          "jnr_db": 45.0,
+          "kind": "narrow",
+          "offset_hz": -485173,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 37.5,
+          "jnr_db": 30.0,
+          "kind": "wide",
+          "offset_hz": -1389251,
+          "bw_hz": 500000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -54.7,
+          "jnr_db": 75.0,
+          "kind": "wide",
+          "offset_hz": -184060,
+          "bw_hz": 2000000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s11_n3w2_K20000": {
+      "K": 20000,
+      "jammers": [
+        {
+          "angle_deg": -48.5,
+          "jnr_db": 30.0,
+          "kind": "narrow",
+          "offset_hz": 1406238,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 0.8,
+          "jnr_db": 75.0,
+          "kind": "narrow",
+          "offset_hz": -759152,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 22.1,
+          "jnr_db": 45.0,
+          "kind": "narrow",
+          "offset_hz": -485173,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 37.5,
+          "jnr_db": 30.0,
+          "kind": "wide",
+          "offset_hz": -1389251,
+          "bw_hz": 500000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -54.7,
+          "jnr_db": 75.0,
+          "kind": "wide",
+          "offset_hz": -184060,
+          "bw_hz": 2000000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s12_n3w2_K4000": {
+      "K": 4000,
+      "jammers": [
+        {
+          "angle_deg": -53.7,
+          "jnr_db": 30.0,
+          "kind": "narrow",
+          "offset_hz": 981296,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 48.2,
+          "jnr_db": 45.0,
+          "kind": "narrow",
+          "offset_hz": -714303,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 41.8,
+          "jnr_db": 75.0,
+          "kind": "narrow",
+          "offset_hz": 667220,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -67.6,
+          "jnr_db": 30.0,
+          "kind": "wide",
+          "offset_hz": 1062509,
+          "bw_hz": 500000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -59.2,
+          "jnr_db": 75.0,
+          "kind": "wide",
+          "offset_hz": 970538,
+          "bw_hz": 500000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s12_n3w2_K20000": {
+      "K": 20000,
+      "jammers": [
+        {
+          "angle_deg": -53.7,
+          "jnr_db": 30.0,
+          "kind": "narrow",
+          "offset_hz": 981296,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 48.2,
+          "jnr_db": 45.0,
+          "kind": "narrow",
+          "offset_hz": -714303,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 41.8,
+          "jnr_db": 75.0,
+          "kind": "narrow",
+          "offset_hz": 667220,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -67.6,
+          "jnr_db": 30.0,
+          "kind": "wide",
+          "offset_hz": 1062509,
+          "bw_hz": 500000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -59.2,
+          "jnr_db": 75.0,
+          "kind": "wide",
+          "offset_hz": 970538,
+          "bw_hz": 500000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s13_n3w2_K4000": {
+      "K": 4000,
+      "jammers": [
+        {
+          "angle_deg": -60.1,
+          "jnr_db": 75.0,
+          "kind": "narrow",
+          "offset_hz": -988624,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -48.9,
+          "jnr_db": 45.0,
+          "kind": "narrow",
+          "offset_hz": -1364320,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 15.5,
+          "jnr_db": 60.0,
+          "kind": "narrow",
+          "offset_hz": -35224,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -5.7,
+          "jnr_db": 30.0,
+          "kind": "wide",
+          "offset_hz": -382966,
+          "bw_hz": 2000000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 69.8,
+          "jnr_db": 30.0,
+          "kind": "wide",
+          "offset_hz": -618421,
+          "bw_hz": 1000000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s13_n3w2_K20000": {
+      "K": 20000,
+      "jammers": [
+        {
+          "angle_deg": -60.1,
+          "jnr_db": 75.0,
+          "kind": "narrow",
+          "offset_hz": -988624,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -48.9,
+          "jnr_db": 45.0,
+          "kind": "narrow",
+          "offset_hz": -1364320,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 15.5,
+          "jnr_db": 60.0,
+          "kind": "narrow",
+          "offset_hz": -35224,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -5.7,
+          "jnr_db": 30.0,
+          "kind": "wide",
+          "offset_hz": -382966,
+          "bw_hz": 2000000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 69.8,
+          "jnr_db": 30.0,
+          "kind": "wide",
+          "offset_hz": -618421,
+          "bw_hz": 1000000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s14_n2w2_K4000": {
+      "K": 4000,
+      "jammers": [
+        {
+          "angle_deg": 31.9,
+          "jnr_db": 45.0,
+          "kind": "narrow",
+          "offset_hz": -195226,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -50.1,
+          "jnr_db": 60.0,
+          "kind": "narrow",
+          "offset_hz": 40221,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -9.3,
+          "jnr_db": 75.0,
+          "kind": "wide",
+          "offset_hz": -1289400,
+          "bw_hz": 500000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 15.2,
+          "jnr_db": 30.0,
+          "kind": "wide",
+          "offset_hz": -1371697,
+          "bw_hz": 1000000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    },
+    "s14_n2w2_K20000": {
+      "K": 20000,
+      "jammers": [
+        {
+          "angle_deg": 31.9,
+          "jnr_db": 45.0,
+          "kind": "narrow",
+          "offset_hz": -195226,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -50.1,
+          "jnr_db": 60.0,
+          "kind": "narrow",
+          "offset_hz": 40221,
+          "bw_hz": 0.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": -9.3,
+          "jnr_db": 75.0,
+          "kind": "wide",
+          "offset_hz": -1289400,
+          "bw_hz": 500000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        },
+        {
+          "angle_deg": 15.2,
+          "jnr_db": 30.0,
+          "kind": "wide",
+          "offset_hz": -1371697,
+          "bw_hz": 1000000.0,
+          "group": null,
+          "rate_deg_s": 0.0
+        }
+      ]
+    }
+  },
+  "recommended": {
+    "rule": "mp_db_margin via estimate_rank",
+    "margin": "gps_margin_db = gps_bound_db(cfg at GPS SNR_max) + buffer",
+    "gps_snr_max_db": -15.0,
+    "buffer_db": 0.5,
+    "m_db_default": 3.417,
+    "m_db_default_frontend_2mhz": 3.587,
+    "m_db_if_gps_max_minus20": 2.0
+  },
+  "margin_derivation": {
+    "rule": "m_db = gps_bound_db + buffer; gps_bound_db = 10 log10(1 + ell_gps_max), ell_gps_max from gps_spikes",
+    "m_db": 2.0,
+    "cases": [
+      {
+        "gps_snr_db": -20.0,
+        "frontend_bw_hz": null,
+        "ell_gps_max": 0.303,
+        "gps_bound_db": 1.149,
+        "buffer_db": 0.851,
+        "gps_top_db_over_edge": {
+          "K4000": 0.156,
+          "K20000": 0.571,
+          "K100000": 0.862
+        },
+        "m_db_suffices": true
+      },
+      {
+        "gps_snr_db": -20.0,
+        "frontend_bw_hz": 2000000.0,
+        "ell_gps_max": 0.328,
+        "gps_bound_db": 1.23,
+        "buffer_db": 0.77,
+        "gps_top_db_over_edge": {
+          "K4000": 0.206,
+          "K20000": 0.646,
+          "K100000": 0.942
+        },
+        "m_db_suffices": true
+      },
+      {
+        "gps_snr_db": -15.0,
+        "frontend_bw_hz": null,
+        "ell_gps_max": 0.957,
+        "gps_bound_db": 2.917,
+        "buffer_db": -0.917,
+        "gps_top_db_over_edge": {
+          "K4000": 1.63,
+          "K20000": 2.277,
+          "K100000": 2.617
+        },
+        "m_db_suffices": false
+      },
+      {
+        "gps_snr_db": -15.0,
+        "frontend_bw_hz": 2000000.0,
+        "ell_gps_max": 1.036,
+        "gps_bound_db": 3.087,
+        "buffer_db": -1.087,
+        "gps_top_db_over_edge": {
+          "K4000": 1.79,
+          "K20000": 2.445,
+          "K100000": 2.787
+        },
+        "m_db_suffices": false
+      }
+    ]
+  },
+  "notes": [
+    "Exact vs r_true is partly by construction: r_true counts jammer components with ell > 1 (singular value of XJ above one noise direction, floor_db = 0), i.e. at >= ~1.7 dB above the MP edge at K = 4000 (~2.4 dB at K = 20000). A rule thresholding near that level agrees with r_true almost by definition, and the MP rules' 'over' counts are mostly jammer components with sqrt(beta) < ell < 1 that cost nothing. The primary metric is the detection rate (then residual JNR and GPS loss).",
+    "Singular values and U for the experiments come from sim.truth.qr_svd (no X X^H; equal to svdvals to ~1e-16); estimate_rank uses svdvals."
+  ],
+  "n_seeds_grid": 20,
+  "provenance": {
+    "git_commit": "6c94932e23fa826c3c291274f9f85b50eaae6567",
+    "git_dirty": false,
+    "created_utc": "2026-12-10T14:19:04Z",
+    "sim_version": "0.2.0"
+  },
+  "gps_snr_check": {
+    "scenarios": [
+      "gps_only_K4000",
+      "default_K4000",
+      "s04_n1w1_K4000",
+      "s05_n1w2_K4000",
+      "s10_n3w1_K4000",
+      "s11_n3w2_K4000",
+      "s14_n2w2_K4000",
+      "gps_only_K20000",
+      "default_K20000",
+      "s04_n1w1_K20000",
+      "s05_n1w2_K20000",
+      "s10_n3w1_K20000",
+      "s11_n3w2_K20000",
+      "s14_n2w2_K20000"
+    ],
+    "margins_db": [
+      2.0,
+      3.0,
+      3.5,
+      4.0
+    ],
+    "snr_db": [
+      -20.0,
+      -15.0
+    ],
+    "n_seeds": 20,
+    "by_snr": {
+      "-20": {
+        "gps_bound_db": 1.149,
+        "K4000": {
+          "gps_top_db_over_edge": 0.156,
+          "m2": {
+            "p_under": 0.025,
+            "p_exact": 0.975,
+            "p_over": 0.0,
+            "detection_rate": 0.8916666666666667,
+            "mean_gps_loss_db": -0.21625047252717702,
+            "median_residual_db": -23.31550036121301,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -22.874099390777207
+          },
+          "m3": {
+            "p_under": 0.3333333333333333,
+            "p_exact": 0.6666666666666666,
+            "p_over": 0.0,
+            "detection_rate": 0.8833333333333333,
+            "mean_gps_loss_db": -0.21447526260748043,
+            "median_residual_db": -22.12246632605258,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -21.583342145412434
+          },
+          "m3.5": {
+            "p_under": 0.3333333333333333,
+            "p_exact": 0.6666666666666666,
+            "p_over": 0.0,
+            "detection_rate": 0.8833333333333333,
+            "mean_gps_loss_db": -0.21447526260748043,
+            "median_residual_db": -22.12246632605258,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -21.583342145412434
+          },
+          "m4": {
+            "p_under": 0.38333333333333336,
+            "p_exact": 0.6166666666666667,
+            "p_over": 0.0,
+            "detection_rate": 0.8833333333333333,
+            "mean_gps_loss_db": -0.21436840319589465,
+            "median_residual_db": -21.503309302358684,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -21.130238571500787
+          },
+          "r_true": {
+            "p_under": 0.0,
+            "p_exact": 1.0,
+            "p_over": 0.0,
+            "detection_rate": 0.8916666666666667,
+            "mean_gps_loss_db": -0.21636937092329098,
+            "median_residual_db": -23.36787929813994,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -22.958670682947954
+          }
+        },
+        "K20000": {
+          "gps_top_db_over_edge": 0.571,
+          "m2": {
+            "p_under": 0.0,
+            "p_exact": 0.9916666666666667,
+            "p_over": 0.008333333333333333,
+            "detection_rate": 0.8916666666666667,
+            "mean_gps_loss_db": -0.2156498331989341,
+            "median_residual_db": -26.730624957978726,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -25.999158337688087
+          },
+          "m3": {
+            "p_under": 0.016666666666666666,
+            "p_exact": 0.9833333333333333,
+            "p_over": 0.0,
+            "detection_rate": 0.8916666666666667,
+            "mean_gps_loss_db": -0.21555659311310738,
+            "median_residual_db": -26.726034522976626,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -25.825355204766947
+          },
+          "m3.5": {
+            "p_under": 0.3333333333333333,
+            "p_exact": 0.6666666666666666,
+            "p_over": 0.0,
+            "detection_rate": 0.8916666666666667,
+            "mean_gps_loss_db": -0.21438932689662255,
+            "median_residual_db": -24.396472819494846,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -23.770767074515724
+          },
+          "m4": {
+            "p_under": 0.3333333333333333,
+            "p_exact": 0.6666666666666666,
+            "p_over": 0.0,
+            "detection_rate": 0.8916666666666667,
+            "mean_gps_loss_db": -0.21438932689662255,
+            "median_residual_db": -24.396472819494846,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -23.770767074515724
+          },
+          "r_true": {
+            "p_under": 0.0,
+            "p_exact": 1.0,
+            "p_over": 0.0,
+            "detection_rate": 0.8916666666666667,
+            "mean_gps_loss_db": -0.2156270886897558,
+            "median_residual_db": -26.728835042055962,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -25.930040153459238
+          }
+        }
+      },
+      "-15": {
+        "gps_bound_db": 2.917,
+        "K4000": {
+          "gps_top_db_over_edge": 1.63,
+          "m2": {
+            "p_under": 0.03333333333333333,
+            "p_exact": 0.9666666666666667,
+            "p_over": 0.0,
+            "detection_rate": 1.0,
+            "mean_gps_loss_db": -0.22513853355895228,
+            "median_residual_db": -23.120627031929192,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -22.71232670156265
+          },
+          "m3": {
+            "p_under": 0.3333333333333333,
+            "p_exact": 0.6666666666666666,
+            "p_over": 0.0,
+            "detection_rate": 1.0,
+            "mean_gps_loss_db": -0.21894965509968284,
+            "median_residual_db": -22.08758781717298,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -21.500586685764556
+          },
+          "m3.5": {
+            "p_under": 0.3333333333333333,
+            "p_exact": 0.6666666666666666,
+            "p_over": 0.0,
+            "detection_rate": 1.0,
+            "mean_gps_loss_db": -0.21894965509968284,
+            "median_residual_db": -22.08758781717298,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -21.500586685764556
+          },
+          "m4": {
+            "p_under": 0.39166666666666666,
+            "p_exact": 0.6083333333333333,
+            "p_over": 0.0,
+            "detection_rate": 1.0,
+            "mean_gps_loss_db": -0.21867811525768704,
+            "median_residual_db": -21.452049145180634,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -20.98572174007877
+          },
+          "r_true": {
+            "p_under": 0.0,
+            "p_exact": 1.0,
+            "p_over": 0.0,
+            "detection_rate": 1.0,
+            "mean_gps_loss_db": -0.2257065250524746,
+            "median_residual_db": -23.146771247471364,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -22.81646940219999
+          }
+        },
+        "K20000": {
+          "gps_top_db_over_edge": 2.277,
+          "m2": {
+            "p_under": 0.0,
+            "p_exact": 0.008333333333333333,
+            "p_over": 0.9916666666666667,
+            "detection_rate": 1.0,
+            "mean_gps_loss_db": -1.5300198541524488,
+            "median_residual_db": -26.712207046934317,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 1.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -25.962233092279828
+          },
+          "m3": {
+            "p_under": 0.016666666666666666,
+            "p_exact": 0.9833333333333333,
+            "p_over": 0.0,
+            "detection_rate": 1.0,
+            "mean_gps_loss_db": -0.22123087759250845,
+            "median_residual_db": -26.636438802594487,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -25.71842960125927
+          },
+          "m3.5": {
+            "p_under": 0.3333333333333333,
+            "p_exact": 0.6666666666666666,
+            "p_over": 0.0,
+            "detection_rate": 1.0,
+            "mean_gps_loss_db": -0.2184901546363534,
+            "median_residual_db": -24.32303448959079,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -23.695655755208445
+          },
+          "m4": {
+            "p_under": 0.3333333333333333,
+            "p_exact": 0.6666666666666666,
+            "p_over": 0.0,
+            "detection_rate": 1.0,
+            "mean_gps_loss_db": -0.2184901546363534,
+            "median_residual_db": -24.32303448959079,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -23.695655755208445
+          },
+          "r_true": {
+            "p_under": 0.0,
+            "p_exact": 1.0,
+            "p_over": 0.0,
+            "detection_rate": 1.0,
+            "mean_gps_loss_db": -0.22140248408169316,
+            "median_residual_db": -26.64355310142374,
+            "n_runs": 120,
+            "jammer_off_false_count_rate": 0.0,
+            "jammer_off_detection_rate": 1.0,
+            "mean_residual_db": -25.821534980757665
+          }
+        }
+      }
+    },
+    "criterion": "margin works if, for every GPS SNR and K: detection rate >= r_true's - 0.02 and <= 1% false counts with jammers off",
+    "margins_that_work_for_all": [
+      3.0,
+      3.5,
+      4.0
+    ],
+    "answer": "No margin below the GPS bound works: at GPS -15 dB the bound is 2.92 dB, and m = 2 counts the satellite in 100% of jammer-off runs at K = 20000 (GPS loss -1.53 dB with jammers). Margins [3.0, 3.5, 4.0] work for both SNRs here, because they exceed that bound. So the margin is set by the strongest GPS assumed: m = gps_bound_db(SNR_max) + buffer. The price is more undercounts of weak jammer components (residual vs r_true at K = 4000: {'m2': 0.1, 'm3': 1.32, 'm3.5': 1.32, 'm4': 1.83} dB); detection is at most 0.008 below r_true's. m = 3 dB sits only 0.08 dB above the -15 dB bound (the K -> inf limit), and below it with a 2 MHz front end (3.09 dB), so ~3.5 dB is the safer single choice if SNR_max = -15 dB.",
+    "r_true_detection_reference_snr_minus20": {
+      "K4000": 0.8916666666666667,
+      "K20000": 0.8916666666666667
+    },
+    "provenance": {
+      "git_commit": "927cfdc742760866136ab18cd708690f53ae19c9",
+      "git_dirty": false,
+      "created_utc": "2026-12-10T14:19:24Z",
+      "sim_version": "0.2.0"
+    }
+  }
+}
