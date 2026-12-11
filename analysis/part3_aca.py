@@ -1,4 +1,4 @@
-"""Part 3 (p3_04): ACA compression of per-antenna tiles of X and column sampling (the C of CUR).
+"""Part 3 (p3_04): ACA compression of per-antenna tiles of X, and column subsampling (BBP-priced).
 
 aca(A, tol, kmax) -> (Uf, Vf): partially pivoted ACA (Bebendorf) of a dense tile A (m x n), A ~ Uf @ Vf
   (m x k)(k x n). Step: residual row i (A[i] - Uf[i] Vf), pivot column j = argmax |row|, residual column, rank-1 term
@@ -11,7 +11,8 @@ aca(A, tol, kmax) -> (Uf, Vf): partially pivoted ACA (Bebendorf) of a dense tile
 TileACAOp(X, M, L, Kb, tau_db): every antenna block X_m (L x K) cut into column tiles of width Kb (the last tile
   takes the remainder; Kb >= K: one tile = the whole block, B1), each ACA-compressed. An operator for krylov_ranked:
   shape, dtype, matmat, rmatmat, fro2 (exact, of X_tilde, from the small factor Grams). Also storage ratio, ranks.
-sample_columns(X, K_s, rule, rng): uniform or squared-column-norm sampling without replacement; norm sampling
+sample_columns(X, K_s, rule, rng): column subsampling, i.e. sketching along K, not compression of a sub-block.
+  Uniform or squared-column-norm sampling without replacement; norm sampling
   reweights columns by 1 / sqrt(K p_k) (uniform weight 1), the usual unbiased sketch.
 """
 import numpy as np
