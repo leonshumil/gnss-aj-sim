@@ -1,6 +1,7 @@
 __pycache__/
 .pytest_cache/
-figs/
+**/figs/*
+!**/figs/labeled/
 *.npy
 .venv/
 *.npz
